@@ -393,3 +393,13 @@
         font-weight: 400;
         margin-top: 16px;
     }
+
+    /* Profile alignment in mobile portrait mode */
+
+    @media (min-width: 561px) and (max-width: 920px)
+           and (orientation: portrait) {
+
+        .profile {
+            align-items: end;
+        }
+    }
