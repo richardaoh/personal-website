@@ -1,0 +1,65 @@
+<!doctype html><html lang="en" data-base="../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Personal Interests | Richard A. Oh</title><link rel="stylesheet" href="../assets/site.css"><link rel="canonical" href="https://richardaoh.com/personal-interests/"></head><body><header class="site-header"><div class="nav-inner"><a class="brand" href="../">Richard A. Oh</a><button class="mobile-menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" class="nav-menu" aria-label="Main navigation"><a href="../">About</a><details><summary>Research</summary><div class="dropdown"><a href="../research/current-studies/">Current Studies</a><a href="../research/projects/">Projects &amp; Personal Investigations</a><a href="../research/expository-notes/">Expository Notes</a></div></details><a href="../personal-interests/" aria-current="page">Personal Interests</a><details><summary>Resources</summary><div class="dropdown"><a href="../resources/probabilistic-topology/">Probabilistic Topology</a><a href="../resources/mathematical-psychology/">Mathematical Psychology</a><a href="../resources/lean/"><code class="lean-nav-label"><span class="lean-l">L</span><span class="lean-e">E</span><span class="lean-forall"><span class="lean-forall-glyph">∀</span></span><span class="lean-n">N</span></code></a></div></details><button class="icon" id="search-open" type="button" aria-label="Search website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></nav></div></header><main class="page"><section class="personal-gallery" aria-label="Photo gallery"><div class="personal-photo-window"><img class="personal-photo" src="../images/Personal_Interests_Photo_1.png" alt="Personal photograph 1"><img class="personal-photo" src="../images/Personal_Interests_Photo_2.png" alt="Personal photograph 2" hidden><img class="personal-photo" src="../images/Personal_Interests_Photo_3.jpeg" alt="Personal photograph 3" hidden><img class="personal-photo" src="../images/Personal_Interests_Photo_4.jpeg" alt="Personal photograph 4" hidden><img class="personal-photo" src="../images/Personal_Interests_Photo_5.jpeg" alt="Personal photograph 5" hidden></div>
+        <div class="personal-photo-controls">
+
+            <button type="button"
+                    class="personal-photo-button"
+                    id="personal-photo-prev"
+                    aria-label="Previous photograph">
+                &#8592;
+            </button>
+
+            <button type="button"
+                    class="personal-photo-button"
+                    id="personal-photo-next"
+                    aria-label="Next photograph">
+                &#8594;
+            </button>
+
+        </div>
+    </section>
+        <script>
+            (() => {
+
+                const gallery = document.querySelector(
+                    '.personal-gallery'
+                );
+
+                const photos = gallery.querySelectorAll(
+                    '.personal-photo'
+                );
+
+                const prev = gallery.querySelector(
+                    '#personal-photo-prev'
+                );
+
+                const next = gallery.querySelector(
+                    '#personal-photo-next'
+                );
+
+                let current = 0;
+
+                function showPhoto(index) {
+
+                    current = (
+                        index + photos.length
+                    ) % photos.length;
+
+                    photos.forEach((photo, i) => {
+                        photo.hidden = (i !== current);
+                    });
+
+                }
+
+                prev.addEventListener('click', () => {
+                    showPhoto(current - 1);
+                });
+
+                next.addEventListener('click', () => {
+                    showPhoto(current + 1);
+                });
+
+                showPhoto(0);
+
+            })();
+        </script>
+    </main><footer class="site-footer"><span>© 2026 Richard A. Oh</span><span>Site updated December 2026</span></footer><dialog id="search-dialog"><div class="search-head"><h2>Search</h2><button id="search-close" aria-label="Close search">×</button></div><input id="search-input" class="search-input" type="search" placeholder="Search the website…" aria-label="Search query"><div id="search-results" aria-live="polite"></div></dialog><div id="ref-preview" class="ref-preview" role="tooltip" hidden></div><script src="../assets/site.js" defer></script></body></html>

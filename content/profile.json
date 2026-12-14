@@ -1,0 +1,9 @@
+{
+  "name": "Richard A. Oh",
+  "email": "richa5rd@stanford.edu",
+  "introduction": "Hi! I'm Richard, and I'm a fourth-year undergraduate studying mathematics at Stanford University.[^1] I'm interested in the intersection of topology and probability—in particular, how we might use probabilistic methods to study questions in topology. Currently, I'm curious how the rich algebraic machinery associated with topology might serve as a bridge between these seemingly distant branches of mathematics.",
+  "personal_interests": "",
+  "footnotes": {
+      "1": "I will be graduating in the Winter of 2028."
+  }
+}

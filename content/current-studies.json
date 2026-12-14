@@ -1,0 +1,43 @@
+{
+    "muted": true,
+    "introduction": "",
+    "courses": [
+        {
+            "code": "MATH 197B",
+            "title": "Senior Honors Thesis",
+            "description": ""
+        },
+        {
+            "code": "",
+            "title": "MATH 199: Directed Reading / STATS 370: Bayesian Statistics",
+            "description": ""
+        },
+        {
+            "code": "APPPHYS 230",
+            "title": "Renormalization Group and Randomness",
+            "description": ""
+        }
+        ,
+        {
+            "code": "STATS 260B",
+            "title": "Workshop in Biomedical Data Science",
+            "description": ""
+        }
+    ]
+    ,
+    "current_readings": [
+        {
+            "citation": "W. Sawin and M. M. Wood. Finite quotients of 3-manifold groups. Inventiones Mathematicae, 237(1), 349–440 (2024).",
+            "url": "https://arxiv.org/abs/2203.01140"
+        },
+        {
+            "citation": "M. M. Wood. An algebraic lifting invariant of Ellenberg, Venkatesh, and Westerland. Research in the Mathematical Sciences, 8, Article 21 (2021).",
+            "url": "https://people.math.harvard.edu/~mmwood/Publications/lifting.pdf"
+        },
+        {
+            "citation": "C. Curto, V. Itskov, A. Veliz-Cuba, and N. Youngs. The neural ring: an algebraic tool for analyzing the intrinsic structure of neural codes. Bulletin of Mathematical Biology, 75(9), 1571–1611 (2013).",
+            "url": "https://arxiv.org/abs/1212.4201",
+            "footnote": "This paper is for leisure." 
+        }
+    ]
+}

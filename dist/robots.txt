@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://richardaoh.com/sitemap.xml
