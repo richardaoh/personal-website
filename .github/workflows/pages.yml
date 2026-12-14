@@ -1,31 +1,46 @@
 name: Deploy website to GitHub Pages
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/configure-pages@v5
+
       - name: Check public output
         run: |
           test -f dist/index.html
           test ! -e dist/research/expository-notes/template-demo
           test -z "$(find dist/images -name 'Photo_*.jpg' -print)"
-      - uses: actions/upload-pages-artifact@v3
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v4
         with:
+          name: github-pages
           path: dist
-      - id: deployment
+
+      - name: Deploy website
+        id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages

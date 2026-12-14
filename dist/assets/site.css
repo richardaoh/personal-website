@@ -401,5 +401,31 @@
 
         .profile {
             align-items: end;
+            row-gap: 0;
+        }
+
+        .profile-copy {
+            display: contents;
+        }
+
+        .profile img {
+            grid-column: 1;
+            grid-row: 1;
+            align-self: end;
+        }
+
+        .profile-main {
+            grid-column: 2;
+            grid-row: 1;
+            align-self: end;
+        }
+
+        .profile-main > p:last-child {
+            margin-bottom: 0;
+        }
+
+        .profile-footnotes {
+            grid-column: 2;
+            grid-row: 2;
         }
     }

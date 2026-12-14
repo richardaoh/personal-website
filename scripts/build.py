@@ -337,7 +337,13 @@ def main():
 
     )
 
-
+    introhtml = (
+        f'<div class="profile-main">'
+        f'<h1>{E(name)}</h1>'
+        f'{emailhtml}'
+        f'{introhtml}'
+        f'</div>'
+    )
 
     if used_footnotes:
 
@@ -359,7 +365,16 @@ def main():
 
         introhtml += '</ol></div>'
 
-    page('','About',f'<section class="profile"><img src="images/Front_Profile.jpeg" alt="Portrait of {E(name)}"><div class="profile-copy"><h1>{E(name)}</h1>{emailhtml}{introhtml}</div></section>')
+    page(
+        '',
+        'About',
+        f'<section class="profile">'
+        f'<img src="images/Front_Profile.jpeg" alt="Portrait of {E(name)}">'
+        f'<div class="profile-copy">'
+        f'{introhtml}'
+        f'</div>'
+        f'</section>'
+    )
 
     studies = load(C/'current-studies.json')
 
