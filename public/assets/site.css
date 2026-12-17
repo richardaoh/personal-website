@@ -455,3 +455,65 @@
             text-align: left;
         }
     }
+
+/* Mathematical article footnotes and sidenotes */
+.math-body .footnotes {
+    margin-top: 32px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    color: #707070;
+    font-size: 0.8em;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.math-body .footnotes a {
+    color: inherit;
+}
+
+.math-body .article-sidenote p {
+    margin: 0 0 6px;
+}
+
+.math-body .article-sidenote p:last-child {
+    margin-bottom: 0;
+}
+
+.math-body .article-sidenote {
+    margin: 0 0 12px;
+}
+
+.math-body .article-sidenote[hidden] {
+    display: none !important;
+}
+
+@media (min-width: 921px) {
+    .article-page.has-sidenotes {
+        width: min(calc(100% - 48px), 1440px);
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 32px;
+        padding-right: 252px;
+    }
+
+    .article-page.has-sidenotes .math-body {
+        position: relative;
+        min-height: var(--sidenotes-height, 0px);
+    }
+
+    .article-page.has-sidenotes .math-body .footnotes {
+        position: absolute;
+        top: 0;
+        left: calc(100% + 32px);
+        width: 220px;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .article-page.has-sidenotes .article-sidenote {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        margin: 0;
+    }
+}

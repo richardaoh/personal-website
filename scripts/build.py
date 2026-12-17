@@ -63,13 +63,14 @@ def page(path,title,body,article=False,head='',search=True):
     for group,items in navgroups.items():
 
         if group == 'Personal Interests':
+
             label, url = items[0]
+
             nav += f'<a href="{base}{url}"{current(url)}>{E(label)}</a>'
+
             continue
 
         nav += f'<details><summary>{E(group)}</summary><div class="dropdown">'
-
-
 
         for label, url in items:
 
@@ -95,11 +96,7 @@ def page(path,title,body,article=False,head='',search=True):
 
                 label_html = E(label)
 
-
-
             nav += f'<a href="{base}{url}"{current(url)}>{label_html}</a>'
-
-
 
         nav += '</div></details>'
 
@@ -115,11 +112,12 @@ def page(path,title,body,article=False,head='',search=True):
 
     if search:index.append({'url':path,'title':title,'text':' '.join(BeautifulSoup(body,'html.parser').stripped_strings)})
 
-def compile_article(folder,meta,recompile):
+def compile_article(folder,meta,recompile,cache_dir=None):
 
     slug=folder.name; path='research/expository-notes/'+slug+'/'; dest=DIST/path; dest.mkdir(parents=True,exist_ok=True)
 
-    cache=folder/'generated'; cache.mkdir(exist_ok=True)
+    cache = Path(cache_dir) if cache_dir is not None else folder / 'generated'
+    cache.mkdir(parents=True, exist_ok=True)
 
     if recompile or not all((cache/f).exists() for f in ['main.html','main.css','main.pdf','main.aux']):
 
@@ -127,13 +125,16 @@ def compile_article(folder,meta,recompile):
 
             w=Path(t)/'article'; shutil.copytree(folder,w,ignore=shutil.ignore_patterns('generated'))
 
-            subprocess.run(['latexmk','-pdf','-interaction=nonstopmode','-halt-on-error','main.tex'],cwd=w,check=True,stdout=subprocess.DEVNULL)
+            subprocess.run(['latexmk','-pdf','-interaction=nonstopmode','-halt-on-error','main.tex'],cwd=w,check=True)
 
-            shutil.copy2(w/'main.pdf',cache/'main.pdf')
+            subprocess.run(['make4ht','-u','-f','html5','main.tex','mathjax,fn-in'],cwd=w,check=True)
 
-            subprocess.run(['make4ht','-u','-f','html5','main.tex','mathjax'],cwd=w,check=True)
-
-            for f in ['main.html','main.css','main.aux']:shutil.copy2(w/f,cache/f)
+            files = ['main.html', 'main.css', 'main.aux', 'main.pdf']
+            for f in files:
+                if not (w / f).is_file():
+                    raise RuntimeError(f'Compilation did not produce {f} for {slug}')
+            for f in files:
+                shutil.copy2(w / f, cache / f)
 
             # Generated images, diagrams and other converter assets, if present.
 
@@ -265,12 +266,42 @@ def compile_article(folder,meta,recompile):
 
     return path
 
-
-
 def main():
+    global DIST
 
-    ap=argparse.ArgumentParser();ap.add_argument('--compile',action='store_true',help='Recompile articles from LaTeX rather than reuse generated output');ap.add_argument('--include-demo',action='store_true',help='Include local demonstration; never push this output');args=ap.parse_args()
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--compile', action='store_true')
+    ap.add_argument('--include-demo', action='store_true')
+    ap.add_argument('--private-preview', action='store_true')
+    ap.add_argument('--compile-article', action='append', default=[])
+    args = ap.parse_args()
 
+    if not args.private_preview:
+        build_site(args)
+        return
+
+    # Build privately in a staging directory. Keep the previous preview
+    # available if any article fails to compile.
+    preview = ROOT / 'writings' / '.preview'
+    with tempfile.TemporaryDirectory(prefix='.preview-build-', dir=preview.parent) as temp:
+        staging = Path(temp)
+        DIST = staging / 'site'
+        backup = staging / 'previous-preview'
+        try:
+            build_site(args)
+            if preview.exists():
+                preview.rename(backup)
+            try:
+                DIST.rename(preview)
+            except BaseException:
+                if backup.exists():
+                    backup.rename(preview)
+                raise
+        finally:
+            DIST = ROOT / 'dist'
+    print('Private preview ready:', preview)
+
+def build_site(args):
     if DIST.exists():shutil.rmtree(DIST)
 
     shutil.copytree(ROOT/'public',DIST); (DIST/'.nojekyll').touch()
@@ -281,35 +312,23 @@ def main():
 
     emailhtml = f'<p class="email"><a href="mailto:{E(email)}">{E(email)}</a></p>' if email else ''
 
-
-
     footnotes = profile.get('footnotes', {})
 
     used_footnotes = []
-
-
 
     def footnote_reference(match):
 
         key = match.group(1)
 
-
-
         if key not in footnotes:
 
             return match.group(0)
-
-
 
         if key not in used_footnotes:
 
             used_footnotes.append(key)
 
-
-
         number = used_footnotes.index(key) + 1
-
-
 
         return (
 
@@ -321,11 +340,7 @@ def main():
 
         )
 
-
-
     intro = re.sub(r'\[\^([A-Za-z0-9_-]+)\]', footnote_reference, intro)
-
-
 
     introhtml = ''.join(
 
@@ -338,18 +353,22 @@ def main():
     )
 
     introhtml = (
+
         f'<div class="profile-main">'
+
         f'<h1>{E(name)}</h1>'
+
         f'{emailhtml}'
+
         f'{introhtml}'
+
         f'</div>'
+
     )
 
     if used_footnotes:
 
         introhtml += '<div class="profile-footnotes"><ol>'
-
-
 
         for number, key in enumerate(used_footnotes, 1):
 
@@ -361,38 +380,37 @@ def main():
 
             )
 
-
-
         introhtml += '</ol></div>'
 
     page(
+
         '',
+
         'About',
+
         f'<section class="profile">'
+
         f'<img src="images/Front_Profile.jpeg" alt="Portrait of {E(name)}">'
+
         f'<div class="profile-copy">'
+
         f'{introhtml}'
+
         f'</div>'
+
         f'</section>'
+
     )
 
     studies = load(C/'current-studies.json')
 
-
-
     state = ' is-muted' if studies.get('muted', True) else ''
-
-
 
     content = f'<section class="current-studies{state}">'
 
     content += '<h1>Current Studies</h1>'
 
-
-
     introduction = studies.get('introduction', '').strip()
-
-
 
     for paragraph in introduction.split('\n\n'):
 
@@ -400,19 +418,13 @@ def main():
 
             content += f'<p class="lead">{E(paragraph)}</p>'
 
-
-
     study_groups = [
 
         ('Current Courses', 'courses', 'Course')
 
     ]
 
-
-
     for section_title, key, default_title in study_groups:
-
-
 
         content += '<section class="study-group">'
 
@@ -420,11 +432,7 @@ def main():
 
         content += '<div class="course-list">'
 
-
-
         for number, study in enumerate(studies.get(key, []), 1):
-
-
 
             code = study.get('code', '').strip()
 
@@ -432,39 +440,25 @@ def main():
 
             description = study.get('description', '').strip()
 
-
-
             heading = ': '.join(
 
                 part for part in (code, title) if part
 
             ) or f'{default_title} {number}'
 
-
-
             content += '<section class="course-box">'
 
             content += f'<h3>{E(heading)}</h3>'
-
-
 
             if description:
 
                 content += f'<p>{E(description)}</p>'
 
-
-
             content += '</section>'
-
-
 
         content += '</div></section>'
 
-
-
     # Current Readings
-
-
 
     content += '<section class="study-group current-readings">'
 
@@ -472,23 +466,15 @@ def main():
 
     content += '<ul class="reading-list">'
 
-
-
     footnotes = []
 
-
-
     for reading in studies.get('current_readings', []):
-
-
 
         citation = E(reading.get('citation', ''))
 
         url = reading.get('url', '').strip()
 
         footnote = reading.get('footnote', '').strip()
-
-
 
         if url:
 
@@ -506,13 +492,9 @@ def main():
 
             citation_html = citation
 
-
-
         if footnote:
 
             fn_number = len(footnotes) + 1
-
-
 
             citation_html += (
 
@@ -524,25 +506,15 @@ def main():
 
             )
 
-
-
             footnotes.append((fn_number, footnote))
-
-
 
         content += f'<li>{citation_html}</li>'
 
-
-
     content += '</ul>'
-
-
 
     if footnotes:
 
         content += '<div class="profile-footnotes"><ol>'
-
-
 
         for fn_number, footnote in footnotes:
 
@@ -554,11 +526,7 @@ def main():
 
             )
 
-
-
         content += '</ol></div>'
-
-
 
     content += '</section>'
 
@@ -571,6 +539,7 @@ def main():
     content='<h1>Projects &amp; Personal Investigations</h1>'
 
     if not projects:
+
         content += PLACEHOLDER
 
     for subject,items in groups.items():
@@ -583,21 +552,55 @@ def main():
 
     page('research/projects/','Projects & Personal Investigations',content)
 
-    notes=[]
+    notes = []
 
-    for folder in sorted((ROOT/'writings/articles').glob('*')):
+    for folder in sorted((ROOT / 'writings/articles').glob('*')):
 
-        if not (folder/'article.json').exists():continue
+        if not (folder / 'article.json').is_file() or not (folder / 'main.tex').is_file():
 
-        meta=load(folder/'article.json')
+            continue
 
-        if not meta.get('publish',False) and not (args.include_demo and folder.name=='template-demo'):continue
+        meta = load(folder / 'article.json')
 
-        path=compile_article(folder,meta,args.compile);notes.append((meta,path))
+        if args.private_preview:
+
+            if folder.name == 'template-demo':
+
+                continue
+
+        elif not meta.get('publish', False):
+
+            if not (args.include_demo and folder.name == 'template-demo'):
+
+                continue
+
+        recompile = (
+
+            args.compile
+
+            or folder.name in args.compile_article
+
+        )
+
+        cache_dir = (
+            ROOT / 'writings' / '.preview-cache' / folder.name
+            if args.private_preview else None
+        )
+        path = compile_article(folder, meta, recompile, cache_dir=cache_dir)
+
+        notes.append((meta, path))
 
     subjects=sorted({x for m,_ in notes for x in m.get('subjects',[])}); projects=sorted({x for m,_ in notes for x in m.get('projects',[])})
 
     content = '<h1>Expository Notes</h1>'
+
+    content += (
+        '<p class="lead">'
+        'These notes are independently written for personal study, '
+        'with minimal AI assistance primarily limited to sentence '
+        'polishing and code generation (e.g., TikZ diagrams).'
+        '</p>'
+    )
 
     if not notes:
 
@@ -608,19 +611,31 @@ def main():
         content += '<div class="filters">'
 
         for label, key, values in [
+
             ('Subject', 'subject', subjects),
+
             ('Project', 'project', projects)
+
         ]:
 
             content += (
+
                 f'<label>{label}'
+
                 f'<select id="{key}-filter">'
+
                 '<option value="">All</option>'
+
                 + ''.join(
+
                     f'<option>{E(x)}</option>'
+
                     for x in values
+
                 )
+
                 + '</select></label>'
+
             )
 
         content += '</div>'
@@ -636,19 +651,29 @@ def main():
     interests = profile.get('personal_interests', '').strip()
 
     content = (
+
         f'<p class="lead">{E(interests)}</p>'
+
         if interests else ''
+
     )
 
     photos = [
+
         'Personal_Interests_Photo_1.png',
+
         'Personal_Interests_Photo_2.png',
+
         'Personal_Interests_Photo_3.jpeg',
+
         'Personal_Interests_Photo_4.jpeg',
+
         'Personal_Interests_Photo_5.jpeg'
+
     ]
 
     content += '<section class="personal-gallery" aria-label="Photo gallery">'
+
     content += '<div class="personal-photo-window">'
 
     for number, photo in enumerate(photos, 1):
@@ -656,54 +681,81 @@ def main():
         hidden = '' if number == 1 else ' hidden'
 
         content += (
+
             f'<img class="personal-photo" '
+
             f'src="../images/{E(photo)}" '
+
             f'alt="Personal photograph {number}"'
+
             f'{hidden}>'
+
         )
 
     content += '</div>'
 
     content += '''
+
         <div class="personal-photo-controls">
 
             <button type="button"
+
                     class="personal-photo-button"
+
                     id="personal-photo-prev"
+
                     aria-label="Previous photograph">
-                &#8592;
+
+                ←
+
             </button>
 
             <button type="button"
+
                     class="personal-photo-button"
+
                     id="personal-photo-next"
+
                     aria-label="Next photograph">
-                &#8594;
+
+                →
+
             </button>
 
         </div>
+
     '''
 
     content += '</section>'
 
     content += '''
+
         <script>
+
             (() => {
 
                 const gallery = document.querySelector(
+
                     '.personal-gallery'
+
                 );
 
                 const photos = gallery.querySelectorAll(
+
                     '.personal-photo'
+
                 );
 
                 const prev = gallery.querySelector(
+
                     '#personal-photo-prev'
+
                 );
 
                 const next = gallery.querySelector(
+
                     '#personal-photo-next'
+
                 );
 
                 let current = 0;
@@ -711,34 +763,42 @@ def main():
                 function showPhoto(index) {
 
                     current = (
+
                         index + photos.length
+
                     ) % photos.length;
 
                     photos.forEach((photo, i) => {
+
                         photo.hidden = (i !== current);
+
                     });
 
                 }
 
                 prev.addEventListener('click', () => {
+
                     showPhoto(current - 1);
+
                 });
 
                 next.addEventListener('click', () => {
+
                     showPhoto(current + 1);
+
                 });
 
                 showPhoto(0);
 
             })();
+
         </script>
+
     '''
 
     page('personal-interests/', 'Personal Interests', content)
 
     resources = load(C/'resources.json')
-
-
 
     for slug, title in [
 
@@ -749,8 +809,6 @@ def main():
         ('lean', 'LE∀N')
 
     ]:
-
-
 
         if slug == 'lean':
 
@@ -774,23 +832,15 @@ def main():
 
             )
 
-
-
             content += PLACEHOLDER
 
             page('resources/lean/', 'LE∀N', content)
 
             continue
 
-
-
         if slug == 'probabilistic-topology':
 
-
-
             content = f'<h1>{E(title)}</h1>'
-
-
 
             content += (
 
@@ -808,15 +858,9 @@ def main():
 
             )
 
-
-
             content += '<ul class="bibliography-list">'
 
-
-
             for item in resources[slug]:
-
-
 
                 content += (
 
@@ -825,8 +869,6 @@ def main():
                     f'{item["citation_html"]}'
 
                 )
-
-
 
                 if item['key'] == 'evenzohar2017modelsofrandomknots':
 
@@ -844,11 +886,7 @@ def main():
 
                     )
 
-
-
                 content += '</li>'
-
-
 
                 index.append({
 
@@ -864,19 +902,11 @@ def main():
 
                 })
 
-
-
             content += '</ul>'
-
-
 
             page('resources/' + slug + '/', title, content)
 
-
-
             continue
-
-
 
         groups=defaultdict(list)
 
@@ -887,6 +917,7 @@ def main():
         if slug=='probabilistic-topology':content+='<p class="lead">Below are some current studies that deal with (potentially adjacent) subjects in the intersection of topology and probability. The list will be substantially updated and organized later.</p>'
 
         if not groups:
+
             content += PLACEHOLDER
 
         for subject,items in groups.items():
