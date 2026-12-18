@@ -117,6 +117,7 @@ def compile_article(folder,meta,recompile,cache_dir=None):
     slug=folder.name; path='research/expository-notes/'+slug+'/'; dest=DIST/path; dest.mkdir(parents=True,exist_ok=True)
 
     cache = Path(cache_dir) if cache_dir is not None else folder / 'generated'
+
     cache.mkdir(parents=True, exist_ok=True)
 
     if recompile or not all((cache/f).exists() for f in ['main.html','main.css','main.pdf','main.aux']):
@@ -130,10 +131,15 @@ def compile_article(folder,meta,recompile,cache_dir=None):
             subprocess.run(['make4ht','-u','-f','html5','main.tex','mathjax,fn-in'],cwd=w,check=True)
 
             files = ['main.html', 'main.css', 'main.aux', 'main.pdf']
+
             for f in files:
+
                 if not (w / f).is_file():
+
                     raise RuntimeError(f'Compilation did not produce {f} for {slug}')
+
             for f in files:
+
                 shutil.copy2(w / f, cache / f)
 
             # Generated images, diagrams and other converter assets, if present.
@@ -250,58 +256,160 @@ def compile_article(folder,meta,recompile,cache_dir=None):
 
     (dest/'article.css').write_text('\n'.join(scoped))
 
-    raw=body.decode_contents(); title=meta['title']; status=meta.get('status','')
+    raw = body.decode_contents()
 
-    main=f'<aside class="toc" aria-label="Table of contents"><h2>Contents</h2>{toc_html}</aside><div><div class="article-head"><div class="eyebrow">Expository notes</div><h1>{E(title)}</h1><p class="article-meta">{E(name)} · {E(status)}</p><div class="article-tools"><a href="article.pdf" download>Download PDF ↓</a><button id="expand-all">Expand all</button><button id="collapse-all">Collapse all</button></div></div><article class="math-body">{raw}</article></div>'
+    title = meta['title']
 
-    head='''<link rel="stylesheet" href="article.css"><script>window.MathJax={tex:{tags:'ams'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js"></script>'''
+    status = meta.get('status', '')
 
-    page(path,title,main,True,head)
+    subjects = meta.get('subjects', [])
+
+    subjects_html = ''
+
+    if subjects:
+
+        subjects_html = (
+
+            '<div class="article-subjects">'
+
+            + ''.join(
+
+                f'<span class="tag">{E(subject)}</span>'
+
+                for subject in subjects
+
+            )
+
+            + '</div>'
+
+        )
+
+    main = (
+
+        '<aside class="toc" aria-label="Table of contents">'
+
+        '<h2>Contents</h2>'
+
+        f'{toc_html}'
+
+        '</aside>'
+
+        '<div>'
+
+        '<div class="article-head">'
+
+        '<div class="eyebrow">Expository notes</div>'
+
+        f'<h1>{E(title)}</h1>'
+
+        f'{subjects_html}'
+
+        f'<p class="article-meta">{E(name)} · {E(status)}</p>'
+
+        '<div class="article-tools">'
+
+        '<button id="expand-all">Expand all</button>'
+
+        '<button id="collapse-all">Collapse all</button>'
+
+        '</div>'
+
+        '</div>'
+
+        f'<article class="math-body">{raw}</article>'
+
+        '</div>'
+
+    )
+
+    head = '''<link rel="stylesheet" href="article.css"><script>window.MathJax={tex:{tags:'ams'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js"></script>'''
+
+    page(path, title, main, True, head)
 
     for b in body.select('.newtheorem'):
 
-        h=b.select_one('.head'); a=b.select_one('[id]')
+        h = b.select_one('.head')
 
-        if h and a:index.append({'url':path+'#'+a['id'],'title':h.get_text(' ',strip=True)+' — '+title,'text':b.get_text(' ',strip=True)})
+        a = b.select_one('[id]')
+
+        if h and a:
+
+            index.append({
+
+                'url': path + '#' + a['id'],
+
+                'title': h.get_text(' ', strip=True) + ' — ' + title,
+
+                'text': b.get_text(' ', strip=True)
+
+            })
 
     return path
 
 def main():
+
     global DIST
 
     ap = argparse.ArgumentParser()
+
     ap.add_argument('--compile', action='store_true')
+
     ap.add_argument('--include-demo', action='store_true')
+
     ap.add_argument('--private-preview', action='store_true')
+
     ap.add_argument('--compile-article', action='append', default=[])
+
     args = ap.parse_args()
 
     if not args.private_preview:
+
         build_site(args)
+
         return
 
     # Build privately in a staging directory. Keep the previous preview
+
     # available if any article fails to compile.
+
     preview = ROOT / 'writings' / '.preview'
+
     with tempfile.TemporaryDirectory(prefix='.preview-build-', dir=preview.parent) as temp:
+
         staging = Path(temp)
+
         DIST = staging / 'site'
+
         backup = staging / 'previous-preview'
+
         try:
+
             build_site(args)
+
             if preview.exists():
+
                 preview.rename(backup)
+
             try:
+
                 DIST.rename(preview)
+
             except BaseException:
+
                 if backup.exists():
+
                     backup.rename(preview)
+
                 raise
+
         finally:
+
             DIST = ROOT / 'dist'
+
     print('Private preview ready:', preview)
 
 def build_site(args):
+
     if DIST.exists():shutil.rmtree(DIST)
 
     shutil.copytree(ROOT/'public',DIST); (DIST/'.nojekyll').touch()
@@ -583,30 +691,22 @@ def build_site(args):
         )
 
         cache_dir = (
+
             ROOT / 'writings' / '.preview-cache' / folder.name
+
             if args.private_preview else None
+
         )
+
         path = compile_article(folder, meta, recompile, cache_dir=cache_dir)
 
         notes.append((meta, path))
 
     subjects=sorted({x for m,_ in notes for x in m.get('subjects',[])}); projects=sorted({x for m,_ in notes for x in m.get('projects',[])})
 
-    content = '<h1>Expository Notes</h1>'
+    content = '<h1>Expository Notes</h1>' + PLACEHOLDER
 
-    content += (
-        '<p class="lead">'
-        'These notes are independently written for personal study, '
-        'with minimal AI assistance primarily limited to sentence '
-        'polishing and code generation (e.g., TikZ diagrams).'
-        '</p>'
-    )
-
-    if not notes:
-
-        content += PLACEHOLDER
-
-    else:
+    if notes:
 
         content += '<div class="filters">'
 
@@ -640,11 +740,39 @@ def build_site(args):
 
         content += '</div>'
 
-    for meta,path in notes:
+    for meta, path in notes:
 
-        relative=path.removeprefix('research/expository-notes/');content+=f'<div class="index-item" data-note data-subjects="{E(json.dumps(meta.get("subjects",[])))}" data-projects="{E(json.dumps(meta.get("projects",[])))}"><h3><a href="{E(relative)}">{E(meta["title"])}</a></h3><p class="muted">{E(meta.get("status",""))}</p><p>{E(meta.get("description",""))}</p><p><a href="{E(relative)}">Read online →</a>   <a href="{E(relative)}article.pdf" download>PDF ↓</a></p>'+''.join(f'<span class="tag">{E(x)}</span>' for x in meta.get('subjects',[])+meta.get('projects',[]))+'</div>'
+        relative = path.removeprefix('research/expository-notes/')
 
-    page('research/expository-notes/','Expository Notes',content)
+        content += (
+
+            f'<div class="index-item" data-note '
+
+            f'data-subjects="{E(json.dumps(meta.get("subjects", [])))}" '
+
+            f'data-projects="{E(json.dumps(meta.get("projects", [])))}">'
+
+            f'<h3>{E(meta["title"])}</h3>'
+
+            f'<p class="muted">{E(meta.get("status", ""))}</p>'
+
+            f'<p>{E(meta.get("description", ""))}</p>'
+
+            f'<p><a class="read-online" href="{E(relative)}">Read Online</a></p>'
+
+            + ''.join(
+
+                f'<span class="tag">{E(x)}</span>'
+
+                for x in meta.get('subjects', []) + meta.get('projects', [])
+
+            )
+
+            + '</div>'
+
+        )
+
+    page('research/expository-notes/', 'Expository Notes', content)
 
     # Personal Interests
 
