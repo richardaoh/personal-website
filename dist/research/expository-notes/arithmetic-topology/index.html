@@ -1,0 +1,129 @@
+<!doctype html><html lang="en" data-base="../../../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Knots and Primes: An Introduction to Arithmetic Topology | Richard A. Oh</title><link rel="stylesheet" href="../../../assets/site.css"><link rel="canonical" href="https://richardaoh.com/research/expository-notes/arithmetic-topology/"><link rel="stylesheet" href="article.css"><script>window.MathJax={tex:{tags:'ams'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js"></script></head><body><header class="site-header"><div class="nav-inner"><a class="brand" href="../../../">Richard A. Oh</a><button class="mobile-menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" class="nav-menu" aria-label="Main navigation"><a href="../../../">About</a><details><summary>Research</summary><div class="dropdown"><a href="../../../research/current-studies/">Current Studies</a><a href="../../../research/projects/">Projects &amp; Personal Investigations</a><a href="../../../research/expository-notes/">Expository Notes</a></div></details><a href="../../../personal-interests/">Personal Interests</a><details><summary>Resources</summary><div class="dropdown"><a href="../../../resources/probabilistic-topology/">Probabilistic Topology</a><a href="../../../resources/mathematical-psychology/">Mathematical Psychology</a><a href="../../../resources/lean/"><code class="lean-nav-label"><span class="lean-l">L</span><span class="lean-e">E</span><span class="lean-forall"><span class="lean-forall-glyph">∀</span></span><span class="lean-n">N</span></code></a></div></details><button class="icon" id="search-open" type="button" aria-label="Search website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></nav></div></header><main class="page article-page"><aside class="toc" aria-label="Table of contents"><h2>Contents</h2><a class="sectionToc" href="#introduction">1 Introduction</a><a class="sectionToc" href="#preliminaries-fundamental-groups-galois-groups">2 Preliminaries: fundamental groups &amp; Galois groups</a><a class="subsectionToc" href="#review-of-topology">2.1 Review of topology</a><a class="subsubsectionToc" href="#picewiselinear-manifold-plmanifold">2.1.1 Picewise-linear manifold (PL-manifold)</a><a class="subsubsectionToc" href="#fundamental-groups">2.1.2 Fundamental groups</a><a class="sectionToc" href="#appendix-a1">Appendix A</a><a class="subsectionToc" href="#review-of-algebra1">Review of algebra</a><a class="subsubsectionToc" href="#free-products-of-groups1">Free products of groups</a><a class="sectionToc" href="#references">References</a></aside><div><div class="article-head"><div class="eyebrow">Expository Notes</div><h1>Knots and Primes: An Introduction to Arithmetic Topology</h1><div class="article-subjects"><span class="tag">Arithmetic Topology</span></div><p class="article-meta">Richard A. Oh · Ongoing</p><div class="article-tools"><button id="expand-all">Expand all</button><button id="collapse-all">Collapse all</button></div></div><article class="math-body">
+
+
+
+<div class="tcolorbox tcolorbox" id="tcolobox-1">
+
+<div class="tcolorbox-content"><!-- l. 132 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Note. </span>The following is an ongoing reading of [<a id="x1-1001"></a><a href="#cite.0@M.KP:IAT">Mor24</a>]. </p>
+</div>
+</div>
+<!-- l. 137 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="introduction"><span class="titlemark">1   </span> <a id="x1-20001"></a>Introduction</h3>
+<!-- l. 141 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="preliminaries-fundamental-groups-galois-groups"><span class="titlemark">2   </span> <a id="x1-30002"></a>Preliminaries: fundamental groups &amp; Galois groups</h3>
+<!-- l. 145 --><p class="noindent">
+</p>
+<h4 class="subsectionHead" id="review-of-topology"><span class="titlemark">2.1   </span> <a id="x1-40002.1"></a>Review of topology</h4>
+<!-- l. 149 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="picewiselinear-manifold-plmanifold"><span class="titlemark">2.1.1   </span> <a id="x1-50002.1.1"></a>Picewise-linear manifold (PL-manifold)</h5>
+<div class="tcolorbox tcolorbox" id="tcolobox-2">
+
+<div class="tcolorbox-content"><!-- l. 156 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Important  Assumption.  </span>Throughout  the  writing,  any  topological  space  is
+assumed to be a PL-manifold, and any map between topological spaces is assumed
+to be a PL-map (with obvious exceptions). </p>
+</div>
+</div>
+<!-- l. 159 --><p class="noindent">Hence, for \(d \in \mathbb {N}\), a \(d\)-manifold means a \(d\)-dimensional PL-manifold. Recall that a topological space \(X\) is
+<span class="ec-lmbx-10x-x-109">arcwise-connected </span>if, for every pair of distinct points \(x,y \in X\), there exists a topological
+embedding \(\gamma : [0,1] \hookrightarrow X\) such that \(\gamma (0) = x\) and \(\gamma (1) = y\). Note that a manifold is arcwise-connected if and only if it is
+connected.
+</p><!-- l. 165 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="fundamental-groups"><span class="titlemark">2.1.2   </span> <a id="x1-60002.1.2"></a>Fundamental groups</h5>
+<!-- l. 167 --><p class="noindent">Let \(X\) be a connected topological space. For paths \(\gamma , \gamma ' : [0,1] \to X\) with \(\gamma (1) = \gamma '(0)\), we define a path \begin {align*}  \gamma \vee \gamma ' : [0,1] &amp; \longrightarrow X, \\ t &amp; \longmapsto \begin {cases} \gamma (2t), &amp; 0 \leq t \leq 1/2, \\ \gamma '(2t - 1), &amp; 1/2 \leq t \leq 1. \end {cases}  \end {align*}
+</p><!-- l. 178 --><p class="indent">   Fix a base point \(x \in X\), and let \(\Omega (X,x)\) denote the set of loops in \(X\) based at \(x\). For \(l, l' \in \Omega (X,x)\), we say that \(l\) and \(l'\) are
+homotopic, written \(l \simeq _x l'\), if there is a homotopy \(l_t : [0,1] \to X\) connecting \(l\) and \(l'\) so that \(l_t \in \Omega (X,x)\) for every \(t \in [0,1]\). Let \(\pi _1(X,x)\) denote the
+set of equivalence classes, \(\Omega (X,x) / \simeq _x\,\), and let \([l]\) denote the equivalence class of \(l \in \Omega (X,x)\). Then \(\pi _1(X,x)\) forms a group by the
+well-defined multiplication \([l] \cdot [l'] := [l \vee l']\). This is called the <span class="ec-lmbx-10x-x-109">fundamental group </span>of \(X\) with base point
+\(x\).
+</p><!-- l. 184 --><p class="indent">                         For another base point \(x'\), the correspondence \([l] \mapsto [\gamma ^{-1} \vee \ell \vee \gamma ]\) gives an isomorphism \(\pi _1(X,x) \simeq \pi _1(X,x')\), where \(\gamma \)
+is a path from \(x\) to \(x'\). Hence, we sometimes omit the base point and write simply \(\pi _1(X)\). A continuous
+map \(f: X \to Y\) induces a homomorphism \begin {align*}  f_* : \pi _1(X, x) &amp; \longrightarrow \pi _1(Y, f(x)), \\ [l] &amp; \longmapsto [f \circ l],  \end {align*}
+</p><!-- l. 192 --><p class="indent">   and we have \(f_* = g_*\) if \(f,g : X \to Y\) are homotopic and \(f(x) = g(x)\). Note that there is a close connection between \(\pi _1(X)\) and the first homology
+group \(H_1(X)\) by Hurewicz:<span class="footnote-mark"><a href="#fn1x0" id="fn1x0-bk"><sup class="textsuperscript">1</sup></a></span><a id="x1-6001f1"></a>
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-3">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 196 --><p class="noindent"><span class="head">
+<a id="x1-6004r1"></a>
+<span class="ec-lmbx-10x-x-109">Fact 2.1 </span>(Hurewicz)<span class="ec-lmbx-10x-x-109">.</span> </span>Let \(X\) be a topological space. By regarding loops as singular
+\(1\)-cycles, we obtain a natural homomorphism \(h : \pi _1(X, x) \to H_1(X)\). If \(X\) is path connected, then \(h\) is surjective
+and has kernel the commutator subgroup of \(\pi _1(X)\). Hence, \(h\) induces an isomorphism from
+the abelianization of \(\pi _1(X)\) onto \(H_1(X)\).
+</p>
+</div>
+<!-- l. 201 --><p class="noindent"> </p>
+</div>
+</div>
+<!-- l. 206 --><p class="noindent">
+</p>
+<h5 class="likesubsubsectionHead" id="the-van-kampen-theorem"><a id="x1-7000"></a>The van Kampen theorem</h5>
+<!-- l. 208 --><p class="noindent">The <span class="ec-lmbx-10x-x-109">van Kampen theorem </span>provides a useful method to present a fundamental group in terms
+of generators and relations. Suppose a space \(X\) is decomposed as the union of a collection of
+path-connected open subsets \(U_\alpha \), each of which contains the base points \(x \in X\). By the universal
+property of the free product, the homomorphisms \((\iota _\alpha )_\ast : \pi _1(U_\alpha , x) \to \pi _1(X,x)\) induced by the inclusion \(\iota _\alpha : U_\alpha \hookrightarrow X\) extend
+to a homomorphism \[ \begin {array}{r@{\quad }c@{\;}c@{\;}c} \Phi : &amp; \ast _\alpha \pi _1(U_\alpha , x) &amp; \longrightarrow &amp; \pi _1(X, x), \\ &amp; g_1 \cdots g_m &amp; \longmapsto &amp; (\iota _{\alpha _1})_\ast (g_1) \cdots (\iota _{\alpha _m})_\ast (g_m), \end {array} \] where \(g_i \in \pi _1(U_{\alpha _i}, x)\). Let \((\iota _{\alpha \beta })_\ast : \pi _1(U_\alpha \cap U_\beta , x) \to \pi _1(U_\alpha , x)\) be the homomorphism induced by the inclusion
+\(\iota _{\alpha \beta } : U_\alpha \cap U_\beta \hookrightarrow U_\alpha \).
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-4">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 225 --><p class="noindent"><span class="head">
+<a id="x1-7001r2"></a>
+<span class="ec-lmbx-10x-x-109">Theorem 2.2 </span>(van Kampen)<span class="ec-lmbx-10x-x-109">.</span> </span><span class="ec-lmri-10x-x-109">If</span> \(X\) <span class="ec-lmri-10x-x-109">is the union of path-connected open sets</span> \(U_\alpha \) <span class="ec-lmri-10x-x-109">each
+containing the base point</span> \(x \in X\) <span class="ec-lmri-10x-x-109">and if each intersection</span> \(U_\alpha \cap U_\beta \) <span class="ec-lmri-10x-x-109">is path-connected, then the
+homomorphism</span> \(\Phi : \ast _\alpha \pi _1(U_\alpha , x) \to \pi _1(X, x)\) <span class="ec-lmri-10x-x-109">is surjective. If in addition each intersection</span> \(U_\alpha \cap U_\beta \cap U_\gamma \) <span class="ec-lmri-10x-x-109">is path-connected,
+then the kernel of</span> \(\Phi \) <span class="ec-lmri-10x-x-109">is the normal subgroup</span> \(N\) <span class="ec-lmri-10x-x-109">generated by all elements of the form</span> \((\iota _{\alpha \beta })_\ast (w) (\iota _{\beta \alpha })_\ast (w)^{-1}\)
+<span class="ec-lmri-10x-x-109">for</span> \(w \in \pi _1(U_\alpha \cap U_\beta , x)\)<span class="ec-lmri-10x-x-109">, and hence</span> \(\Phi \) <span class="ec-lmri-10x-x-109">induces an isomorphism</span> \(\pi _1(X, x) \simeq \ast _\alpha \pi _1(U_\alpha , x) / N\)<span class="ec-lmri-10x-x-109">.</span>
+</p>
+</div>
+<!-- l. 228 --><p class="noindent"> </p>
+</div>
+</div>
+<!-- l. 233 --><p class="noindent">
+</p>
+<h3 class="likesectionHead" id="appendix-a"><a id="x1-8000"></a>Appendix A</h3>
+<p id="appendix-a1"><a id="Q1-1-9"></a>
+</p><!-- l. 241 --><p class="noindent">
+</p>
+<h4 class="likesubsectionHead" id="review-of-algebra"><a id="x1-9000"></a>Review of algebra</h4>
+<p id="review-of-algebra1"><a id="Q1-1-11"></a>
+</p><!-- l. 246 --><p class="noindent">
+</p>
+<h5 class="likesubsubsectionHead" id="free-products-of-groups"><a id="x1-10000"></a>Free products of groups</h5>
+<p id="free-products-of-groups1"><a id="Q1-1-13"></a>
+</p><div class="tcolorbox tcolorbox" id="tcolobox-5">
+
+<div class="tcolorbox-content"><!-- l. 250 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Note. </span>The following is based on Section \(1.2\) of [<a id="x1-10001"></a><a href="#cite.0@Hatcher.AT">Hat02</a>]. </p>
+</div>
+</div>
+<!-- l. 253 --><p class="noindent">Let \(W\) denote the set of reduced words \(g_1 \cdots g_m\). To verify associativity, for each \(g \in G_\alpha \), define a map \[ \begin {array}{r@{\quad }c@{\;}c@{\;}c} L_g\, \colon &amp; W &amp; \longrightarrow &amp; W, \\ &amp; g_1 \cdots g_m &amp; \longmapsto &amp; g g_1 \cdots g_m, \end {array} \] where we
+combine \(g\) with \(g_1\) if \(g_1 \in G_\alpha \) to make \(g g_1 \cdots g_m\) a reduced word. Notice that \(L_{gg'} = L_g \circ L_{g'}\) for \(g,g' \in G_\alpha \) by the associativity of \(G_\alpha \). Since
+moreover \((L_g)^{-1} = L_{g^{-1}}\), the association \(g \mapsto L_g\) is a well-defined homomorphism from \(G_\alpha \) to the group \(P(W)\) of all
+permutations of \(W\). More generally, we can define \[ \begin {array}{r@{\quad }c@{\;}c@{\;}c} L\, \colon &amp; W &amp; \longrightarrow &amp; P(W), \\ &amp; g_1 \cdots g_m &amp; \longmapsto &amp; L_{g_1} \circ \cdots \circ L_{g_m}. \end {array} \] This function \(L\) is injective, because the
+permutation \(L(g_1 \cdots g_m)\) sends the empty word to \(g_1 \cdots g_m\). The product operation in \(W\) corresponds under \(L\) to
+composition in \(P(W)\), because of the relation \(L_{gg'} = L_g \circ L_{g'}\). Since composition in \(P(W)\) is associative, we conclude that
+the product in \(W\) is associative.
+</p><!-- l. 279 --><p class="indent">                         A basic property of the free product \(\ast _\alpha G_\alpha \) is that any collection of
+homomorphisms \(\varphi _\alpha : G_\alpha \to H\) uniquely extends to a homomorphism \[ \begin {array}{r@{\quad }c@{\;}c@{\;}c} \varphi \, \colon &amp; \ast _\alpha G_\alpha &amp; \longrightarrow &amp; H, \\ &amp; g_1 \cdots g_m &amp; \longmapsto &amp; \varphi _{\alpha _1}(g_1) \cdots \varphi _{\alpha _m}(g_m), \end {array} \] where \(g_i \in G_{\alpha _i}\). For example, for a free product \(G \ast H\)
+the inclusions \(G \hookrightarrow G \times H\) and \(H \hookrightarrow G \times H\) induce a surjective homomorphism \(G \ast H \to G \times H\).
+</p><!-- l. 294 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="references"><a id="x1-11000"></a>References</h3>
+<!-- l. 294 --><p class="noindent">
+</p><dl class="thebibliography"><dt class="thebibliography" id="X0-Hatcher.AT">
+[Hat02]  </dt><dd class="thebibliography" id="bib-1">
+<!-- l. 294 --><p class="noindent"><a id="cite.0@Hatcher.AT"></a>Allen  Hatcher.  <span class="ec-lmri-10x-x-109">Algebraic  Topology</span>.  Cambridge  University  Press,  2002.  <span class="ec-lmcsc-10x-x-109">url</span>:
+         <a class="url" href="https://pi.math.cornell.edu/~hatcher/AT/AT.pdf"><span class="ec-lmtt-10x-x-109">https://pi.math.cornell.edu/~hatcher/AT/AT.pdf</span></a>.
+         </p></dd><dt class="thebibliography" id="X0-M.KP:IAT">
+[Mor24]  </dt><dd class="thebibliography" id="bib-2">
+<!-- l. 294 --><p class="noindent"><a id="cite.0@M.KP:IAT"></a>Masanori Morishita. <span class="ec-lmri-10x-x-109">Knots and Primes: An Introduction to Arithmetic Topology</span>.
+         2nd ed. Universitext. Singapore: Springer, 2024. <span class="ec-lmcsc-10x-x-109">isbn</span>: 978-981-99-9254-6. <span class="ec-lmcsc-10x-x-109">doi</span>:
+         <a href="https://doi.org/10.1007/978-981-99-9255-3">10.1007/978-981-99-9255-3</a>.</p></dd></dl>
+<div class="footnotes"><a id="x1-6002x2.1.2"></a>
+<!-- l. 193 --><p class="indent"> <span class="footnote-mark"><a href="#fn1x0-bk" id="fn1x0"><sup class="textsuperscript">1</sup></a></span><span class="ec-lmr-9">We refer the readers to [</span><a id="x1-6003"></a><a href="#cite.0@Hatcher.AT"><span class="ec-lmr-9">Hat02</span></a><span class="ec-lmr-9">] Theorem 2A.1 for the proof.</span></p> </div>
+</article></div></main><footer class="site-footer"><span>© 2026 Richard A. Oh</span><span>Site updated December 2026</span></footer><dialog id="search-dialog"><div class="search-head"><h2>Search</h2><button id="search-close" aria-label="Close search">×</button></div><input id="search-input" class="search-input" type="search" placeholder="Search the website…" aria-label="Search query"><div id="search-results" aria-live="polite"></div></dialog><div id="ref-preview" class="ref-preview" role="tooltip" hidden></div><script src="../../../assets/site.js" defer></script></body></html>
