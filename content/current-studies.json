@@ -1,0 +1,38 @@
+{
+    "muted": true,
+    "introduction": "",
+    "courses": [
+        {
+            "code": "MATH 197B",
+            "title": "Senior Honors Thesis",
+            "description": ""
+        },
+        {
+            "code": "",
+            "title": "MATH 199: Directed Reading / STATS 370: Bayesian Statistics",
+            "description": ""
+        },
+        {
+            "code": "",
+            "title": "CS 254: Computational Complexity",
+            "description": ""
+        }
+        ,
+        {
+            "code": "STATS 260B",
+            "title": "Workshop in Biomedical Data Science",
+            "description": ""
+        }
+    ]
+    ,
+    "current_readings": [
+        {
+            "citation": "W. Sawin and M. M. Wood. Finite quotients of 3-manifold groups. Inventiones Mathematicae, 237(1), 349–440 (2024).",
+            "url": "https://arxiv.org/abs/2203.01140"
+        },
+        {
+            "citation": "M. Morishita, Knots and Primes: An Introduction to Arithmetic Topology, 2nd ed., Universitext, Springer, 2024.",
+            "url": "https://doi.org/10.1007/978-981-99-9255-3"
+        }
+    ]
+}

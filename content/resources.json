@@ -1,0 +1,45 @@
+{
+  "probabilistic-topology": [
+    {
+      "key": "BISMUT1984329",
+      "subject": "Probabilistic methods in geometry",
+      "citation_html": "Bismut, Jean-Michel. 1984. <span>“The Atiyah-Singer Theorems: A Probabilistic Approach. II. The Lefschetz Fixed Point Formulas.”</span> <em>Journal of Functional Analysis</em> 57 (3): 329–48. https://doi.org/<a href=\"https://doi.org/10.1016/0022-1236(84)90106-X\">https://doi.org/10.1016/0022-1236(84)90106-X</a>."
+    },
+    {
+      "key": "dunfield2006finitecovers",
+      "subject": "Random 3-manifolds",
+      "citation_html": "Dunfield, Nathan M., and William P. Thurston. 2006. <span>“Finite Covers of Random 3-Manifolds.”</span> <em>Inventiones Mathematicae</em> 166: 457–521. <a href=\"https://doi.org/10.1007/s00222-006-0001-6\">https://doi.org/10.1007/s00222-006-0001-6</a>."
+    },
+    {
+      "key": "evenzohar2017modelsofrandomknots",
+      "subject": "Random knots",
+      "citation_html": "Even-Zohar, Chaim. 2017. <span>“Models of Random Knots.”</span> <em>Journal of Applied and Computational Topology</em> 1: 263–96. <a href=\"https://doi.org/10.1007/s41468-017-0007-8\">https://doi.org/10.1007/s41468-017-0007-8</a>."
+    },
+    {
+      "key": "eynard2016countingsurfaces",
+      "subject": "Random surfaces",
+      "citation_html": "Eynard, Bertrand. 2016. <em>Counting Surfaces: CRM Aisenstadt Chair Lectures</em>. 1st ed. Progress in Mathematical Physics. Birkh<span>ä</span>user Basel. <a href=\"https://doi.org/10.1007/978-3-7643-8797-6\">https://doi.org/10.1007/978-3-7643-8797-6</a>."
+    },
+    {
+      "key": "morishita2024knotsandprimes",
+      "subject": "Arithmetic topology",
+      "citation_html": "Morishita, Masanori. 2024. <em>Knots and Primes: An Introduction to Arithmetic Topology</em>. 2nd ed. Universitext. Springer Nature Singapore. <a href=\"https://doi.org/10.1007/978-981-99-9255-3\">https://doi.org/10.1007/978-981-99-9255-3</a>."
+    },
+    {
+      "key": "nicolaescu2014complexity",
+      "subject": "Random smooth functions",
+      "citation_html": "Nicolaescu, Liviu I. 2014. <span>“Complexity of Random Smooth Functions on Compact Manifolds.”</span> <em>Indiana University Mathematics Journal</em> 63 (4): 1037–65. <a href=\"https://www.jstor.org/stable/24904252\">https://www.jstor.org/stable/24904252</a>."
+    },
+    {
+      "key": "Parzanchevski_2016",
+      "subject": "Random walks on complexes",
+      "citation_html": "Parzanchevski, Ori, and Ron Rosenthal. 2016. <span>“Simplicial Complexes: Spectrum, Homology and Random Walks.”</span> <em>Random Structures &amp; Algorithms</em> 50 (2): 225–61. <a href=\"https://doi.org/10.1002/rsa.20657\">https://doi.org/10.1002/rsa.20657</a>."
+    },
+    {
+      "key": "sawin2024finitequotients",
+      "subject": "Random 3-manifolds",
+      "citation_html": "Sawin, Will, and Melanie Matchett Wood. 2024. <span>“Finite Quotients of 3-Manifold Groups.”</span> <em>Inventiones Mathematicae</em> 237: 349–440. <a href=\"https://doi.org/10.1007/s00222-024-01262-4\">https://doi.org/10.1007/s00222-024-01262-4</a>."
+    }
+  ],
+  "mathematical-psychology": []
+}

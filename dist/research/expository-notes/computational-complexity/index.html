@@ -1,0 +1,747 @@
+<!doctype html><html lang="en" data-base="../../../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Computational Complexity (for Mathematics Students) | Richard A. Oh</title><link rel="stylesheet" href="../../../assets/site.css"><link rel="canonical" href="https://richardaoh.com/research/expository-notes/computational-complexity/"><link rel="stylesheet" href="article.css"><script>window.MathJax={tex:{tags:'ams'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script></head><body><header class="site-header"><div class="nav-inner"><a class="brand" href="../../../">Richard A. Oh</a><button class="mobile-menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" class="nav-menu" aria-label="Main navigation"><a href="../../../">About</a><details><summary>Research</summary><div class="dropdown"><a href="../../../research/current-studies/">Current Studies</a><a href="../../../research/projects/">Projects &amp; Personal Investigations</a><a href="../../../research/expository-notes/">Expository Notes</a></div></details><a href="../../../personal-interests/">Personal Interests</a><details><summary>Resources</summary><div class="dropdown"><a href="../../../resources/probabilistic-topology/">Probabilistic Topology</a><a href="../../../resources/lean/"><code class="lean-nav-label"><span class="lean-l">L</span><span class="lean-e">E</span><span class="lean-forall"><span class="lean-forall-glyph">∀</span></span><span class="lean-n">N</span></code></a></div></details><button class="icon" id="search-open" type="button" aria-label="Search website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></nav></div></header><main class="page article-page"><aside class="toc" aria-label="Table of contents"><h2>Contents</h2><a class="sectionToc" href="#introduction">0 Introduction</a><a class="subsectionToc" href="#automata-computability-and-complexity">0.1 Automata, computability, and complexity</a><a class="subsectionToc" href="#mathematical-notions-and-terminology">0.2 Mathematical notions and terminology</a><a class="subsubsectionToc" href="#sets-and-functions">0.2.1 Sets and functions</a><a class="subsubsectionToc" href="#graphs">0.2.2 Graphs</a><a class="subsubsectionToc" href="#strings-and-languages">0.2.3 Strings and languages</a><a class="subsubsectionToc" href="#boolean-logic">0.2.4 Boolean logic</a><a class="sectionToc" href="#regular-languages">1 Regular languages</a><a class="subsectionToc" href="#finite-automata">1.1 Finite automata</a><a class="subsubsectionToc" href="#defininig-finite-automata">1.1.1 Defininig finite automata</a><a class="subsubsectionToc" href="#the-regular-operations">1.1.2 The regular operations</a><a class="sectionToc" href="#the-churchturing-thesis">2 The Church-Turing thesis</a><a class="subsectionToc" href="#turing-machines">2.1 Turing machines</a><a class="subsubsectionToc" href="#defining-turing-machines">2.1.1 Defining Turing machines</a><a class="subsubsectionToc" href="#configurations">2.1.2 Configurations</a><a class="subsubsectionToc" href="#examples">2.1.3 Examples</a><a class="subsectionToc" href="#variants-of-turing-machines">2.2 Variants of Turing machines</a><a class="subsubsectionToc" href="#multitape-turing-machines">2.2.1 Multi-tape Turing machines</a><a class="subsubsectionToc" href="#nondeterministic-turing-machines">2.2.2 Non-deterministic Turing machines</a><a class="subsectionToc" href="#defining-algorithms">2.3 Defining algorithms</a><a class="sectionToc" href="#references">References</a></aside><div><div class="article-head"><div class="eyebrow">Expository Notes</div><h1>Computational Complexity (for Mathematics Students)</h1><div class="article-subjects"><span class="tag">Theoretical Computer Science</span></div><p class="article-meta">Richard A. Oh · Ongoing</p><div class="article-tools"><button id="expand-all">Expand all</button><button id="collapse-all">Collapse all</button></div></div><article class="math-body">
+
+
+
+<div class="tcolorbox tcolorbox" id="tcolobox-1">
+
+<div class="tcolorbox-content"><!-- l. 122 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Note. </span>The following is an ongoing reading of [<a id="x1-1001"></a><a href="#cite.0@Sipser.ITC">Sip13</a>], as a preliminary study for CS
+254: Computational Complexity. The note will be modified and continued with the
+actual content of the course as the quarter begins. This would be the author’s first
+computer science course. </p>
+</div>
+</div>
+<!-- l. 129 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="introduction"><span class="titlemark">0   </span> <a id="x1-20000"></a>Introduction</h3>
+<!-- l. 133 --><p class="noindent">
+</p>
+<h4 class="subsectionHead" id="automata-computability-and-complexity"><span class="titlemark">0.1   </span> <a id="x1-30000.1"></a>Automata, computability, and complexity</h4>
+<!-- l. 135 --><p class="noindent">The text focuses on the three central areas of the theory of computation: automata,
+computability, and complexity. They are linked by the following question:
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-2">
+
+<div class="tcolorbox-content"><!-- l. 139 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Question. </span><span class="ec-lmri-10x-x-109">What are the fundamental capabilities and limiters of computers?</span> </p>
+</div>
+</div>
+<!-- l. 142 --><p class="indent">   The respective objectives of the three areas are as follows:
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Complexity theory): </span>Classify problems as easy &amp; hard ones.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Computability  theory):  </span>Classify  problems  by  those  that  are  solvable  &amp;
+     unsolvable.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Automata theory): </span>Study the definitions and properties of mathematical models
+     of computation.</li></ul>
+<!-- l. 150 --><p class="indent">                         We begin our study on the theory of computation with automata
+theory, as theories of computability and complexity require a precise definition of a
+<span class="ec-lmri-10x-x-109">computer</span>.
+                                                                                  
+                                                                                  
+</p><!-- l. 154 --><p class="noindent">
+</p>
+<h4 class="subsectionHead" id="mathematical-notions-and-terminology"><span class="titlemark">0.2   </span> <a id="x1-40000.2"></a>Mathematical notions and terminology</h4>
+<div class="tcolorbox tcolorbox" id="tcolobox-3">
+
+<div class="tcolorbox-content"><!-- l. 157 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Note.  </span>We  summarize  some  selected  mathematical  notions  and  terminologies
+introduced in [<a id="x1-4001"></a><a href="#cite.0@Sipser.ITC">Sip13</a>]. </p>
+</div>
+</div>
+<!-- l. 162 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="sets-and-functions"><span class="titlemark">0.2.1   </span> <a id="x1-50000.2.1"></a>Sets and functions</h5>
+<!-- l. 164 --><p class="noindent">We write the set of <span class="ec-lmbx-10x-x-109">natural numbers</span> \(\mathcal {N}\) as \(\{1,2,3,\ldots \}\). The set of <span class="ec-lmbx-10x-x-109">integers</span> \(\mathcal {Z}\) is written as \(\{\ldots ,-2,-1,0,1,2,\ldots \}\).
+</p><!-- l. 167 --><p class="indent">                         When the domain of a function \(f\) takes the form \(A_1 \times \cdots \times A_k\), the input to \(f\) is a \(k\)-tuple \((a_1,\cdots ,a_k)\)
+and we call the \(a_i\) the <span class="ec-lmbx-10x-x-109">arguments </span>to \(f\). A function with \(k\) arguments is called a \(k\)<span class="ec-lmbx-10x-x-109">-ary function</span>, and \(k\)
+is called the <span class="ec-lmbx-10x-x-109">arity </span>of the function. </p>
+<ul class="itemize1">
+<li class="itemize">If \(f\) has a single argument, i.e., \(k = 1\), then \(f\) is called a <span class="ec-lmbx-10x-x-109">unary function</span>.
+     </li>
+<li class="itemize">If \(f\) has two arguments, i.e., \(k = 2\), then \(f\) is a <span class="ec-lmbx-10x-x-109">binary function</span>.</li></ul>
+<!-- l. 173 --><p class="noindent">Certain familiar binary functions are written in a special <span class="ec-lmbx-10x-x-109">infix notation</span>, with the symbol for the
+function placed between its two arguments, rather than in <span class="ec-lmbx-10x-x-109">prefix notation</span>, with
+the symbol preceding. For example, the addition function \(\mathrm {add}\) usually is written in infix
+notation with the \(+\) symbol between its two arguments as in \(a + b\) instead of in prefix notation
+\(\mathrm {add}(a,b)\).
+</p><!-- l. 176 --><p class="indent">                         A <span class="ec-lmbx-10x-x-109">predicate </span>or <span class="ec-lmbx-10x-x-109">property </span>is a function whose range is \(\{\text {TRUE}, \text {FALSE}\}\). A property whose
+domain is a set of \(k\)-tuples \(A \times \cdots \times A\) is called a <span class="ec-lmbx-10x-x-109">relation</span>, a \(k\)<span class="ec-lmbx-10x-x-109">-ary relation</span>, or a \(k\)<span class="ec-lmbx-10x-x-109">-ary relation on</span> \(A\). A
+common case is a \(2\)-ary relation, called a <span class="ec-lmbx-10x-x-109">binary relation</span>. If \(R\) is a binary relation, the
+statement \(aRb\) means that \(aRb = \text {TRUE}\). Similarly, if \(R\) is a \(k\)-ary relation, the statement \(R(a_1,\ldots ,a_k)\) means that
+\(R(a_1,\ldots ,a_k) = \text {TRUE}\).
+</p><!-- l. 184 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="graphs"><span class="titlemark">0.2.2   </span> <a id="x1-60000.2.2"></a>Graphs</h5>
+<!-- l. 186 --><p class="noindent">An <span class="ec-lmbx-10x-x-109">undirected graph</span>, or simply a <span class="ec-lmbx-10x-x-109">graph</span>, is a set of points with lines connecting some of the
+points. The points are called <span class="ec-lmbx-10x-x-109">vertices </span>or <span class="ec-lmbx-10x-x-109">nodes</span>, and the lines are called <span class="ec-lmbx-10x-x-109">edges</span>. The number of
+                                                                                  
+                                                                                  
+edges at a particular node is the <span class="ec-lmbx-10x-x-109">degree </span>of that node. We may allow an edge from an node to
+itself, called a <span class="ec-lmbx-10x-x-109">self-loop</span>.
+</p><!-- l. 191 --><p class="indent">                         In a graph \(G\) that contains vertices \(i\) and \(j\), the pair \((i,j)\) represents the edge that
+connects \(i\) and \(j\). The order of \(i\) and \(j\) does not matter in an undirected graph, so the
+pairs \((i,j)\) and \((j,i)\) represent the same edge. Sometimes we describe undirected edges with
+unordered pairs using set notation as in \(\{i,j\}\). If \(V\) is the set of vertices of \(G\) and \(E\) is the set of
+edges, we say \(G = (V, E)\). We say that graph \(G\) is a <span class="ec-lmbx-10x-x-109">subgraph </span>of graph \(H\) if the vertices of \(G\) are a
+subset of the vertices of \(H\), and the edges of \(G\) are the edges of \(H\) on the corresponding
+vertices.
+</p><!-- l. 197 --><p class="indent">                         A <span class="ec-lmbx-10x-x-109">path </span>in a graph is a sequence of verties connected by edges.
+A <span class="ec-lmbx-10x-x-109">simple path </span>is a path that does not repeat any vertices. A graph is <span class="ec-lmbx-10x-x-109">connected</span>
+if every two vertices have a path between them. A path is a <span class="ec-lmbx-10x-x-109">cycle </span>if it starts and
+ends in the same vertex. A <span class="ec-lmbx-10x-x-109">simple cycle </span>is one that containsat least three nodes and
+repeats only the first and last vertex. A graph is a <span class="ec-lmbx-10x-x-109">tree </span>if it is connected and has
+no simple cycles. A tree may contain a specially designated vertex called the <span class="ec-lmbx-10x-x-109">root</span>.
+The vertices of degree \(1\) in a tree, other than the root, are called the <span class="ec-lmbx-10x-x-109">leaves </span>of the
+tree.
+</p><!-- l. 206 --><p class="indent">                         A <span class="ec-lmbx-10x-x-109">directed graph </span>has arrows instead of lines. The number of arrows
+pointing from a particular vertex is the <span class="ec-lmbx-10x-x-109">outdegree </span>of that vertex, and the number of arrows
+pointing to a particular vertex is the <span class="ec-lmbx-10x-x-109">indegree</span>. In a directed graph, we represent an edge from \(i\)
+to \(j\) as a pair \((i,j)\). A path in which all the arrows point in the same direction as its steps is called a
+<span class="ec-lmbx-10x-x-109">directed path</span>. A directed graph is <span class="ec-lmbx-10x-x-109">strongly connected </span>if a directed path connects
+every two vertices. Note that directed graphs are a hadny way of depicting binary
+relations; if \(R\) is a binary relation whose domain is \(D \times D\), a labeled graph \(G = (D, E)\) represents \(R\), where
+\(E = \{(x,y) : xRy\}\).
+</p><!-- l. 215 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="strings-and-languages"><span class="titlemark">0.2.3   </span> <a id="x1-70000.2.3"></a>Strings and languages</h5>
+<!-- l. 217 --><p class="noindent">We define an <span class="ec-lmbx-10x-x-109">alphabet </span>to be any non-empty finite set. The members of the alphabet are the
+<span class="ec-lmbx-10x-x-109">symbols </span>of the alphabet. We generally use capital Greek letters \(\Sigma \) and \(\Gamma \) to designate alphabets,
+and a typewriter font for symbols from an alphabet, e.g., \(\Gamma = \{\mathtt {0}, \mathtt {1}\}\).
+</p><!-- l. 221 --><p class="indent">                         A <span class="ec-lmbx-10x-x-109">string over an alphabet </span>is a finite sequence of symbols from that
+alphabet. If \(w\) is a string over \(\Sigma \), the <span class="ec-lmbx-10x-x-109">length </span>of \(w\), written \(|w|\), is the number of symbols that it contains.
+The string of length zero is called the <span class="ec-lmbx-10x-x-109">empty string </span>and is written \(\varepsilon \). The empty string plays the
+role of \(0\) in a number system. The <span class="ec-lmbx-10x-x-109">reverse </span>of \(w\), written \(w^\mathcal {R}\), is the string obtained by writing \(w\) in the
+opposite order, i.e., if \(w = w_1 \cdots w_{n-1} w_n\), then \(w^\mathcal {R} = w_n w_{n-1} \cdots w_1\). String \(z\) is a <span class="ec-lmbx-10x-x-109">substring </span>of \(w\) if \(z\) appears consecutively within
+\(w\).
+</p><!-- l. 228 --><p class="indent">                         If we have string \(x\) of legnth \(m\) and string \(y\) of length \(n\), the <span class="ec-lmbx-10x-x-109">concatenation </span>of \(x\)
+and \(y\), written \(xy\), is the string obtained by appending \(y\) to the end of \(x\). The <span class="ec-lmbx-10x-x-109">lexicographic order </span>of
+                                                                                  
+                                                                                  
+strings is the same as the familiar dictionary order. We’ll occasionally use a modified
+lexicographic order, called <span class="ec-lmbx-10x-x-109">shortlex order </span>or simply <span class="ec-lmbx-10x-x-109">string order</span>, that is identical to
+lexicographic order, except that shorter strings preced longer strings. Thus, the string ordering of
+all strings over the alphabet \(\{\mathtt {0}, \mathtt {1}\}\) is
+                                         \[ (\varepsilon , \mathtt {0}, \mathtt {1}, \mathtt {00}, \mathtt {01}, \mathtt {10}, \mathtt {11}, \mathtt {000}, \ldots ). \]
+ We say that string \(x\) is a <span class="ec-lmbx-10x-x-109">prefix </span>of string \(y\) if a string \(z\) exists where \(xz = y\), and that \(x\) is a <span class="ec-lmbx-10x-x-109">proper prefix</span>
+of \(y\) if in addition \(x \neq y\). A <span class="ec-lmbx-10x-x-109">language </span>is a set of strings. A language is <span class="ec-lmbx-10x-x-109">prefix-free </span>if no member is a
+proper prefix of another member.
+</p><!-- l. 241 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="boolean-logic"><span class="titlemark">0.2.4   </span> <a id="x1-80000.2.4"></a>Boolean logic</h5>
+<!-- l. 243 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Boolean logic </span>is a mathematical system built around the two values TRUE and
+FALSE. The values TRUE and FALSE are called the <span class="ec-lmbx-10x-x-109">Boolean values </span>and are often
+represented by the values \(1\) and \(0\). We can manipulate Boolean values with the <span class="ec-lmbx-10x-x-109">Boolean
+operations</span>:
+</p>
+<ul class="itemize1">
+<li class="itemize">The simplest Boolean operation is the <span class="ec-lmbx-10x-x-109">negation </span>or <span class="ec-lmbx-10x-x-109">NOT </span>operation, designated with
+     the symbol \(\neg \). The negation of a Boolean value is the opposite value, i.e., \(\neg 0 = 1\) and \(\neg 1 = 0\).
+     </li>
+<li class="itemize">We designate the <span class="ec-lmbx-10x-x-109">conjunction </span>or <span class="ec-lmbx-10x-x-109">AND </span>operation with the symbol \(\wedge \). The conjunction
+     of two Boolean values is \(1\) if both of those values are \(1\).
+                                                                                  
+                                                                                  
+     </li>
+<li class="itemize">The <span class="ec-lmbx-10x-x-109">disjunction </span>or <span class="ec-lmbx-10x-x-109">OR </span>operation is designated with the symbol \(\vee \). The disjunction
+     of two Boolean values is \(1\) if either of those values is \(1\).</li></ul>
+<!-- l. 256 --><p class="indent">                         We use Boolean operations for combining simple statements into more
+complex Boolean expressions, e.g., with the form \(P \vee Q\). The values \(P\) and \(Q\) are called the
+<span class="ec-lmbx-10x-x-109">operands </span>of the operation. Several other Boolean operations occasaionally appear:
+</p>
+<ul class="itemize1">
+<li class="itemize">The <span class="ec-lmbx-10x-x-109">exclusive or</span>, or <span class="ec-lmbx-10x-x-109">XOR</span>, operation is designated by the \(\oplus \) symbol and is \(1\) if either
+     but not both of its two operands is \(1\) (hence \(1 \oplus 1 = 0\)).
+     </li>
+<li class="itemize">The <span class="ec-lmbx-10x-x-109">equality </span>operation, written with the symbol \(\leftrightarrow \), is \(1\) if both of its operands have
+     the same value.
+     </li>
+<li class="itemize">Finally, the <span class="ec-lmbx-10x-x-109">implication </span>opreation is designated by the symbol \(\rightarrow \) and is \(0\) if its first
+     operand is \(1\) and its second operand is \(0\); otherwise, \(\rightarrow \) is \(1\).</li></ul>
+<!-- l. 265 --><p class="indent">                         We can establish various relationships among these operations. In fact, we
+can express all Boolean operations in terms of the AND and NOT operations:
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-4">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 269 --><p class="noindent"><span class="head">
+<a id="x1-8001r1"></a>
+<span class="ec-lmbx-10x-x-109">Claim 0.1.</span> </span><span class="ec-lmri-10x-x-109">All Boolean operations can be expressed in terms of the</span> \(\mathrm {AND}\) <span class="ec-lmri-10x-x-109">and</span> \(\mathrm {NOT}\) <span class="ec-lmri-10x-x-109">operations.</span>
+</p>
+</div>
+<!-- l. 271 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-1">
+<!-- l. 274 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>The two expressions in each row are equivalent: \begin {align*}  &amp; P \vee Q &amp;&amp; \neg (\neg P \wedge \neg Q) \\ &amp; P \rightarrow Q &amp;&amp; \neg P \vee Q \\ &amp; P \leftrightarrow Q &amp;&amp; (P \rightarrow Q) \wedge (Q \rightarrow P) \\ &amp; P \oplus Q &amp;&amp; \neg (P \leftrightarrow Q)  \end {align*}
+                                                                                 □
+</p>
+</div></details>
+<!-- l. 286 --><p class="indent">   The <span class="ec-lmbx-10x-x-109">distributive law </span>for AND and OR comes in handy when we manipulate Boolean
+expressions. The law comes in two forms:
+</p>
+<ul class="itemize1">
+<li class="itemize">\(P \wedge (Q \vee R)\) equals \((P \wedge Q) \vee (P \wedge R)\), and its dual
+     </li>
+<li class="itemize">\(P \vee (Q \wedge R)\) equals \((P \wedge Q) \wedge (P \vee R)\).</li></ul>
+<!-- l. 296 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="regular-languages"><span class="titlemark">1   </span> <a id="x1-90001"></a>Regular languages</h3>
+<!-- l. 298 --><p class="noindent">The theory of computation begins with the following question:
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-5">
+
+<div class="tcolorbox-content"><!-- l. 301 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Question. </span><span class="ec-lmri-10x-x-109">What is a computer?</span> </p>
+</div>
+</div>
+<!-- l. 304 --><p class="indent">                         As real computers are complicated, it is difficult to set up a manageable
+mathematical theory of them directly. Hence, we employ an <span class="ec-lmri-10x-x-109">idealized </span>computer called a
+<span class="ec-lmbx-10x-x-109">computational model</span>. We will use several different computational models, depending on the
+features we want to focus on. We begin with the simplest model, called the <span class="ec-lmbx-10x-x-109">finite state
+machine </span>or <span class="ec-lmbx-10x-x-109">finite automaton</span>.
+</p><!-- l. 311 --><p class="noindent">
+</p>
+<h4 class="subsectionHead" id="finite-automata"><span class="titlemark">1.1   </span> <a id="x1-100001.1"></a>Finite automata</h4>
+<div class="tcolorbox tcolorbox" id="tcolobox-6">
+
+<div class="tcolorbox-content"><!-- l. 314 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Important Note. </span>Finite automata are good models for computers with extremely
+<span class="ec-lmri-10x-x-109">limited amount of memory</span>. </p>
+</div>
+</div>
+<!-- l. 319 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="defininig-finite-automata"><span class="titlemark">1.1.1   </span> <a id="x1-110001.1.1"></a>Defininig finite automata</h5>
+<!-- l. 321 --><p class="noindent">
+</p>
+<h5 class="likesubsubsectionHead" id="motivating-example"><a id="x1-12000"></a>Motivating example</h5>
+<!-- l. 326 --><p class="noindent">
+</p>
+<h5 class="likesubsubsectionHead" id="formal-definition-of-a-finite-automaton"><a id="x1-13000"></a>Formal definition of a finite automaton</h5>
+<div class="tcolorbox tcolorbox" id="tcolobox-7">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 329 --><p class="noindent"><span class="head">
+<a id="x1-13001r1"></a><span id="Sipser.definition_1.5"></span>
+<span class="ec-lmbx-10x-x-109">Definition 1.1.</span> </span> A <span class="ec-lmbx-10x-x-109">finite automaton </span>is a \(5\)-tuple \((Q, \Sigma , \delta , q_0, F)\), where
+     </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+(1)  </dt><dd class="enumerate-enumitem">\(Q\) is a finite set called the <span class="ec-lmbx-10x-x-109">states</span>,
+     </dd><dt class="enumerate-enumitem">
+(2)  </dt><dd class="enumerate-enumitem">\(\Sigma \) is a finite set called the <span class="ec-lmbx-10x-x-109">alphabets</span>,
+     </dd><dt class="enumerate-enumitem">
+(3)  </dt><dd class="enumerate-enumitem">\(\delta : Q \times \Sigma \to Q\) is the <span class="ec-lmbx-10x-x-109">transition function</span>,
+     </dd><dt class="enumerate-enumitem">
+(4)  </dt><dd class="enumerate-enumitem">\(q_0 \in Q\) is the <span class="ec-lmbx-10x-x-109">start state</span>, and
+     </dd><dt class="enumerate-enumitem">
+(5)  </dt><dd class="enumerate-enumitem">\(F \subseteq Q\) is the set of <span class="ec-lmbx-10x-x-109">accept states </span>or <span class="ec-lmbx-10x-x-109">final states</span>.</dd></dl>
+</div>
+<!-- l. 338 --><p class="noindent"> </p>
+</div>
+</div>
+<!-- l. 341 --><p class="noindent">                      Let \(M = (Q, \Sigma , \delta , q_0, F)\) be a finite automaton and let \(w = w_1 w_2 \cdots w_n\) be a string, \(w_i \in \Sigma \). We say that \(M\) <span class="ec-lmbx-10x-x-109">accepts</span> \(w\) if a
+sequence of states \(r_0, r_1, \ldots , r_n\) in \(Q\) exists with three conditions: </p>
+<ul class="itemize1">
+<li class="itemize">The machine starts in the start state, i.e., \(r_0 = q_0\).
+     </li>
+<li class="itemize">The machine goes from state to state according to the transition function, i.e., \(\delta (r_i, w_{i+1}) = r_{i+1}\) for \(i = 0,\ldots ,n-1\).
+     </li>
+<li class="itemize">The machine accepts its input if it ends up in an accept state, i.e., \(r_n \in F\).</li></ul>
+<!-- l. 348 --><p class="noindent">We say that \(M\) <span class="ec-lmbx-10x-x-109">recognizes language</span> \(A\) if
+                                         \[ A = L(M) := \{w \in \Sigma : M \text { accepts } w\}. \]
+ A machine may accept several strings, but it always recognizes only one language. If
+the machine accepts no strings, it still recognizes one language, namely, the empty
+language \(\emptyset \). A language is called a <span class="ec-lmbx-10x-x-109">regular language </span>if some finite automaton recognizes
+it.
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-8">
+
+<div class="tcolorbox-content"><!-- l. 359 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Note. </span>Because the term “accept” has different meanings when we refer to machines
+accepting starting <span class="ec-lmri-10x-x-109">strings </span>and machines accepting <span class="ec-lmri-10x-x-109">languages</span>, we prefer the term
+“recognize” for languages in order to avoid confusion. </p>
+</div>
+</div>
+<details class="collapse-box" open=""><summary>Example 1.2</summary><div class="tcolorbox tcolorbox" id="tcolobox-9">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 363 --><p class="noindent"><span class="head">
+<a id="x1-13007r2"></a><span id="Sipser.example_1.15"></span>
+<span class="ec-lmbx-10x-x-109">Example 1.2 </span>(Modulo machine)<span class="ec-lmbx-10x-x-109">.</span> </span> Given \(\Sigma = \{\mathrm {RESET}, \mathtt {0}, \mathtt {1}, \mathtt {2}\}\), let \(A_i\) be the language of all strings where
+the sum of the numbers is a multiple of \(i\), except that the sum is reset to \(0\) whenever
+the symbol \(\mathrm {RESET}\) appears. For each \(A_i\), we give a finite automaton \(B_i\) recognizing \(A_i\).
+</p>
+</div>
+<!-- l. 366 --><p class="noindent"> </p>
+</div>
+</div></details>
+<!-- l. 368 --><p class="noindent">Define \(B_i := (Q_i, \Sigma , \delta _i, q_0, \{q_0\})\), where \(Q_i\) is the set of \(i\) states \(\{q_0, q_1, \ldots , q_{i-1}\}\). We design the transition function \(\delta _i\) so that for each \(j\), if \(B_i\) is in \(q_j\),
+the running sum is \(j\), modulo \(i\). For each \(q_j\), let \begin {align*}  &amp; \delta _i(q_j, \mathtt {0}) = q_j, \\ &amp; \delta _i(q_j, \mathtt {1}) = q_k, \text { where } k = j + 1 \pmod i, \\ &amp; \delta _i(q_j, \mathtt {2}) = q_k, \text { where } k = j + 2 \pmod i, \text { and} \\ &amp; \delta _i(q_j, \mathrm {RESET}) = q_0.  \end {align*}
+                                                                                  \(\blacksquare \)
+                                                                                  
+                                                                                  
+</p><!-- l. 389 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="the-regular-operations"><span class="titlemark">1.1.2   </span> <a id="x1-140001.1.2"></a>The regular operations</h5>
+<div class="tcolorbox tcolorbox" id="tcolobox-10">
+
+<div class="tcolorbox-content"><!-- l. 392 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Objective. </span>In the preceding section, we introduced and defined finite automata and
+regular languages. We now begin to investigate their properties. </p>
+</div>
+</div>
+<!-- l. 396 --><p class="noindent">                      Doing so will help develop a toolbox of techniques for designing automata to
+recognize particular languages. The toolbox will also include ways of proving that certain other
+languages are non-regular, i.e., beyond the capability of finite automata. We define three
+operations on languages, called the <span class="ec-lmbx-10x-x-109">regular operations</span>, and use them to study properties of the
+regular languages.
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-11">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 401 --><p class="noindent"><span class="head">
+<a id="x1-14001r3"></a><span id="Sipser.definition_1.23"></span>
+<span class="ec-lmbx-10x-x-109">Definition 1.3.</span> </span> Let \(A\) and \(B\) languages. We define the regular operations <span class="ec-lmbx-10x-x-109">union</span>,
+<span class="ec-lmbx-10x-x-109">concatenation</span>, and <span class="ec-lmbx-10x-x-109">star </span>as follows: </p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Union):</span> \(A \cup B = \{x : x \in A \text { or } x \in B\}\).
+        </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Concatenation):</span> \(A \circ B = \{xy : x \in A \text { and } y \in B\}\).
+        </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Star):</span> \(A^* = \{x_1x_2 \cdots x_k : k \geq 0 \text { and each } x_i \in A\}\).</li></ul>
+</div>
+<!-- l. 409 --><p class="noindent"> </p>
+</div>
+</div>
+<!-- l. 412 --><p class="indent">                         The star operation is a bit different from the other two because it applies
+to a single language rather than to two different languages, i.e., the star operation is a <span class="ec-lmri-10x-x-109">unary</span>
+operation. It works by attaching any number of strings in \(A\) together to get a string in the
+new language. Note that the empty string \(\varepsilon \) is always a member of \(A^*\), no matter what \(A\)
+is.
+                                                                                  
+                                                                                  
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-12">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 417 --><p class="noindent"><span class="head">
+<a id="x1-14002r4"></a><span id="Sipser.theorem_1.25"></span>
+<span class="ec-lmbx-10x-x-109">Theorem 1.4.</span> </span> <span class="ec-lmri-10x-x-109">The class of regular languages is closed under the union operation.</span>
+</p>
+</div>
+<!-- l. 419 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-2">
+<!-- l. 422 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>Let \(M_i = (Q_i, \Sigma _i, \delta _i, q_i, F_i)\) recognize \(A_i\). We can construct \(M = (Q, \Sigma , \delta , q_0, F)\) that recognizes \(A_1 \cup A_2\) as follows:
+     </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+  (1) </dt><dd class="enumerate-enumitem">\(Q := (Q_1 \sqcup \{\ast _1\}) \times (Q_2 \sqcup \{\ast _2\})\), where we have the “death states” \(\ast _1, \ast _2\).
+     </dd><dt class="enumerate-enumitem">
+  (2) </dt><dd class="enumerate-enumitem">\(\Sigma := \Sigma _1 \cup \Sigma _2\).
+     </dd><dt class="enumerate-enumitem">
+  (3) </dt><dd class="enumerate-enumitem">We define the transition function \(\delta : Q \times \Sigma \to Q\) by \begin {align*}  \delta ((r_1,r_2), a) := \begin {cases} (\delta _1(r_1,a), \delta _2(r_2,a)), &amp; a \in \Sigma _1 \cap \Sigma _2, \\ (\delta _1(r_1,a), \ast _2), &amp; a \in \Sigma _1 \setminus \Sigma _2, \\ (\ast _1, \delta _2(r_2,a)), &amp; a \in \Sigma _2 \setminus \Sigma _1. \end {cases}  \end {align*}
+     </dd><dt class="enumerate-enumitem">
+  (4) </dt><dd class="enumerate-enumitem">\(q_0 := (q_1, q_2)\).
+     </dd><dt class="enumerate-enumitem">
+  (5) </dt><dd class="enumerate-enumitem">\(F\) is the set of pairs in which either member is an accept state of \(M_1\) or \(M_2\), i.e.,
+                                            \[ F := \{(r_1, r_2) : r_1 \in F_1 \text { or } r_2 \in F_2\}. \]
+      The death states prevent the machine from accepting strings that are purely not of the
+                                                                                  
+                                                                                  
+     form in \(A_1\) or \(A_2\).</dd></dl>
+                                                                                 □
+   </div></details>
+<div class="tcolorbox tcolorbox" id="tcolobox-13">
+
+<div class="tcolorbox-content"><!-- l. 449 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Important Assumption. </span>In similar theorems as in Theorem <a href="#Sipser.theorem_1.25">1.4<!-- tex4ht:ref: Sipser.theorem_1.25  --></a>, we assume for
+simplicity that both \(M_1, M_2\) have the same input alphabet \(\Sigma \). </p>
+</div>
+</div>
+<!-- l. 454 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="the-churchturing-thesis"><span class="titlemark">2   </span> <a id="x1-150002"></a>The Church-Turing thesis</h3>
+<!-- l. 458 --><p class="noindent">
+</p>
+<h4 class="subsectionHead" id="turing-machines"><span class="titlemark">2.1   </span> <a id="x1-160002.1"></a>Turing machines</h4>
+<div class="tcolorbox tcolorbox" id="tcolobox-14">
+
+<div class="tcolorbox-content"><!-- l. 461 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Objective. </span>We examine a much more sophisticated model of a computer, called the
+<span class="ec-lmri-10x-x-109">Turing machine</span>. </p>
+</div>
+</div>
+<!-- l. 466 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="defining-turing-machines"><span class="titlemark">2.1.1   </span> <a id="x1-170002.1.1"></a>Defining Turing machines</h5>
+<!-- l. 468 --><p class="noindent">
+</p>
+<h5 class="likesubsubsectionHead" id=""><a id="x1-18000"></a>Motivating example</h5>
+<!-- l. 470 --><p class="noindent">The Turing machine model uses an “infinite tape” as its <span class="ec-lmri-10x-x-109">unlimited </span>memory. It has
+a tape head that can read and write symbols and move around on the tape. As a
+motivating example, we introduce a Turing machine \(M\) for testing membership in the
+language
+                                                                                  
+                                                                                  
+                                         \[ B = \{ w \mathtt {\#} w : w \in \{\mathtt {0}, \mathtt {1}\}^*\}, \]
+ where the input alphabet is given by \(\Sigma = \{\mathtt {0}, \mathtt {1}, \mathtt {\#}\}\). To solve this problem, one of the obvious algorithms
+would be to “zig-zag” to the corresponding places on the two sides of the \(\mathtt {\#}\) and determine whether
+they match. We design \(M\) to work in this way. On input string \(w\):
+     </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+  (1) </dt><dd class="enumerate-enumitem">Zig-zag across the tape to the corresponding points on either side of the \(\mathtt {\#}\) symbol to
+     check whether these poisitons contain the same symbol. If they do not, or if no \(\mathtt {\#}\) is
+     found, <span class="ec-lmri-10x-x-109">reject</span>. Cross off symbols as they are checked to keep track of which symbols
+     correspond.
+     </dd><dt class="enumerate-enumitem">
+  (2) </dt><dd class="enumerate-enumitem">When all symbols to the left of \(\mathtt {\#}\) have been crossed off, check for any remaining
+     symbols to the right of the \(\mathtt {\#}\). If any symbols remain, <span class="ec-lmri-10x-x-109">reject</span>; otherwise, <span class="ec-lmri-10x-x-109">accept</span>.</dd></dl>
+<!-- l. 488 --><p class="indent">                         The following figure contains several non-consecutive snapshots of \(M\)’s tape
+after it started on input \(\mathtt {011000\#011000}\).
+</p>
+<figure class="figure">
+<!-- l. 492 --><p class="noindent"><img alt="PIC" height="387" src="figures/Sipser.Figure_3.2.png" width="387"/>
+</p>
+<figcaption class="caption"><span class="id"></span><span class="content">[<a href="#cite.0@Sipser.ITC">Sip13</a>] Figure \(3.2\)                                                                    </span></figcaption><!-- tex4ht:label?: x1-18000  -->
+</figure>
+<h5 class="likesubsubsectionHead" id="formal-definition-of-a-turing-machine"><a id="x1-19000"></a>Formal definition of a Turing machine</h5>
+<!-- l. 500 --><p class="noindent">The heart of the definition of a Turing machine is the transition function \(\delta \) because it tells us
+how the machine gets from one step to the next. For a Turing machine, \(\delta \) takes the
+form
+                                         \[ Q \times \Gamma \longrightarrow Q \times \Gamma \times \{\mathrm {L}, \mathrm {R}\}, \]
+ i.e., when the machine is in a certain state \(q\) and the head is over a tape sqaure containing a
+symbol \(a\), and if \(\delta (q,a) = (r,b,\mathrm {L})\), the machine write the symbol \(b\) replacing the \(a\), and goes to state \(r\). The third
+component is either \(\mathrm {L}\) or \(\mathrm {R}\) and indicates whether the head moves to the left or right after
+writing.
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-15">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 510 --><p class="noindent"><span class="head">
+<a id="x1-19001r1"></a><span id="Sipser.definition_3.3"></span>
+<span class="ec-lmbx-10x-x-109">Definition 2.1.</span> </span> A <span class="ec-lmbx-10x-x-109">Turing machine </span>is a \(7\)-tuple, \((Q, \Sigma , \Gamma , \delta , q_0, q_{\text {accept}}, q_{\text {reject}})\), where \(Q, \Sigma , \Gamma \) are finite, and
+        </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+  (1)  </dt><dd class="enumerate-enumitem">\(Q\) is the set of states,
+        </dd><dt class="enumerate-enumitem">
+  (2)  </dt><dd class="enumerate-enumitem">\(\Sigma \) is the input alphabet not containing the <span class="ec-lmbx-10x-x-109">blank symbol</span> \(\sqcup \),
+        </dd><dt class="enumerate-enumitem">
+  (3)  </dt><dd class="enumerate-enumitem">\(\Gamma \) is the tape alphabet, where \(\sqcup \in \Gamma \) and \(\Sigma \subseteq \Gamma \),
+        </dd><dt class="enumerate-enumitem">
+  (4)  </dt><dd class="enumerate-enumitem">\(\delta : Q \times \Gamma \to Q \times \Gamma \times \{\mathrm {L}, \mathrm {R}\}\) is the transition function,
+        </dd><dt class="enumerate-enumitem">
+  (5)  </dt><dd class="enumerate-enumitem">\(q_0 \in Q\) is the start state,
+        </dd><dt class="enumerate-enumitem">
+  (6)  </dt><dd class="enumerate-enumitem">\(q_{\text {accept}} \in Q\) is the accept state, and
+        </dd><dt class="enumerate-enumitem">
+  (7)  </dt><dd class="enumerate-enumitem">\(q_{\text {reject}} \in Q\) is the reject state, where \(q_{\text {reject}} \neq q_{\text {accept}}\).</dd></dl>
+</div>
+<!-- l. 521 --><p class="noindent"> </p>
+</div>
+</div>
+<!-- l. 524 --><p class="indent">   A Turing machine \(M = (Q, \Sigma , \Gamma , \delta , q_0, q_{\text {accept}}, q_{\text {reject}})\) computes as follows:
+     </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+  (1) </dt><dd class="enumerate-enumitem">Initially, \(M\) receives its input \(w = w_1w_2 \cdots w_n \in \Sigma ^*\) on the leftmost \(n\) squares of the tape, and the rest of the
+     tape in blank (i.e., filled with blank symbols \(\sqcup \)).
+     </dd><dt class="enumerate-enumitem">
+  (2) </dt><dd class="enumerate-enumitem">The head starts on the leftmost square of the tape. Note that \(\Sigma \) does not contain the
+     blank symbol, so the first blank appearing on the tape marks the end of the input.
+     </dd><dt class="enumerate-enumitem">
+  (3) </dt><dd class="enumerate-enumitem">Once \(M\) has started, the computation proceeds according to the rules described by the
+     transition function.
+     </dd><dt class="enumerate-enumitem">
+                                                                                  
+                                                                                  
+  (4) </dt><dd class="enumerate-enumitem">The computation continues until it enters either the accetp or reject states, and which
+     point it halts. If neither occurs, \(M\) goes on forever.</dd></dl>
+<!-- l. 536 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="configurations"><span class="titlemark">2.1.2   </span> <a id="x1-200002.1.2"></a>Configurations</h5>
+<div class="tcolorbox tcolorbox" id="tcolobox-16">
+
+<div class="tcolorbox-content"><!-- l. 539 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Objective. </span>We formally describe the way a Turing machine computes. </p>
+</div>
+</div>
+<div class="tcolorbox tcolorbox" id="tcolobox-17">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 543 --><p class="noindent"><span class="head">
+<a id="x1-20001r2"></a>
+<span class="ec-lmbx-10x-x-109">Definition 2.2.</span> </span>As a Turing machine computes, changes occur in the current state,
+the current tape contents, and the current head location. A setting of these three
+itmes is called a <span class="ec-lmbx-10x-x-109">configuration </span>of the Turing machine.
+</p>
+</div>
+<!-- l. 546 --><p class="noindent"> </p>
+</div>
+</div>
+<!-- l. 549 --><p class="noindent">                      Configurations are often represented in a special way. For a state \(q\),
+and two strings \(u\) and \(v\) over the tape alphabet \(\Gamma \), we write \(u q v\) for the configuration, where:
+</p>
+<ul class="itemize1">
+<li class="itemize">The current state is \(q\).
+     </li>
+<li class="itemize">The current tape content is \(uv\).
+     </li>
+<li class="itemize">The current head location is the first symbol of \(v\).</li></ul>
+<details class="collapse-box" open=""><summary>Example 2.3</summary><div class="tcolorbox tcolorbox" id="tcolobox-18">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 559 --><p class="noindent"><span class="head">
+<a id="x1-20002r3"></a>
+<span class="ec-lmbx-10x-x-109">Example 2.3.</span> </span>The expression \(\mathtt {1010}q_3\mathtt {100}\) represents the configuration where the tape is \(\mathtt {1010100}\), the
+current state is \(q_3\), and the head is currently on the third \(\mathtt {1}\).
+</p>
+</div>
+<!-- l. 561 --><p class="noindent"> </p>
+</div>
+</div></details>
+<!-- l. 564 --><p class="indent">                         We say that configuration \(C_1\) <span class="ec-lmbx-10x-x-109">yields </span>configuration \(C_2\) if the Turing machine can
+legally go from \(C_1\) to \(C_2\) in a single step. Formally, suppose we have \(a, b, c \in \Gamma \) and \(u, v \in \Gamma ^*\), and states \(q_i, q_j\). In that case, \(ua q_i bv\)
+and \(u q_j acv\) are two configurations. We say that: </p>
+<ul class="itemize1">
+<li class="itemize">For a leftward move, \(ua q_i bv\) yields \(u q_j acv\) if \(\delta (q_i, b) = (q_j, c, \mathrm {L})\).<span class="footnote-mark"><a href="#fn1x0" id="fn1x0-bk"><sup class="textsuperscript">1</sup></a></span><a id="x1-20003f1"></a>
+</li>
+<li class="itemize">For a rightward move, \(ua q_i bv\) yields \(uac q_j v\) if \(\delta (q_i, b) = (q_j, c , \mathrm {R})\).</li></ul>
+<!-- l. 573 --><p class="indent">                         The <span class="ec-lmbx-10x-x-109">start configuration </span>of \(M\) on input \(w\) is the configuration \(q_0 w\), which
+indicates that the machine is in the start state \(q_0\) with its head at the leftmost position on the
+tape. In an <span class="ec-lmbx-10x-x-109">accepting configuration</span>, the state of the configuration is \(q_{\text {accept}}\). In a <span class="ec-lmbx-10x-x-109">rejecting
+configuration</span>, the state of the configuration is \(q_{\text {reject}}\). Accepting and rejecting configurations are
+<span class="ec-lmbx-10x-x-109">halting configurations </span>and do not yield further configurations. A Turing machine \(M\) <span class="ec-lmbx-10x-x-109">accepts</span>
+input \(w\) if a sequence of configurations \(C_1, C_2, \ldots , C_k\) exsists, where </p>
+<ul class="itemize1">
+<li class="itemize">\(C_1\) is the start configuration of \(M\) on input \(w\),
+     </li>
+<li class="itemize">each \(C_i\) yields \(C_{i+1}\), and
+     </li>
+<li class="itemize">\(C_k\) is an accepting configuration.</li></ul>
+<!-- l. 583 --><p class="noindent">The collection of strings that \(M\) accepts is called the <span class="ec-lmbx-10x-x-109">language of</span> \(M\), or the <span class="ec-lmbx-10x-x-109">language recognized by</span> \(M\),
+denoted by \(L(M)\). We say that a language is <span class="ec-lmbx-10x-x-109">Turing-recognizable </span>(or <span class="ec-lmbx-10x-x-109">recursively enumerable</span>) if
+some Turing machine recognizes it.
+</p><!-- l. 586 --><p class="indent">                         Sometimes distinguishing a machine that is looping from one that is merely
+taking a long time is difficult. For this reason, we prefer Turing machines that halt on all inputs;
+such machines never loop. These machines are called <span class="ec-lmbx-10x-x-109">deciders </span>because they always make a
+decision to accept or reject. A decider that recognizes some language also is said to <span class="ec-lmbx-10x-x-109">decide </span>that
+language. We say that a language is <span class="ec-lmbx-10x-x-109">Turing-decidable </span>(or <span class="ec-lmbx-10x-x-109">recursive</span>) if some Turing machine
+decides it.
+</p><!-- l. 594 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="examples"><span class="titlemark">2.1.3   </span> <a id="x1-210002.1.3"></a>Examples</h5>
+<details class="collapse-box" open=""><summary>Example 2.4</summary><div class="tcolorbox tcolorbox" id="tcolobox-19">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 597 --><p class="noindent"><span class="head">
+<a id="x1-21001r4"></a><span id="Sipser.example_3.7"></span>
+<span class="ec-lmbx-10x-x-109">Example 2.4.</span> </span> We describe a Turing machine \(M\) that decides \(A = \{\mathtt {0}^{2^n} : n \geq 0\}\), i.e., the language
+consisting of all strings of \(\mathtt {0}\) whose length is a power of \(2\).
+</p>
+</div>
+<!-- l. 599 --><p class="noindent"> </p>
+</div>
+</div></details><p>                                                                                                             We define
+\(M = (Q, \Sigma , \Gamma , \delta , q_1, q_{\text {accept}}, q_{\text {reject}})\) as follows. Setting
+                                         \[ Q := \{q_1,\ldots ,q_5, q_{\text {accept}}, q_{\text {reject}} \} \qquad \text {and} \qquad \Sigma := \{\mathtt {0}\} \qquad \text {and} \qquad \Gamma := \{\mathtt {0}, \mathtt {x}, \sqcup \}, \]
+ the transition function \(\delta \) can be described by the following diagram:
+   </p><figure class="figure">
+<!-- l. 614 --><p class="noindent"><img alt="PIC" height="537" src="figures/Sipser.Figure_3.8.png" width="537"/>
+</p>
+<figcaption class="caption"><span class="id"></span><span class="content">[<a href="#cite.0@Sipser.ITC">Sip13</a>] Figure \(3.8\)                                                                    </span></figcaption><!-- tex4ht:label?: x1-21001r2.1.3  -->
+</figure>
+<h4 class="subsectionHead" id="variants-of-turing-machines"><span class="titlemark">2.2   </span> <a id="x1-220002.2"></a>Variants of Turing machines</h4>
+<div class="tcolorbox tcolorbox" id="tcolobox-20">
+
+<div class="tcolorbox-content"><!-- l. 623 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Objective. </span>We examine the standard variants of the Turing machine model, while
+proving that the original model and its “reasonable” variants all recognize the same
+class of languages. </p>
+</div>
+</div>
+<!-- l. 626 --><p class="noindent">                      We call an invariance to certain changes in the definition <span class="ec-lmbx-10x-x-109">robustness</span>. As we
+will see, Turing machines have an extremely high degree of robustness; for instance, suppose we
+allow the tape head to stay put, i.e., the transition function has the form
+                                         \[ \delta : Q \times \Gamma \longrightarrow Q \times \Gamma \times \{\mathrm {L}, \mathrm {R}, \mathrm {S}\}. \]
+ Might this feature allow Turing machines to recognize additional languages, thus adding more to
+the power of the model? The answer is no, as we can covert any Turing machines with the “stay
+put” feature to one that does not have it; we can do so by replacing each stay put
+transition with two transitions: one that move to the right and the second back to the
+left. Likewise, we will show that the variants can stimulate the original machine and
+v.v.
+</p><!-- l. 637 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="multitape-turing-machines"><span class="titlemark">2.2.1   </span> <a id="x1-230002.2.1"></a>Multi-tape Turing machines</h5>
+<!-- l. 639 --><p class="noindent">A <span class="ec-lmbx-10x-x-109">multi-tape Turing machine </span>is like an ordinary Turing machine with several tapes. Each
+tape has its own head for reading and writing. The input is received as the first tape by the first
+tape head, while the other tapes start out blank. The transition function is changed to allow for
+reading, writing, and moving the heads on some or all of the tape simultaneously. Formally, it
+is
+                                                                                  
+                                                                                  
+                                         \[ \delta : Q \times \Gamma ^k \longrightarrow Q \times \Gamma ^k \times \{\mathrm {L}, \mathrm {R}, \mathrm {S}\}^k, \]
+ where \(k\) denotes the number of tapes. The expression
+                                         \[ \delta (q_i, a_1, \ldots , a_k) = (q_j, b_1, \ldots , b_k, \mathrm {L}, \mathrm {R}, \ldots , \mathrm {L}) \]
+ means that if the machine is in state \(q_i\) and the \(i\)-th tape heads are reading the \(i\)-th symbol \(a_i\), then
+the machine goes to state \(q_j\), writes symbols \(b_1\) through \(b_k\), and directs each head to move as
+specified.
+</p><!-- l. 656 --><p class="indent">                         Multi-tape Turing machines appear to be more powerful than ordinary
+Turing machines. However, we can show that they are equivalent in power:
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-21">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 660 --><p class="noindent"><span class="head">
+<a id="x1-23001r5"></a><span id="Sipser.theorem_3.13"></span>
+<span class="ec-lmbx-10x-x-109">Theorem 2.5.</span> </span> <span class="ec-lmri-10x-x-109">Every  multi-tape  Turing  machine  has  an  equivalent  single-tape
+Turing machine.</span>
+</p>
+</div>
+<!-- l. 662 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-3">
+<!-- l. 665 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>On input string \(w = w_1 \cdots w_n\):
+     </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+  (1) </dt><dd class="enumerate-enumitem">First, \(S\) puts its tape into the format that represents all \(k\) tapes of \(M\), using the new tape
+     symbols \(\mathtt {\#}\) and dotted alphabets:
+          <ul class="itemize1">
+<li class="itemize">The symbol \(\mathtt {\#}\) serves as a delimiter to separate the contents of the different tapes.
+          </li>
+<li class="itemize">The dot over an alphabet indicates the place where the head on that tape would
+          be.</li></ul>
+<!-- l. 672 --><p class="noindent">Hence, the formatted tape contains
+                                            \[ \mathtt {\#} \dot {w}_1 w_2 \cdots w_n \mathtt {\#} \dot {\sqcup } \mathtt {\#} \dot {\sqcup } \mathtt {\#} \cdots \mathtt {\#}. \]
+     </p></dd><dt class="enumerate-enumitem">
+  (2) </dt><dd class="enumerate-enumitem">To simulate a single move, \(S\) scans its tape from the first \(\mathtt {\#}\) (which marks the left end) to the
+     \((k + 1)\)st \(\mathtt {\#}\) (which marks the right end). This is to determine the symbols under the virtual heads.
+     Then \(S\) makes a second pass to update the tapes according to the way that \(M\)’s transition
+     function dictates.
+     </dd><dt class="enumerate-enumitem">
+  (3) </dt><dd class="enumerate-enumitem">If at any point \(S\) moves one of the virtual heads to the right onto a \(\mathtt {\#}\), this action signifies that
+     \(M\) has moved the corresponding head onto the previously unread blank portion of that tape.
+     So, \(S\) writes a blank symbol on this tape cell and shifts the tape contents, from this cell
+     until the rightmost \(\mathtt {\#}\), one unit to the right. Then it continues the simulation as
+     before.</dd></dl>
+                                                                                 □
+                                                                                  
+                                                                                  
+   </div></details>
+<!-- l. 685 --><p class="indent">                         From the theorem above (Theorem <a href="#Sipser.theorem_3.13">2.5<!-- tex4ht:ref: Sipser.theorem_3.13  --></a>), we immediately deduce the
+following corollary:
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-22">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 688 --><p class="noindent"><span class="head">
+<a id="x1-23005r6"></a><span id="Sipser.corollary_3.15"></span>
+<span class="ec-lmbx-10x-x-109">Corollary 2.6.</span> </span> <span class="ec-lmri-10x-x-109">A language is Turing-recognizable if and only if some multi-tape
+Turing machine recognizes it.</span>
+</p>
+</div>
+<!-- l. 690 --><p class="noindent"> </p>
+</div>
+</div>
+<!-- l. 695 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="nondeterministic-turing-machines"><span class="titlemark">2.2.2   </span> <a id="x1-240002.2.2"></a>Non-deterministic Turing machines</h5>
+<!-- l. 697 --><p class="noindent">A <span class="ec-lmbx-10x-x-109">non-deterministic Turing machine </span><span id="textcolor1">proceeds</span> according to several possibilities, having the
+transition function of the form
+                                         \[ \delta : Q \times \Gamma \longrightarrow \mathcal {P}(Q \times \Gamma \times \{\mathrm {L}, \mathrm {R}\}), \]
+ where \(\mathcal {P}\) denotes the power set. The computation of a non-deterministic Turing machine is a tree
+whose branches correspond to different possibilities for the machine. If some branch of the
+computation leads to the accept state, the machine accepts its input.
+</p><!-- l. 706 --><p class="indent">                         We show that non-determinism deos not affect the power of the Turing
+machine model:
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-23">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 709 --><p class="noindent"><span class="head">
+<a id="x1-24001r7"></a><span id="Sipser.theorem_3.16"></span>
+<span class="ec-lmbx-10x-x-109">Theorem 2.7.</span> </span> <span class="ec-lmri-10x-x-109">Every non-deterministic Turing machine has an equivalent Turing
+machine.</span>
+</p>
+</div>
+<!-- l. 711 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-4">
+<!-- l. 714 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span><span class="texthl"><span id="textcolor2">(i)</span></span>  Given  a  non-deterministic  Turing  machine  \(N\),  we  construct  a  corresponding
+deterministic Turing machine \(D\) as follows. First, we equip \(D\) with three tapes. By Theorem
+<a href="#Sipser.theorem_3.13">2.5<!-- tex4ht:ref: Sipser.theorem_3.13  --></a>, this arrangement is equivalent to having a single tape. Now, \(D\) uses its three tapes in a
+particular way:
+</p>
+<figure class="figure">
+<img alt="PIC" height="537" src="figures/Sipser.Figure_3.17.png" width="537"/>
+<figcaption class="caption"><span class="id"></span><span class="content">[<a href="#cite.0@Sipser.ITC">Sip13</a>] Figure \(3.17\)                                                                    </span></figcaption><!-- tex4ht:label?: x1-24001r2.2.2  -->
+</figure>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Input tape): </span>The first tape contians the input string and is never altered.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Simulation tape): </span>The second tape maintains a copy of \(N\)’s tape on some branch of
+     its non-deterministic computation.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Address tape): </span>The last tape keeps track of \(D\)’s location in \(N\)’s non-deterministic
+     computation tree.</li></ul>
+<!-- l. 731 --><p class="indent"> <span class="texthl"><span id="textcolor3">(ii-A)</span></span> In particular, consider the data representation on the last tape, i.e., the address tape.
+Every node in the tree have \(\leq b\) children, where \(b\) is the size of the largest set of possible choices given
+by \(N\)’s transition function. To every node in the tree, we assign an address that is a string over the
+                                                                                  
+                                                                                  
+alphabet \(\Gamma _b = \{1,2,\ldots ,b\}\).<span class="footnote-mark"><a href="#fn2x0" id="fn2x0-bk"><sup class="textsuperscript">2</sup></a></span><a id="x1-24003f2"></a>
+Each symbol in the string yells us which choice to make next when simulating a step in one
+branch in \(N\)’s non-deterministic computation.
+</p><!-- l. 736 --><p class="indent"> <span class="texthl"><span id="textcolor4">(ii-B)</span></span> Now, sometimes a symbol may not correspond to any choice if too few choices are
+available for a configuration. In that case, the address is invalid and it doesn’t correspond to any
+node. With such meaning in mind, the last tape contains a string over \(\Gamma _b\). It represents the branch
+of \(N\)’s computation from the root to the node addressed by that string unless the address is
+invalid.
+</p><!-- l. 741 --><p class="indent"> <span class="texthl"><span id="textcolor5">(iii)</span></span> Ultimately, we define \(D\) as follows:
+     </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+  (1) </dt><dd class="enumerate-enumitem">Initially, the first tape contains the input string \(w\), and the second and last tapes are
+     empty.
+     </dd><dt class="enumerate-enumitem">
+  (2) </dt><dd class="enumerate-enumitem">Copy tape \(1\) to tape \(2\) and initialize the string on tape \(3\) to be \(\varepsilon \) (this indicates that we
+     are at the root).
+     </dd><dt class="enumerate-enumitem">
+  (3) </dt><dd class="enumerate-enumitem">Use tape \(2\) to simulate \(N\) with input \(w\) on one branch of its non-deterministic computation.
+     Before each step of \(N\), consult the next symbol on tape \(3\) to determine which choice to make
+     among those allowed by \(N\)’s transition function.
+          <ul class="itemize1">
+<li class="itemize">If no more symbols remain on tape \(3\) or if this non-deterministic choice is invalid,
+          abort this branch by going to stage \(4\).
+          </li>
+<li class="itemize">Also go to stage \(4\) if a rejecting configuration is encountered.
+          </li>
+<li class="itemize">If an accepting configuration is encountered, <span class="ec-lmri-10x-x-109">accept </span>the input.</li></ul>
+</dd><dt class="enumerate-enumitem">
+  (4) </dt><dd class="enumerate-enumitem">Replace the string on tape \(3\) with the next string in the string ordering. Simulate the next
+     branch of \(N\)’s computation by going to stage \(2\).</dd></dl>
+                                                                                 □
+   </div></details>
+<!-- l. 757 --><p class="indent">                         The theorem above (Theorem <a href="#Sipser.theorem_3.16">2.7<!-- tex4ht:ref: Sipser.theorem_3.16  --></a>) immediately yields the following
+corollary:
+                                                                                  
+                                                                                  
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-24">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 760 --><p class="noindent"><span class="head">
+<a id="x1-24009r8"></a>
+<span class="ec-lmbx-10x-x-109">Corollary 2.8.</span> </span><span class="ec-lmri-10x-x-109">A   language   is   Turing-recognizable   if   and   only   if   some
+non-deterministic Turing machine recognizes it.</span>
+</p>
+</div>
+<!-- l. 762 --><p class="noindent"> </p>
+</div>
+</div>
+<!-- l. 767 --><p class="noindent">
+</p>
+<h4 class="subsectionHead" id="defining-algorithms"><span class="titlemark">2.3   </span> <a id="x1-250002.3"></a>Defining algorithms</h4>
+<!-- l. 774 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="references"><a id="x1-26000"></a>References</h3>
+<!-- l. 774 --><p class="noindent">
+</p><dl class="thebibliography"><dt class="thebibliography" id="X0-Sipser.ITC">
+[Sip13]  </dt><dd class="thebibliography" id="bib-1">
+<!-- l. 774 --><p class="noindent"><a id="cite.0@Sipser.ITC"></a>Michael Sipser. <span class="ec-lmri-10x-x-109">Introduction to the Theory of Computation</span>. 3rd ed. Boston, MA:
+        Cengage Learning, 2013. <span class="ec-lmcsc-10x-x-109">isbn</span>: 9781133187790.</p></dd></dl>
+<div class="footnotes"><a id="x1-20004x2.1.2"></a>
+<!-- l. 569 --><p class="noindent"><span class="footnote-mark"><a href="#fn1x0-bk" id="fn1x0"><sup class="textsuperscript">1</sup></a></span><span class="ec-lmr-9">When the tape head is at the left end, we say that the configuration</span> \(q_i bv\) <span class="ec-lmr-9">yields</span> \(q_j cv\) <span class="ec-lmr-9">if the transition is
+left-moving, and it yields</span> \(c q_j v\) <span class="ec-lmr-9">for the right-moving transition.</span></p><a id="x1-24004x2.2.2"></a>
+<!-- l. 733 --><p class="indent"> <span class="footnote-mark"><a href="#fn2x0-bk" id="fn2x0"><sup class="textsuperscript">2</sup></a></span><span class="ec-lmr-9">For example, we assign the address</span> \(231\) <span class="ec-lmr-9">to the node we arrive at by starting at the root, going to its</span> \(2\)<span class="ec-lmr-9">nd child,
+going to that node’s</span> \(3\)<span class="ec-lmr-9">rd child, and finally going to that node’s</span> \(1\)<span class="ec-lmr-9">st child.</span></p> </div>
+</article></div></main><footer class="site-footer"><span>© 2026 Richard A. Oh</span><span>Site updated December 2026</span></footer><dialog id="search-dialog"><div class="search-head"><h2>Search</h2><button id="search-close" aria-label="Close search">×</button></div><input id="search-input" class="search-input" type="search" placeholder="Search the website…" aria-label="Search query"><div id="search-results" aria-live="polite"></div></dialog><div id="ref-preview" class="ref-preview" role="tooltip" hidden></div><script src="../../../assets/site.js" defer></script></body></html>

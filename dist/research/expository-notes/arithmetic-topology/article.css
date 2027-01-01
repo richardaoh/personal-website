@@ -1,0 +1,133 @@
+.math-body :is(table.tabular){border-collapse: collapse; border-spacing: 0;}
+.math-body :is(div.tabular, div.center div.tabular){text-align: center; margin-top:0.5em; margin-bottom:0.5em; }
+.math-body :is(table.tabular td p){margin-top:0em;}
+.math-body :is(table.tabular){margin-left: auto; margin-right: auto;}
+.math-body :is(div.td00){ margin-left:0pt; margin-right:0pt; }
+.math-body :is(div.td01){ margin-left:0pt; margin-right:5pt; }
+.math-body :is(div.td10){ margin-left:5pt; margin-right:0pt; }
+.math-body :is(div.td11){ margin-left:5pt; margin-right:5pt; }
+.math-body :is(td.td00){ padding-left:0pt; padding-right:0pt; }
+.math-body :is(td.td01){ padding-left:0pt; padding-right:5pt; }
+.math-body :is(td.td10){ padding-left:5pt; padding-right:0pt; }
+.math-body :is(td.td11){ padding-left:5pt; padding-right:5pt; }
+.math-body :is(.hline hr, .cline hr){ height : 0px; margin:0px; }
+.math-body :is(.hline td, .cline td){ padding: 0; }
+.math-body :is(.hline hr, .cline hr){border:none;border-top:1px solid black;}
+.math-body :is(.hline){border-top: 1px solid black;}
+.math-body :is(.hline + .vspace:last-child){display:none;}
+.math-body :is(.hline:first-child){border-bottom:1px solid black;border-top:none;}
+.math-body #tcolobox-1 .tcolorbox-title{color: #FFFFFF; background-color: #FFBFBF;}
+.math-body #tcolobox-1 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #FFBFBF;}
+.math-body #tcolobox-2 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-2 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #BF0000;}
+.math-body #tcolobox-3 .tcolorbox-title{color: #FFFFFF; background-color: #800080;}
+.math-body #tcolobox-3 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #800080;}
+.math-body #tcolobox-4 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-4 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}
+.math-body #tcolobox-5 .tcolorbox-title{color: #FFFFFF; background-color: #00BF00;}
+.math-body #tcolobox-5 .tcolorbox-content{color: #000000; background-color: #F2FFF2; border: 2px solid #00BF00;}
+.math-body #tcolobox-6 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-6 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #BF0000;}
+.math-body #tcolobox-7 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-7 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}
+.math-body span#textcolor1{background-color:#FFFF00}
+.math-body span#textcolor2{background-color:#FFFF00}
+.math-body span#textcolor3{background-color:#FFFF00}
+.math-body #tcolobox-8 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-8 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}
+.math-body #tcolobox-9 .tcolorbox-title{color: #FFFFFF; background-color: #FFBFBF;}
+.math-body #tcolobox-9 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #FFBFBF;}
+.math-body #tcolobox-10 .tcolorbox-title{color: #FFFFFF; background-color: #0000BF;}
+.math-body #tcolobox-10 .tcolorbox-content{color: #000000; background-color: #F2F2FF; border: 2px solid #0000BF;}
+.math-body #tcolobox-11 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-11 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}
+.math-body #tcolobox-12 .tcolorbox-title{color: #FFFFFF; background-color: #FFBFBF;}
+.math-body #tcolobox-12 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #FFBFBF;}
+.math-body #tcolobox-13 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-13 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #BF0000;}
+.math-body #tcolobox-14 .tcolorbox-title{color: #FFFFFF; background-color: #FFBFBF;}
+.math-body #tcolobox-14 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #FFBFBF;}
+.math-body #tcolobox-15 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-15 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #BF0000;}
+.math-body #tcolobox-16 .tcolorbox-title{color: #FFFFFF; background-color: #800080;}
+.math-body #tcolobox-16 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #800080;}
+.math-body #tcolobox-17 .tcolorbox-title{color: #FFFFFF; background-color: #808080;}
+.math-body #tcolobox-17 .tcolorbox-content{color: #000000; background-color: #F2F2F2; border: 2px solid #808080;}
+.math-body #tcolobox-18 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-18 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #BF0000;}
+.math-body #tcolobox-19 .tcolorbox-title{color: #FFFFFF; background-color: #FFBFBF;}
+.math-body #tcolobox-19 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #FFBFBF;}
+.math-body #tcolobox-20 .tcolorbox-title{color: #FFFFFF; background-color: #800080;}
+.math-body #tcolobox-20 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #800080;}
+.math-body #tcolobox-21 .tcolorbox-title{color: #FFFFFF; background-color: #0000BF;}
+.math-body #tcolobox-21 .tcolorbox-content{color: #000000; background-color: #F2F2FF; border: 2px solid #0000BF;}
+.math-body #tcolobox-22 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-22 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}
+.math-body #tcolobox-23 .tcolorbox-title{color: #FFFFFF; background-color: #FFBFBF;}
+.math-body #tcolobox-23 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #FFBFBF;}
+.math-body #tcolobox-24 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-24 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #BF0000;}
+.math-body #tcolobox-25 .tcolorbox-title{color: #FFFFFF; background-color: #0000BF;}
+.math-body #tcolobox-25 .tcolorbox-content{color: #000000; background-color: #F2F2FF; border: 2px solid #0000BF;}
+.math-body span#textcolor4{background-color:#FFFF00}
+.math-body span#textcolor5{background-color:#FFFF00}
+.math-body #tcolobox-26 .tcolorbox-title{color: #FFFFFF; background-color: #00BF00;}
+.math-body #tcolobox-26 .tcolorbox-content{color: #000000; background-color: #F2FFF2; border: 2px solid #00BF00;}
+.math-body #tcolobox-27 .tcolorbox-title{color: #FFFFFF; background-color: #00BF00;}
+.math-body #tcolobox-27 .tcolorbox-content{color: #000000; background-color: #F2FFF2; border: 2px solid #00BF00;}
+.math-body #tcolobox-28 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-28 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}
+.math-body #tcolobox-29 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-29 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}
+.math-body span#textcolor6{background-color:#FFFF00}
+.math-body span#textcolor7{background-color:#FFFF00}
+.math-body span#textcolor8{background-color:#FFFF00}
+.math-body #tcolobox-30 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-30 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}
+.math-body span#textcolor9{background-color:#FFFF00}
+.math-body span#textcolor10{background-color:#FFFF00}
+.math-body span#textcolor11{background-color:#FFFF00}
+.math-body #tcolobox-31 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-31 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}
+.math-body #tcolobox-32 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-32 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}
+.math-body #tcolobox-33 .tcolorbox-title{color: #FFFFFF; background-color: #FFBFBF;}
+.math-body #tcolobox-33 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #FFBFBF;}
+.math-body #tcolobox-34 .tcolorbox-title{color: #FFFFFF; background-color: #FFBFBF;}
+.math-body #tcolobox-34 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #FFBFBF;}
+.math-body span#textcolor12{color:#FF8000}
+.math-body #tcolobox-35 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-35 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #BF0000;}
+.math-body #tcolobox-36 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-36 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}
+.math-body #tcolobox-37 .tcolorbox-title{color: #FFFFFF; background-color: #00BF00;}
+.math-body #tcolobox-37 .tcolorbox-content{color: #000000; background-color: #F2FFF2; border: 2px solid #00BF00;}
+.math-body #tcolobox-38 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-38 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}
+.math-body #tcolobox-39 .tcolorbox-title{color: #FFFFFF; background-color: #0000BF;}
+.math-body #tcolobox-39 .tcolorbox-content{color: #000000; background-color: #F2F2FF; border: 2px solid #0000BF;}
+.math-body #tcolobox-40 .tcolorbox-title{color: #FFFFFF; background-color: #FFBFBF;}
+.math-body #tcolobox-40 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #FFBFBF;}
+.math-body #tcolobox-41 .tcolorbox-title{color: #FFFFFF; background-color: #0000BF;}
+.math-body #tcolobox-41 .tcolorbox-content{color: #000000; background-color: #F2F2FF; border: 2px solid #0000BF;}
+.math-body #tcolobox-42 .tcolorbox-title{color: #FFFFFF; background-color: #0000BF;}
+.math-body #tcolobox-42 .tcolorbox-content{color: #000000; background-color: #F2F2FF; border: 2px solid #0000BF;}
+.math-body span#textcolor13{background-color:#FFFF00}
+.math-body span#textcolor14{background-color:#FFFF00}
+.math-body #tcolobox-43 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-43 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}
+.math-body span#textcolor15{color:#FF8000}
+.math-body #tcolobox-44 .tcolorbox-title{color: #FFFFFF; background-color: #800080;}
+.math-body #tcolobox-44 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #800080;}
+.math-body #tcolobox-45 .tcolorbox-title{color: #FFFFFF; background-color: #800080;}
+.math-body #tcolobox-45 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #800080;}
+.math-body #tcolobox-46 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-46 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}
+.math-body #tcolobox-47 .tcolorbox-title{color: #FFFFFF; background-color: #800080;}
+.math-body #tcolobox-47 .tcolorbox-content{color: #000000; background-color: #FFF2F2; border: 2px solid #800080;}
+.math-body #tcolobox-48 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-48 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}
+.math-body span#textcolor16{background-color:#FFFF00}
+.math-body span#textcolor17{background-color:#FFFF00}
+.math-body #tcolobox-49 .tcolorbox-title{color: #FFFFFF; background-color: #BF0000;}
+.math-body #tcolobox-49 .tcolorbox-content{color: #000000; background-color: #FFFFE5; border: 2px solid #BF0000;}

@@ -1,0 +1,1332 @@
+<!doctype html><html lang="en" data-base="../../../"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Knots and Primes: An Introduction to Arithmetic Topology | Richard A. Oh</title><link rel="stylesheet" href="../../../assets/site.css"><link rel="canonical" href="https://richardaoh.com/research/expository-notes/arithmetic-topology/"><link rel="stylesheet" href="article.css"><script>window.MathJax={tex:{tags:'ams'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"></script></head><body><header class="site-header"><div class="nav-inner"><a class="brand" href="../../../">Richard A. Oh</a><button class="mobile-menu" aria-expanded="false" aria-controls="navigation">Menu</button><nav id="navigation" class="nav-menu" aria-label="Main navigation"><a href="../../../">About</a><details><summary>Research</summary><div class="dropdown"><a href="../../../research/current-studies/">Current Studies</a><a href="../../../research/projects/">Projects &amp; Personal Investigations</a><a href="../../../research/expository-notes/">Expository Notes</a></div></details><a href="../../../personal-interests/">Personal Interests</a><details><summary>Resources</summary><div class="dropdown"><a href="../../../resources/probabilistic-topology/">Probabilistic Topology</a><a href="../../../resources/lean/"><code class="lean-nav-label"><span class="lean-l">L</span><span class="lean-e">E</span><span class="lean-forall"><span class="lean-forall-glyph">∀</span></span><span class="lean-n">N</span></code></a></div></details><button class="icon" id="search-open" type="button" aria-label="Search website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></nav></div></header><main class="page article-page"><aside class="toc" aria-label="Table of contents"><h2>Contents</h2><a class="sectionToc" href="#personal-preface">1 Personal Preface</a><a class="sectionToc" href="#preliminaries-fundamental-groups-galois-groups">2 Preliminaries: fundamental groups &amp; Galois groups</a><a class="subsectionToc" href="#the-case-of-topological-spaces">2.1 The case of topological spaces</a><a class="subsubsectionToc" href="#fundamental-groups">2.1.1 Fundamental groups</a><a class="subsubsectionToc" href="#">2.1.2 Knot groups</a><a class="subsubsectionToc" href="#covering-spaces">2.1.3 Covering spaces</a><a class="subsectionToc" href="#the-case-of-arithmetic-rings">2.2 The case of arithmetic rings</a><a class="sectionToc" href="#piecewise-linear-structures">A Piecewise linear structures</a><a class="sectionToc" href="#piecewise-linear-topology">B Piecewise Linear Topology</a><a class="subsectionToc" href="#polyhedra-and-plmaps">B.1 Polyhedra and PL-maps</a><a class="subsubsectionToc" href="#notations">B.1.1 Notations</a><a class="subsubsectionToc" href="#polyhedra">B.1.2 Polyhedra</a><a class="subsubsectionToc" href="#piecewiselinear-maps">B.1.3 Piecewise-linear maps</a><a class="subsectionToc" href="#complexes">B.2 Complexes</a><a class="subsubsectionToc" href="#simplices">B.2.1 Simplices</a><a class="subsubsectionToc" href="#cells">B.2.2 Cells</a><a class="sectionToc" href="#knot-theory">C Knot Theory</a><a class="subsectionToc" href="#defining-knots-and-knot-equivalence">C.1 Defining knots and knot equivalence</a><a class="subsubsectionToc" href="#defining-knots">C.1.1 Defining knots</a><a class="subsubsectionToc" href="#2">C.1.2 Defining knot equivalence (ambient isotopy)</a><a class="subsectionToc" href="#working-in-the-plcategory">C.2 Working in the PL-category</a><a class="subsubsectionToc" href="#3">C.2.1 Preventing “wild” knot behaviors</a><a class="subsubsectionToc" href="#simplicial-orientation">C.2.2 Simplicial orientation</a><a class="subsectionToc" href="#knot-projections">C.3 Knot projections</a><a class="subsectionToc" href="#seifert-surfaces-and-genus">C.4 Seifert surfaces and genus</a><a class="sectionToc" href="#review-of-algebra">D Review of algebra</a><a class="subsectionToc" href="#field-extensions">D.1 Field extensions</a><a class="sectionToc" href="#references">References</a></aside><div><div class="article-head"><div class="eyebrow">Expository Notes</div><h1>Knots and Primes: An Introduction to Arithmetic Topology</h1><div class="article-subjects"><span class="tag">Arithmetic Topology</span></div><p class="article-meta">Richard A. Oh · Ongoing</p><div class="article-tools"><button id="expand-all">Expand all</button><button id="collapse-all">Collapse all</button></div></div><article class="math-body">
+
+
+
+<div class="tcolorbox tcolorbox" id="tcolobox-1">
+
+<div class="tcolorbox-content"><!-- l. 145 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Note. </span>The following is an ongoing reading of [<a id="x1-1001"></a><a href="#cite.0@M.KP:IAT">Mor24</a>]. </p>
+</div>
+</div>
+<!-- l. 150 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="personal-preface"><span class="titlemark">1   </span> <a id="x1-20001"></a>Personal Preface</h3>
+<!-- l. 154 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="preliminaries-fundamental-groups-galois-groups"><span class="titlemark">2   </span> <a id="x1-30002"></a>Preliminaries: fundamental groups &amp; Galois groups</h3>
+<!-- l. 158 --><p class="noindent">
+</p>
+<h4 class="subsectionHead" id="the-case-of-topological-spaces"><span class="titlemark">2.1   </span> <a id="x1-40002.1"></a>The case of topological spaces</h4>
+<div class="tcolorbox tcolorbox" id="tcolobox-2">
+
+<div class="tcolorbox-content"><!-- l. 161 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Important  Assumption.  </span>Throughout  the  writing,  any  topological  space  is
+assumed to be a PL-manifold, and any map between topological spaces is assumed
+to be a PL-map (with obvious exceptions). </p>
+</div>
+</div>
+<!-- l. 166 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="fundamental-groups"><span class="titlemark">2.1.1   </span> <a id="x1-50002.1.1"></a>Fundamental groups</h5>
+<!-- l. 168 --><p class="noindent">Let \(X\) be a connected topological space. For paths \(\gamma , \gamma ' : [0,1] \to X\) with \(\gamma (1) = \gamma '(0)\), we define a path \begin {align*}  \gamma \vee \gamma ' : [0,1] &amp; \longrightarrow X, \\ t &amp; \longmapsto \begin {cases} \gamma (2t), &amp; 0 \leq t \leq 1/2, \\ \gamma '(2t - 1), &amp; 1/2 \leq t \leq 1. \end {cases}  \end {align*}
+</p><!-- l. 179 --><p class="indent">   Fix a basepoint \(x \in X\), and let \(\Omega (X,x)\) denote the set of loops in \(X\) based at \(x\). For \(l, l' \in \Omega (X,x)\), we say that \(l\) and \(l'\) are
+homotopic, written \(l \simeq _x l'\), if there is a homotopy \(l_t : [0,1] \to X\) connecting \(l\) and \(l'\) so that \(l_t \in \Omega (X,x)\) for every \(t \in [0,1]\). Let \(\pi _1(X,x)\) denote the
+set of equivalence classes, \(\Omega (X,x) / \simeq _x\,\), and let \([l]\) denote the equivalence class of \(l \in \Omega (X,x)\). Then \(\pi _1(X,x)\) forms a group by the
+well-defined multiplication \([l] \cdot [l'] := [l \vee l']\). This is called the <span class="ec-lmbx-10x-x-109">fundamental group </span>of \(X\) with basepoint
+\(x\).
+                                                                                  
+                                                                                  
+</p><!-- l. 185 --><p class="indent">                         For another basepoint \(x'\), the correspondence \([l] \mapsto [\gamma ^{-1} \vee \ell \vee \gamma ]\) gives an isomorphism \(\pi _1(X,x) \simeq \pi _1(X,x')\), where \(\gamma \)
+is a path from \(x\) to \(x'\). Hence, we sometimes omit the basepoint and write simply \(\pi _1(X)\). A continuous
+map \(f: X \to Y\) induces a homomorphism \begin {align*}  f_* : \pi _1(X, x) &amp; \longrightarrow \pi _1(Y, f(x)), \\ [l] &amp; \longmapsto [f \circ l],  \end {align*}
+</p><!-- l. 193 --><p class="indent">   and we have \(f_* = g_*\) if \(f,g : X \to Y\) are homotopic and \(f(x) = g(x)\). Note that there is a close connection between \(\pi _1(X)\) and the first homology
+group \(H_1(X;\mathbb {Z})\) by Hurewicz:<span class="footnote-mark"><a href="#fn1x0" id="fn1x0-bk"><sup class="textsuperscript">1</sup></a></span><a id="x1-5001f1"></a>
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-3">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 197 --><p class="noindent"><span class="head">
+<a id="x1-5004r1"></a>
+<span class="ec-lmbx-10x-x-109">Fact 2.1 </span>(Hurewicz)<span class="ec-lmbx-10x-x-109">.</span> </span>Let \(X\) be a topological space. By regarding loops as singular
+\(1\)-cycles, we obtain a natural homomorphism \(h : \pi _1(X, x) \to H_1(X;\mathbb {Z})\). If \(X\) is path connected, then \(h\) is surjective
+and has kernel the commutator subgroup of \(\pi _1(X)\). Hence, \(h\) induces an isomorphism from
+the abelianization of \(\pi _1(X)\) onto \(H_1(X;\mathbb {Z})\).
+</p>
+</div>
+<!-- l. 202 --><p class="noindent"> </p>
+</div>
+</div>
+<!-- l. 207 --><p class="noindent">
+</p>
+<h5 class="likesubsubsectionHead" id="the-van-kampen-theorem"><a id="x1-6000"></a>The van Kampen theorem</h5>
+<!-- l. 209 --><p class="noindent">The <span class="ec-lmbx-10x-x-109">van Kampen theorem </span>provides a useful method to present a fundamental group in terms
+of generators and relations. Suppose a space \(X\) is decomposed as the union of a collection of
+path-connected open subsets \(U_\alpha \), each of which contains the basepoints \(x \in X\). By the universal property
+of the free product, the homomorphisms \((\iota _\alpha )_\ast : \pi _1(U_\alpha ) \to \pi _1(X)\) induced by the inclusion \(\iota _\alpha : U_\alpha \hookrightarrow X\) extend to a homomorphism
+\begin {align*}  \Phi : \ast _\alpha \pi _1(U_\alpha ) &amp; \longrightarrow \pi _1(X), \\ g_1 \cdots g_m &amp; \longmapsto (\iota _{\alpha _1})_\ast (g_1) \cdots (\iota _{\alpha _m})_\ast (g_m),  \end {align*}
+</p><!-- l. 217 --><p class="indent">   where \(g_i \in \pi _1(U_{\alpha _i})\). Let \((\iota _{\alpha \beta })_\ast : \pi _1(U_\alpha \cap U_\beta ) \to \pi _1(U_\alpha )\) be the homomorphism induced by the inclusion \(\iota _{\alpha \beta } : U_\alpha \cap U_\beta \hookrightarrow U_\alpha \).
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-4">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 221 --><p class="noindent"><span class="head">
+<a id="x1-6001r2"></a>
+<span class="ec-lmbx-10x-x-109">Theorem 2.2 </span>(van Kampen)<span class="ec-lmbx-10x-x-109">.</span> </span><span class="ec-lmri-10x-x-109">If</span> \(X\) <span class="ec-lmri-10x-x-109">is the union of path-connected open sets</span> \(U_\alpha \) <span class="ec-lmri-10x-x-109">each
+containing  the  basepoint</span>  \(x \in X\)  <span class="ec-lmri-10x-x-109">and  if  each  intersection</span>  \(U_\alpha \cap U_\beta \)  <span class="ec-lmri-10x-x-109">is  path-connected,  then  the
+homomorphism</span> \(\Phi : \ast _\alpha \pi _1(U_\alpha ) \to \pi _1(X)\) <span class="ec-lmri-10x-x-109">is surjective. If in addition each intersection</span> \(U_\alpha \cap U_\beta \cap U_\gamma \) <span class="ec-lmri-10x-x-109">is path-connected,
+then the kernel of</span> \(\Phi \) <span class="ec-lmri-10x-x-109">is the normal subgroup</span> \(N\) <span class="ec-lmri-10x-x-109">generated by all elements of the form</span> \((\iota _{\alpha \beta })_\ast (w) (\iota _{\beta \alpha })_\ast (w)^{-1}\)
+<span class="ec-lmri-10x-x-109">for</span> \(w \in \pi _1(U_\alpha \cap U_\beta )\)<span class="ec-lmri-10x-x-109">, and hence</span> \(\Phi \) <span class="ec-lmri-10x-x-109">induces an isomorphism</span> \(\pi _1(X) \simeq \ast _\alpha \pi _1(U_\alpha ) / N\)<span class="ec-lmri-10x-x-109">.</span>
+</p>
+</div>
+<!-- l. 224 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-box" open=""><summary>Example 2.3</summary><div class="tcolorbox tcolorbox" id="tcolobox-5">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 228 --><p class="noindent"><span class="head">
+<a id="x1-6002r3"></a>
+<span class="ec-lmbx-10x-x-109">Example 2.3 </span>(Handlebody)<span class="ec-lmbx-10x-x-109">.</span> </span>The handlebody \(H_g\) is homotopy equivalent to the wedge
+of \(g\) circles \(B_g\), and thus the van Kampen theorem yields \(\pi _1(H_g) = \pi _1(B_g) = \langle x_1,\ldots ,x_g \rangle \).
+</p>
+</div>
+<!-- l. 230 --><p class="noindent"> </p>
+</div>
+</div></details>
+<!-- l. 235 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id=""><span class="titlemark">2.1.2   </span> <a id="x1-70002.1.2"></a>Knot groups</h5>
+<!-- l. 237 --><p class="noindent">A <span class="ec-lmbx-10x-x-109">knot</span> \(K\) is the image of an embedding of \(S^1\) into \(S^3\).
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-6">
+
+<div class="tcolorbox-content"><!-- l. 240 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Important Assumption. </span>Since we’re working in the PL-category, a knot is always
+a simple closed polygonal curve. </p>
+</div>
+</div>
+<ul class="itemize1">
+<li class="itemize">We denote by \(V_K\) a <span class="ec-lmbx-10x-x-109">tubular neighborhoood </span>of \(K\).
+     </li>
+<li class="itemize">The complement \(X_K := S^3 \setminus \mathrm {Int}(V_K)\) is called the <span class="ec-lmbx-10x-x-109">knot exterior</span>, which is a compact \(3\)-manifold with a
+     boundary of a \(2\)-dimensional torus.</li></ul>
+<figure class="figure">
+<!-- l. 250 --><p class="noindent"><img alt="PIC" height="322" src="figures/Morishita.Figure_2.5.png" width="322"/>
+</p>
+<figcaption class="caption"><span class="id"></span><span class="content">[<a href="#cite.0@M.KP:IAT">Mor24</a>] Figure \(2.5\): A meridian \(\alpha \) and a longitude \(\beta \) of a trefoil knot.                        </span></figcaption><!-- tex4ht:label?: x1-70002.1.2  -->
+</figure>
+<ul class="itemize1">
+<li class="itemize">A <span class="ec-lmbx-10x-x-109">meridian </span>of \(K\) is a closed (oriented) curve which is the boundary of a disk \(D^2\) in \(V_K\).
+     </li>
+<li class="itemize">A <span class="ec-lmbx-10x-x-109">longitude </span>of \(K\) is a closed curve on \(\partial X_K\) which intersects with a meridian at one point and
+     is null-homologous in \(X_K\).<span class="footnote-mark"><a href="#fn2x0" id="fn2x0-bk"><sup class="textsuperscript">2</sup></a></span><a id="x1-7002f2"></a></li></ul>
+<h5 class="likesubsubsectionHead" id="working-between-r-and-s"><a id="x1-8000"></a>Working between \(\mathbb {R}^3\) and \(S^3\)</h5>
+<!-- l. 263 --><p class="noindent">Recall the standard PL \(n\)-sphere \(S^n\) is the boundary of the \((n + 1)\)-dimensional cube, i.e., \(S^n := \partial [-1,1]^{n+1}\).
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-7">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 266 --><p class="noindent"><span class="head">
+<a id="x1-8001r4"></a><span id="RS.exercise_3.20"></span>
+<span class="ec-lmbx-10x-x-109">Proposition 2.4.</span> </span> <span class="ec-lmri-10x-x-109">Let</span> \(S^3\) <span class="ec-lmri-10x-x-109">be the standard PL</span> \(3\)<span class="ec-lmri-10x-x-109">-sphere and set</span> \(\infty := (0,0,0,1) \in S^3\)<span class="ec-lmri-10x-x-109">. Then</span>
+                                                   \[ \mathbb {R}^3 \cong _{\mathrm {PL}} S^3 \setminus \{\infty \}. \]
+</p>
+</div>
+<!-- l. 273 --><p class="noindent"></p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-1">
+<!-- l. 276 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span><span class="texthl"><span id="textcolor1">(i)</span></span> We first decompose \(\mathbb {R}^3\) and \(S^3 \setminus \{\infty \}\), respectively. Let \(Q_r := [-r,r]^3\) for each \(r &gt; 0\). </p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Decomposition of</span> \(\mathbb {R}^3\)<span class="ec-lmbx-10x-x-109">): </span>To decompose \(\mathbb {R}^3\), define \(D_i := Q_{i+1} \setminus \mathrm {Int}(Q_i)\) for each \(i \geq 1\). Then
+                                            \[ \mathbb {R}^3 = Q_1 \cup \bigcup _{i = 1}^\infty D_i. \]
+     </li>
+<li class="itemize">
+<!-- l. 285 --><p class="noindent"><span class="ec-lmbx-10x-x-109">(Decomposition of</span> \(S^3 \setminus \{\infty \}\)<span class="ec-lmbx-10x-x-109">): </span>To decompose \(S^n \setminus \{\infty \}\), observe that \begin {align*}  S^3 &amp; = \partial (Q_1 \times [-1,1]) \\ &amp; = (\textcolor {blue}{Q_1 \times \{-1\}}) \cup (\textcolor {magenta}{\partial Q_1 \times [-1,1]}) \cup (Q_1 \times \{1\}).  \end {align*}
+     </p><!-- l. 292 --><p class="noindent">Define \(E_1 := \textcolor {magenta}{\partial Q_1 \times [-1,1]}\) and, for each \(i \geq 2\),
+                                            \[ E_i := \left ( Q_{\frac {1}{i-1}} \setminus \mathrm {Int}(Q_{\frac {1}{i}}) \right ) \times \{1\}. \]
+      Then
+                                                                                  
+                                                                                  
+                                            \[ S^3 \setminus \{\infty \} = (\textcolor {blue}{Q_1 \times \{-1\}}) \cup \bigcup _{i=1}^\infty E_i. \]
+     </p></li></ul>
+<!-- l. 303 --><p class="noindent">Importantly, both decompositions are locally finite. <br class="newline"/><span class="texthl"><span id="textcolor2">(ii)</span></span> By the combinatorial annulus theorem (e.g., [<a id="x1-8002"></a><a href="#cite.0@RS.IPLT">RS82</a>] Corollary \(3.19\)), given two PL \(n\)-balls \(A\) and \(B\)
+with \(A \subseteq \mathrm {Int}(B)\),
+                                         \[ \overline {B \setminus A} \cong _{\mathrm {PL}} S^{n-1} \times I, \]
+ where \(I = [-1,1]\). We apply can this result to our decompositions of \(\mathbb {R}^3\) and \(S^3 \setminus \{\infty \}\), respectively, to deduce:
+\begin {align*}  D_i = \overline {Q_{i+1} \setminus Q_i} &amp; \cong _{\mathrm {PL}} S^2 \times I, &amp; i \geq 1, \\ E_i = \overline {Q_{\frac {1}{i - 1}} \setminus Q_{\frac {1}{i}}} \times \{1\} &amp; \cong _{\mathrm {PL}} S^2 \times I, &amp; i \geq 2.  \end {align*}
+</p><!-- l. 323 --><p class="indent">   For the case \(i = 1\), by the definition of the standard PL \(2\)-sphere,
+                                         \[ E_1 = \partial Q_1 \times [-1,1] \cong _{\mathrm {PL}} S^2 \times I. \]
+ Consequently,
+                                                                                  
+                                                                                  
+                                         \[ D_i \cong _{\mathrm {PL}} S^2 \times I \cong _{\mathrm {PL}} E_i. \]
+ <span class="texthl"><span id="textcolor3">(iii)</span></span> Lastly, we construct compatible PL-homeomorphisms between \(D_i\) and \(E_i\), and glue these maps
+together. Consider the natural PL-homeomorphism \begin {align*}  f_0 : Q_1 &amp; \longrightarrow Q_1 \times \{-1\} \\ x &amp; \longmapsto (-x,-1).  \end {align*}
+                                                                                 □
+</p>
+</div></details>
+<div class="tcolorbox tcolorbox" id="tcolobox-8">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 380 --><p class="noindent"><span class="head">
+<a id="x1-8003r5"></a>
+<span class="ec-lmbx-10x-x-109">Theorem 2.5 </span>(Equivalence of ambient spaces for PL-knots)<span class="ec-lmbx-10x-x-109">.</span> </span><span class="ec-lmri-10x-x-109">Identify</span> \(\mathbb {R}^3\) <span class="ec-lmri-10x-x-109">with</span> \(S^3 \setminus \{\infty \}\) <span class="ec-lmri-10x-x-109">by a
+PL-homeomorphism. Then the inclusion</span> \(\iota : \mathbb {R}^3 \hookrightarrow S^3\) <span class="ec-lmri-10x-x-109">induces a bijection</span>
+                                                   \[ \frac {\{ \text {PL-knots in $\mathbb {R}^3$} \}}{\text {ambient PL-isotopy}} \longleftrightarrow \frac {\{ \text {PL-knots in $S^3$} \}}{\text {ambient PL-isotopy}}. \]
+</p>
+</div>
+<!-- l. 387 --><p class="noindent"></p>
+</div>
+</div><p>                                                                                                       Let \(\mathfrak {K}(M)\)
+denote the set of PL-knots in \(M\), and let \(\sim _M\) denote ambient PL-isotopy in \(M\). Then the theorem asserts
+that the inclusion \(\iota : \mathbb {R}^3 \hookrightarrow S^3\) induces a bijection \begin {align*}  \iota _* : \mathfrak {K}(M) / \sim _{\mathbb {R}^3} &amp; \longrightarrow \mathfrak {K}(S^3)/\sim _{S^3}, \\ [K] &amp; \longmapsto [\iota (K)].  \end {align*}
+     </p><ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Well-definedness):</span>
+</li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Surjectivity):</span>
+</li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Injectivity):</span></li></ul>
+<!-- l. 406 --><p class="noindent">
+</p>
+<h5 class="likesubsubsectionHead" id="the-wirtinger-presentation"><a id="x1-9000"></a>The Wirtinger presentation</h5>
+<div class="tcolorbox tcolorbox" id="tcolobox-9">
+
+<div class="tcolorbox-content"><!-- l. 409 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Note. </span>The following is based on Section \(4.2.3\) of [<a id="x1-9001"></a><a href="#cite.0@Stillwell.CTCGT">Sti93</a>]. </p>
+</div>
+</div>
+<!-- l. 412 --><p class="noindent">                      The fundametal group \(\pi _1(X_K) = \pi _1(S^3 \setminus K)\) is called the <span class="ec-lmbx-10x-x-109">knot group </span>of \(K\) and is denoted
+by \(G_K\). Note that it does the matter if we compute the knot group with respect to \(S^3\) or
+\(\mathbb {R}^3\):
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-10">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 416 --><p class="noindent"><span class="head">
+<a id="x1-9002r6"></a>
+<span class="ec-lmbx-10x-x-109">Claim 2.6.</span> </span><span class="ec-lmri-10x-x-109">Let</span> \(K \subseteq S^3\) <span class="ec-lmri-10x-x-109">be a knot. Choose</span> \(\infty \in S^3 \setminus K\) <span class="ec-lmri-10x-x-109">and identify</span> \(S^3 \setminus \{\infty \}\) <span class="ec-lmri-10x-x-109">with</span> \(\mathbb {R}^3\)<span class="ec-lmri-10x-x-109">. Then the inclusion</span> \(\iota : \mathbb {R}^3 \hookrightarrow S^3\) <span class="ec-lmri-10x-x-109">induces
+an isomorphism</span> \(\pi _1(\mathbb {R}^3 \setminus K) \simeq \pi _1(S^3 \setminus K)\)<span class="ec-lmri-10x-x-109">.</span>
+</p>
+</div>
+<!-- l. 420 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-2">
+<!-- l. 423 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>Choose \(R &gt; 0\) such that \(K \subseteq B_R(0)\) in \(\mathbb {R}^3\). Consider the open cover of \(S^3 \setminus K\) given by \(U = \mathbb {R}^3 \setminus K\) and \(V = \{\infty \} \cup (\mathbb {R}^3 \setminus B_R(0))\). Notice that \(U\) is
+path connected, \(V\) is contractible, and their intersection \(U \cap V = \mathbb {R}^3 \setminus B_R(0)\) is homotopy equivalent to \(S^2\). By van
+Kampen, \(\pi _1(S^3 \setminus K) \simeq \pi _1(\mathbb {R}^3 \setminus K)\).                                                                                                      □
+</p>
+</div></details>
+<!-- l. 429 --><p class="indent">                         The first method for computing knot groups was introduced by Wirtinger,
+called the <span class="ec-lmbx-10x-x-109">Wirtinger presentation</span>.
+</p><!-- l. 431 --><p class="indent">                         Hence, if we abelianize any knot group, each Wirtinger relation becomes \(x_k = x_i x_j x_i^{-1} = x_j\),
+reducing to the same abelianization \(G_K / [G_K : G_K] \simeq \langle x_1 \rangle \simeq \mathbb {Z}\).
+                                                                                  
+                                                                                  
+</p><!-- l. 445 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="covering-spaces"><span class="titlemark">2.1.3   </span> <a id="x1-100002.1.3"></a>Covering spaces</h5>
+<!-- l. 447 --><p class="noindent">Let \(X\) be a connected space. A continuous map is called an (<span class="ec-lmbx-10x-x-109">unramified</span>) <span class="ec-lmbx-10x-x-109">covering </span>if for any \(x \in X\),
+there is an open neighborhood \(U\) of \(x\) such that: </p>
+<ul class="itemize1">
+<li class="itemize">\(h^{-1}(U) = \bigsqcup _{j \in J} V_j\), where \(V_i \cap V_j = \emptyset \) for \(i \neq j\), and
+     </li>
+<li class="itemize">\(h|_{V_j} : V_j \overset {\cong }{\longrightarrow } U\) is a homeomorphism,</li></ul>
+<!-- l. 453 --><p class="noindent">where \(V_j\) is a connected component of \(h^{-1}(U)\) and an open subset of \(Y\).
+</p><!-- l. 455 --><p class="indent">                         A covering \(h' : Y' \to X\) is called a <span class="ec-lmbx-10x-x-109">subcovering </span>of \(h : Y \to X\) if there is a continuous map \(\varphi : Y \to Y'\) such
+that \(h' \circ \varphi = h\). Then \(\varphi \) is also a covering, and we denote by \(C_X(Y,Y')\) the set of all such \(\varphi \). If there is a
+homeomorphic \(\varphi \in C_X(Y, Y')\), we say that \(Y\) and \(Y'\) are <span class="ec-lmbx-10x-x-109">isomorphic </span>over \(X\). The set of isomorphisms \(\varphi \in C_X(Y, Y')\) forms a
+group, called the group of <span class="ec-lmbx-10x-x-109">covering transformations </span>of \(h : Y \to X\), and is denoted by \(\mathrm {Aut}(Y/X)\) or
+\(\mathrm {Aut}(h)\).
+</p><!-- l. 460 --><p class="indent">                         The most basic fact in covering theory is the following lifting proeprty of a
+path and its homotopy:
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-11">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 463 --><p class="noindent"><span class="head">
+<a id="x1-10001r7"></a><span id="Morishita.proposition_2.1.7"></span>
+<span class="ec-lmbx-10x-x-109">Proposition 2.7.</span> </span> <span class="ec-lmri-10x-x-109">Let</span> \(h : Y \to X\) <span class="ec-lmri-10x-x-109">be a covering, and let</span> \(\gamma : [0,1] \to X\) <span class="ec-lmri-10x-x-109">be a path.</span> </p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">For any</span> \(y \in h^{-1}(\gamma (0))\)<span class="ec-lmri-10x-x-109">, there exists a unique lift</span> \(\widehat {\gamma } : [0,1] \to Y\) <span class="ec-lmri-10x-x-109">of</span> \(\gamma \) <span class="ec-lmri-10x-x-109">with</span> \(\widehat {\gamma }(0) = y\)<span class="ec-lmri-10x-x-109">.</span>
+</li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">Given any homotopy</span> \(\gamma _t : [0,1] \to X\) <span class="ec-lmri-10x-x-109">of</span> \(\gamma \) <span class="ec-lmri-10x-x-109">such that</span> \(\gamma _t(0) = \gamma (0)\) <span class="ec-lmri-10x-x-109">and</span> \(\gamma _t(1) = \gamma (1)\)<span class="ec-lmri-10x-x-109">, there exists a unique lift of</span> \(\widehat {\gamma }_t\) <span class="ec-lmri-10x-x-109">such
+       that</span> \(\widehat {\gamma }_t\) <span class="ec-lmri-10x-x-109">is the homotopy of</span> \(\widehat {\gamma }\) <span class="ec-lmri-10x-x-109">with</span> \(\widehat {\gamma }_t(0) = \widehat {\gamma }(0)\) <span class="ec-lmri-10x-x-109">and</span> \(\widehat {\gamma }_t(1) = \widehat {\gamma }(1)\)<span class="ec-lmri-10x-x-109">.</span></li></ul>
+</div>
+<!-- l. 469 --><p class="noindent"> </p>
+</div>
+</div>
+<!-- l. 472 --><p class="indent"> <hr style="border: none; border-top: 1px dotted rgb(170,170,170);"/>
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-12">
+
+<div class="tcolorbox-content"><!-- l. 475 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Note. </span>For the following paragraph, assume that a covering space is connected. </p>
+</div>
+</div>
+<!-- l. 478 --><p class="indent">                         By Proposition <a href="#Morishita.proposition_2.1.7">2.7<!-- tex4ht:ref: Morishita.proposition_2.1.7  --></a>, the cardinality of the fiber \(h^{-1}(x)\) is independent of \(x \in X\). So we
+call \(\# h^{-1}(x)\) the <span class="ec-lmbx-10x-x-109">degree </span>of \(h : Y \to X\) which is denoted by \(\deg (h)\) or \([Y : X]\).
+</p><!-- l. 481 --><p class="indent">                         We can define the <span class="ec-lmri-10x-x-109">right </span>group action of \(\pi _1(X,x)\) on \(h^{-1}(x)\) as follows. For \([\ell ] \in \pi _1(X,x)\) and \(y \in h^{-1}(x)\), we
+define \(y \cdot [\ell ] := \widehat {\ell }(1)\), where \(\widehat {\ell }\) is the lift of \(\ell \) with initial point \(\widehat {\ell }(0) = y\). It is a transitive action such that the
+stabilizer of \(y\) is \(h_*(\pi _1(Y,y))\) by Proposition <a href="#Morishita.proposition_2.1.7">2.7<!-- tex4ht:ref: Morishita.proposition_2.1.7  --></a>, and hence by the orbit-stabilizer theorem we have a
+bijection
+                                         \[ h^{-1}(x) \longleftrightarrow h_*(\pi _1(Y,y)) \setminus \pi _1(X,x). \]
+</p><!-- l. 492 --><p class="indent"> <hr style="border: none; border-top: 1px dotted rgb(170,170,170);"/>
+</p><!-- l. 496 --><p class="noindent">
+</p>
+<h4 class="subsectionHead" id="the-case-of-arithmetic-rings"><span class="titlemark">2.2   </span> <a id="x1-110002.2"></a>The case of arithmetic rings</h4>
+<div class="tcolorbox tcolorbox" id="tcolobox-13">
+
+<div class="tcolorbox-content"><!-- l. 499 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Important Assumption. </span>Throughout this section, any ring is assumed to be a
+commutative ring with identity. Any homomorphism between rings is assumed to
+send the identity element to the identity element. </p>
+</div>
+</div>
+<!-- l. 505 --><p class="noindent">
+</p>
+<h5 class="likesubsubsectionHead" id="presheaves-and-sheaves"><a id="x1-12000"></a>Presheaves and sheaves</h5>
+<!-- l. 507 --><p class="noindent">Let \(X\) be a topological space. A <span class="ec-lmbx-10x-x-109">presheaf of commutative rings</span> \(\mathcal {F}\) on \(X\) consists of:
+</p>
+<ul class="itemize1">
+<li class="itemize">A commutative ring \(\mathcal {F}(U)\) for each open subset \(U \subseteq X\).
+     </li>
+<li class="itemize">A ring homomorphism \(\rho ^U_V : \mathcal {F}(U) \to \mathcal {F}(V)\), called the <span class="ec-lmbx-10x-x-109">restriction map</span>, for each inclusion of open
+     subsets \(V \subseteq U\).</li></ul>
+<!-- l. 513 --><p class="noindent">These must satisfy the following conditions: </p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Identity): </span>For every open \(U \subseteq X\), we have \(\rho _U^U = \mathrm {Id}_{\mathcal {F}(U)}\).
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Compatibility): </span>For open subsets \(W \subseteq V \subseteq U\), we have \(\rho _W^U = \rho _W^V \circ \rho _V^U\).</li></ul>
+<!-- l. 518 --><p class="noindent">An element \(s \in \mathcal {F}(U)\) is called a <span class="ec-lmbx-10x-x-109">section </span>over \(U\). We write \(s|_V := \rho _V^U(s)\). A presheaf \(\mathcal {F}\) is called a <span class="ec-lmbx-10x-x-109">sheaf </span>it additionally
+satisfies the following condition: For every open cover \(U = \bigcup _{i \in I} U\) and every family of sections \(s_i \in \mathcal {F}(U_i)\)
+satisfying
+                                         \[ \rho ^{U_i}_{U_i \cap U_j}(s_i) = s_i|_{U_i \cap U_j} = s_j|_{U_i \cap U_j} = \rho ^{U_j}_{U_i \cap U_j}(s_j), \]
+ there exists a <span class="ec-lmri-10x-x-109">unique </span>section \(s \in \mathcal {F}(S)\) such that \(s|_{U_i} = s_i\).
+                                                                                  
+                                                                                  
+</p><!-- l. 532 --><p class="noindent">
+</p>
+<h5 class="likesubsubsectionHead" id="affine-schemes"><a id="x1-13000"></a>Affine schemes</h5>
+<!-- l. 534 --><p class="noindent">For a commutative ring \(R\), let \(\mathrm {Spec}(R)\) denote the set of prime ideals of \(R\), called the <span class="ec-lmbx-10x-x-109">prime spectrum </span>of \(R\).
+For \(a \in R\), let
+                                         \[ U_a := \{\mathfrak {p} : \mathrm {Spec}(R) : a \notin \mathfrak {p}\}, \]
+ i.e., the set of prime ideals that do not contain \(a\). The set \(\mathrm {Spec}(R)\) is equipped with
+a topology, called the <span class="ec-lmbx-10x-x-109">Zariski topology</span>, whose open basis is given by
+\(\mathcal {U} := \{U_a : a \in R\}\).<span class="footnote-mark"><a href="#fn3x0" id="fn3x0-bk"><sup class="textsuperscript">3</sup></a></span><a id="x1-13001f3"></a> On
+the topological space \(\mathrm {Spec}(R)\), it is a fact that one has a sheaf of commutative rings \(\mathscr {O}_{\mathrm {Spec}(R)}\) given
+by
+                                         \[ \mathscr {O}_{\mathrm {Spec}(R)}(U_a) = R_a := \left \{ \frac {r}{a^n} : r \in R, n \in \mathbb {Z}_{\geq 0} \right \}. \]
+ Note that the restriction map \(\rho _{U_b}^{U_a}\) for \(U_b \subseteq U_a\) is given by \begin {align*}  \rho _{U_b}^{U_a} : R_a &amp; \longrightarrow R_b, \\ \frac {r}{a^n} &amp; \longmapsto \frac {rc^n}{b^{mn}},  \end {align*}
+</p><!-- l. 554 --><p class="indent">   where \(c \in R\) and \(m \geq 1\) are derived from the relation
+\(b \in \mathrm {Rad}((a))\).<span class="footnote-mark"><a href="#fn4x0" id="fn4x0-bk"><sup class="textsuperscript">4</sup></a></span><a id="x1-13003f4"></a> The
+pair \((\mathrm {Spec}(R), \mathscr {O}_{\mathrm {Spec}(R)})\) is called an <span class="ec-lmbx-10x-x-109">affine scheme</span>. A <span class="ec-lmbx-10x-x-109">scheme </span>is defined to be a topological space \(X\) equipped with a
+sheaf \(\mathscr {O}_X\) of commutative rings such that locally \((U, \mathscr {O}_X|_U)\), \(U\) being an open subset of \(X\), is given as an affine
+scheme. In other words, every \(x \in X\) admits an open neighborhood \(U\) and a commutative ring \(R\) such
+that
+                                                                                  
+                                                                                  
+                                         \[ (U, \mathscr {O}_X|_U) \cong (\mathrm {Spec}(R), \mathscr {O}_{\mathrm {Spec}(R)}) \]
+ with the following two compatible identifications: </p>
+<ul class="itemize1">
+<li class="itemize">A homeomorphism \(\varphi : U \to \mathrm {Spec}(R)\).
+     </li>
+<li class="itemize">For every open subset \(V \subseteq \mathrm {Spec}(R)\), a ring isomorphism
+                                            \[ \mathscr {O}_{\mathrm {Spec}(R)}(V) \simeq \mathscr {O}_X(\varphi ^{-1}(V)). \]
+     </li></ul>
+<!-- l. 571 --><p class="noindent">In particular, for every \(a \in R\), we must have \(\mathscr {O}_X(\varphi ^{-1}(U_a)) \simeq R_a\).
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-14">
+
+<div class="tcolorbox-content"><!-- l. 574 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Note. </span>From now on, we simply call \(\mathrm {Spec}(R)\) an affine scheme, omitting the sheaf \(\mathscr {O}_{\mathrm {Spec}(R)}\). </p>
+</div>
+</div>
+<!-- l. 579 --><p class="noindent">
+</p>
+<h5 class="likesubsubsectionHead" id="morphism-of-sheaves"><a id="x1-14000"></a>Morphism of sheaves</h5>
+<ul class="itemize1">
+<li class="itemize">A homomorphism \(\psi : A \to B\) of rings naturally induces a continuous map \begin {align*}  \varphi : \mathrm {Spec}(B) &amp; \longrightarrow \mathrm {Spec}(A), \\ \mathfrak {p} &amp; \longmapsto \psi ^{-1}(\mathfrak {p}),  \end {align*}
+     </li>
+<li class="itemize">
+<!-- l. 588 --><p class="noindent">The map \(\varphi \) then induces the <span class="ec-lmbx-10x-x-109">pushforward sheaf </span>given by \begin {align*}  \varphi _* \mathscr {O}_{\mathrm {Spec}(B)} : \mathrm {Open}(\mathrm {Spec}(A)) &amp; \longrightarrow \mathbf {CRing}, \\ U &amp; \longmapsto \mathscr {O}_{\mathrm {Spec}(B)}(\varphi ^{-1}(U)).  \end {align*}
+</p>
+<ul class="itemize2">
+<li class="itemize">Note that the restrictions maps are inherited from those of \(\mathscr {O}_{\mathrm {Spec}(B)}\).
+          </li>
+<li class="itemize">In particular, since \(\varphi ^{-1}(U_a) = U_{\psi (a)}\), we have \((\varphi _* \mathscr {O}_{\mathrm {Spec}(B)})(U_a) = B_{\psi (a)}\).</li></ul>
+</li>
+<li class="itemize">For each \(a \in A\), the ring homomorphism \(\psi \) naturally induces a homomorphism \begin {align*}  \psi ^\#_{U_a} : A_a &amp; \longrightarrow B_{\psi (a)}, \\ \frac {r}{a^n} &amp; \longmapsto \frac {\psi (r)}{\psi (a)^n}.  \end {align*}
+</li></ul>
+<!-- l. 606 --><p class="noindent">The homomorphisms \(\psi ^\#_U\) are clearly compatible with the restriction maps and their collection gives rise to a
+morphism of sheaves<span class="footnote-mark"><a href="#fn5x0" id="fn5x0-bk"><sup class="textsuperscript">5</sup></a></span><a id="x1-14001f5"></a>
+                                         \[ \psi ^\# : \mathscr {O}_{\mathrm {Spec}(A)} \longrightarrow \varphi _* \mathscr {O}_{\mathrm {Spec}(B)}. \]
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-15">
+
+<div class="tcolorbox-content"><!-- l. 613 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Important Observation. </span>Thus, algebraic properties concerning a ring \(R\) can be
+expressed in terms of geometric properties concering an affine \(\mathrm {Spec}(R)\). </p>
+</div>
+</div>
+<!-- l. 618 --><p class="noindent">
+</p>
+<h5 class="likesubsubsectionHead" id="etale-covering"><a id="x1-15000"></a>Étale covering</h5>
+<!-- l. 620 --><p class="noindent">Unfortunately, the Zariski topology is too coarse to define topological notions, such as loops on
+\(\mathrm {Spec}(R)\).
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-16">
+
+<div class="tcolorbox-content"><!-- l. 623 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Analogy. </span>Covering spaces \(\leftrightarrow \) étale coverings. </p>
+</div>
+</div>
+<ul class="itemize1">
+<li class="itemize">The fundamental group of \(X\) controls the symmetry of the set of all coverings of \(X\). So,
+     considering the fundamental group which describes the homotopy type of a space is
+     equivalent to considering all coverings of the space.
+     </li>
+<li class="itemize">Similarly, we introduce the notion of an <span class="ec-lmri-10x-x-109">étale covering  </span>of \(\mathrm {Spec}(R)\) which corresponds to
+     a covering of a topological space and then define the étale fundamental group of \(\mathrm {Spec}(R)\)
+     following after the properties \((U)\) of the pointed universal covering. \(\blacksquare \)</li></ul>
+<ul class="itemize1">
+<li class="itemize">For a ring \(R\) and \(\mathfrak {p} \in \mathrm {Spec}(R)\), let \(R_\mathfrak {p}\) denote the localization of \(R\) at \(\mathfrak {p}\), i.e.,
+                                            \[ R_\mathfrak {p} := \left \{ \frac {r}{s} : r \in R, s \in R \setminus \mathfrak {p} \right \}, \]
+      which has a unique maximal ideal \(\mathfrak {p}R_\mathfrak {p} = \{ r/s : r \in \mathfrak {p}, s \in R \setminus \mathfrak {p}\}\).
+                                                                                  
+                                                                                  
+     </li>
+<li class="itemize">Let \(\kappa (\mathfrak {p})\) denote the residue field of \(R_\mathfrak {p}\), i.e.,
+                                            \[ \kappa (\mathfrak {p}) := R_\mathfrak {p} / \mathfrak {p} R_\mathfrak {p} \simeq \mathrm {Frac}(R/\mathfrak {p}). \]
+     </li></ul>
+<ul class="itemize1">
+<li class="itemize">An \(A\)-module \(M\) is said to be <span class="ec-lmbx-10x-x-109">flat </span>if, for every short exact sequence of \(A\)-modules \(0 \to N' \overset {f}{\to } N \overset {g}{\to } N'' \to 0\), the
+     induced sequence
+                                            \[ 0 \longrightarrow N' \otimes _A M \overset {f \otimes \mathrm {Id}_M}{\longrightarrow } N \otimes _A M \overset {g \otimes \mathrm {Id}_M}{\longrightarrow } N'' \otimes _A M \longrightarrow 0 \]
+      is also exact, i.e., tensoring with \(M\) preserves exactness.
+     </li>
+<li class="itemize">Let \(A\) be a ring. An \(A\)<span class="ec-lmbx-10x-x-109">-algebra </span>is a ring \(B\) equipped with a ring homomorphism \(\psi : A \to B\), called
+     the <span class="ec-lmbx-10x-x-109">structure homomorphism</span>. Note that this naturally equips \(B\) with an \(A\)-module
+     structure via \(a \cdot b := \psi (a) b\).
+                                                                                  
+                                                                                  
+     </li>
+<li class="itemize">Let \(\kappa \) be a field, and \(A,B\) be \(\kappa \)-algebras. A \(\kappa \)<span class="ec-lmbx-10x-x-109">-algebra isomorphism </span>is a ring isomorphism \(\varphi : A \to B\)
+     that is also \(\kappa \)-linear, i.e., \(\varphi (\lambda a) = \lambda \varphi (a)\) for every \(\lambda \in \kappa \) and \(a \in A\).</li></ul>
+<!-- l. 663 --><p class="indent">   A ring homomorphism \(A \to B\) is said to be <span class="ec-lmbx-10x-x-109">finite étale </span>if: </p>
+<ul class="itemize1">
+<li class="itemize">\(B\) is a finitely generated, flat \(A\)-module.
+     </li>
+<li class="itemize">For any \(\mathfrak {p} \in \mathrm {Spec}(A)\), we have the \(\kappa (\mathfrak {p})\)-algebra isomorphism
+                                            \[ B \otimes _A \kappa (\mathfrak {p}) \simeq K_1 \times \cdots \times K_r, \]
+      where \(K_i\) is a finite separable extension of \(\kappa (\mathfrak {p})\).</li></ul>
+<div class="tcolorbox tcolorbox" id="tcolobox-17">
+
+<div class="tcolorbox-content"><!-- l. 675 --><p class="noindent">Recall that a ring homomorphism \(\psi : A \to B\) induces a continuous map (which is analogous to a
+covering map) \begin {align*}  \varphi : \mathrm {Spec}(B) &amp; \longrightarrow \mathrm {Spec}(A), \\ \mathfrak {q} &amp; \longmapsto \psi ^{-1}(\mathfrak {q}).  \end {align*}
+</p><!-- l. 681 --><p class="noindent">Given \(\mathfrak {p} in \mathrm {Spec}(A)\), we are interested in its fiber
+                                                       \[ \varphi ^{-1}(\mathfrak {p}) = \{ \mathfrak {q} \in \mathrm {Spec}(B) : \psi ^{-1}(\mathfrak {q}) = \mathfrak {p} \}. \]
+ An important fact is that \(\varphi ^{-1}(\mathfrak {p}) \cong \mathrm {Spec}(B \otimes _A \kappa (\mathfrak {p})\), which is why we encounter the tensor product in the
+definition. </p>
+</div>
+</div>
+<div class="tcolorbox tcolorbox" id="tcolobox-18">
+
+<div class="tcolorbox-content"><!-- l. 690 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Important Assumption. </span>For the rest of the section, a ring \(A\) denotes an integral
+domain and \(F\) the quotient field of \(A\). </p>
+</div>
+</div>
+<!-- l. 693 --><p class="indent">   An \(A\)-algebra \(B\) is called a <span class="ec-lmbx-10x-x-109">connected finite étale algebra </span>over \(A\) if there is a finite separable
+extension \(K\) of \(F\) such that </p>
+<ul class="itemize1">
+<li class="itemize">\(B\) is the integral closure of \(A\) in \(K\).
+     </li>
+<li class="itemize">The inclusion map \(A \hookrightarrow B\) is finite étale.</li></ul>
+<!-- l. 711 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="piecewise-linear-structures"><span class="titlemark">A   </span> <a id="x1-16000A"></a>Piecewise linear structures</h3>
+<div class="tcolorbox tcolorbox" id="tcolobox-19">
+
+<div class="tcolorbox-content"><!-- l. 714 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Note. </span>The following is based on [<a id="x1-16001"></a><a href="#cite.0@OS.QGKT">11</a>]. </p>
+</div>
+</div>
+<div class="tcolorbox tcolorbox" id="tcolobox-20">
+
+<div class="tcolorbox-content"><!-- l. 718 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Idea. </span>Piecewise linear structures capture the idea that one can approximate smooth
+shapes by gluing small linear pieces. </p>
+</div>
+</div>
+<!-- l. 721 --><p class="noindent">
+</p>
+<h4 class="likesubsectionHead" id="simplicial-complexes-polyhedra-and-triangulations"><a id="x1-17000"></a>Simplicial complexes, polyhedra, and triangulations</h4>
+<!-- l. 723 --><p class="noindent">We say that points \(v_0,\ldots ,v_k \in \mathbb {R}^n\) are <span class="ec-lmbx-10x-x-109">affine independent </span>if the vectors \(v_1 - v_0,\ldots ,v_k - v_0\) are linearly independent. We can
+encode this condition as follows:
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-21">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 727 --><p class="noindent"><span class="head">
+<a id="x1-17001r1"></a>
+<span class="ec-lmbx-10x-x-109">Claim A.1.</span> </span><span class="ec-lmri-10x-x-109">The points</span> \(v_0,\ldots ,v_k \in \mathbb {R}^n\) <span class="ec-lmri-10x-x-109">are affine independent if and only if</span> \(\sum _{i = 0}^k c_iv_i = 0\) <span class="ec-lmri-10x-x-109">and</span> \(\sum _{i = 0}^k c_i = 0\) <span class="ec-lmri-10x-x-109">imply that</span> \(c_0 = \cdots = c_k = 0\)<span class="ec-lmri-10x-x-109">.</span>
+</p>
+</div>
+<!-- l. 729 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-3">
+<!-- l. 732 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>The equivalence follows from the relation \begin {align*}  0 = \sum _{i = 0}^k c_i v_i &amp; = \sum _{i = 0}^k c_i (v_i - v_0) + \Biggl ( \underbrace {\sum _{i = 0}^k c_i}_{= 0} \Biggl ) v_0 \\ &amp; = \sum _{i = 1}^k c_i (v_i - v_0).  \end {align*}
+                                                                                 □
+</p>
+</div></details>
+<!-- l. 742 --><p class="indent">                         Let \(v_0,\ldots ,v_k \in \mathbb {R}^n\) be affinely independent. The (<span class="ec-lmbx-10x-x-109">geometric</span>) <span class="ec-lmbx-10x-x-109">simplex </span>spanned by these
+points is the convex hull
+                                         \[ [v_0,\ldots ,v_k] := \left \{ \sum _{i = 0}^k t_i v_i \;\middle |\; t_i \geq 0 \text { and } \sum _{i = 0}^k t_i = 1 \right \}. \]
+ The points \(v_0,\ldots ,v_k\) are called its <span class="ec-lmbx-10x-x-109">vertices</span>. A <span class="ec-lmbx-10x-x-109">face </span>of a simplex \(\sigma = [v_0,\ldots ,v_k]\) is a simplex spanned by a subset of its
+vertices. Note that the emptyset \(\emptyset \) is a face of all simplices. A (<span class="ec-lmbx-10x-x-109">geometric</span>) <span class="ec-lmbx-10x-x-109">simplicial
+complex</span> \(K\) in \(\mathbb {R}^n\) is a collection of geometric simplices satisfying the following conditions:
+                                                                                  
+                                                                                  
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Closure under taking faces): </span>If \(\sigma \in K\) and \(\tau \) is a face of \(\sigma \), then \(\tau \in K\).
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Intersection condition): </span>If \(\sigma , \tau \in K\), then \(\sigma \cap \tau \) is a common face of both \(\sigma \) and \(\tau \).</li></ul>
+<!-- l. 756 --><p class="noindent">We additionally say that \(K\) is <span class="ec-lmbx-10x-x-109">locally finite </span>if every point \(x \in \bigcup _{\sigma \in K} \sigma \) admits a neighborhood in \(\mathbb {R}^n\) intersecting
+only finitely many simplices of \(K\). Given a locally finite simplicial complex \(K\), the <span class="ec-lmbx-10x-x-109">polyhedron </span>of \(K\) is
+the underlying topological space \(|K| := \bigcup _{\sigma \in K} \sigma \).
+</p><!-- l. 759 --><p class="indent">                         Let \(X\) be a topological space. A <span class="ec-lmbx-10x-x-109">triangulation </span>of \(X\) is a pair \((K, h)\), where \(K\) is a
+simplicial complex and \(h : |K| \to X\) a homeomorphism. A simplicial complex \(K'\) is called a <span class="ec-lmbx-10x-x-109">subdivision </span>of \(K\) if \(|K'| = |K|\)
+and, for every \(\sigma ' \in K'\), there exists some \(\sigma \in K\) such that \(\sigma ' \subseteq \sigma \). We write \(K' \triangleleft K\).
+</p><!-- l. 765 --><p class="noindent">
+</p>
+<h4 class="likesubsectionHead" id="piecewise-linear-maps-and-spaces"><a id="x1-18000"></a>Piecewise linear maps and spaces</h4>
+<!-- l. 767 --><p class="noindent">Let \(K, L\) be locally finite simplicial complexes. A map \(f : |K| \to |T|\) is called a <span class="ec-lmbx-10x-x-109">piecewise linear map </span>(<span class="ec-lmbx-10x-x-109">PL-map</span>)
+if there exists a subdivision \(K'\) of \(K\) satisfying: </p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Affineness on simplices): </span>For every simplex \(\sigma ' \in K'\), the restriction \(f|_{\sigma '}\) is affine, i.e., if \(\sigma ' = [x_0,\ldots ,x_k]\),
+     then
+                                            \[ f \left ( \sum _{i=0}^k t_i x_i \right ) = \sum _{i = 0}^k t_i f(x_i) \quad \text {whenever} \quad t_i \geq 0 \text { and } \sum _{i = 0}^k t_i = 1. \]
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Containment of simplices): </span>For every simplex \(\sigma ' \in K'\), there exists a simplex \(\tau \in L\) such that
+     \(f(\sigma ') \subseteq \tau \).</li></ul>
+<!-- l. 780 --><p class="indent">   Clearly a PL-map is continuous, and the composition of PL-maps is a PL-map.
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-22">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 783 --><p class="noindent"><span class="head">
+<a id="x1-18001r2"></a>
+<span class="ec-lmbx-10x-x-109">Proposition A.2.</span> </span><span class="ec-lmri-10x-x-109">If</span> \(f\) <span class="ec-lmri-10x-x-109">is a PL-map which is a homeomorphism, then</span> \(f^{-1}\) <span class="ec-lmri-10x-x-109">is also a
+PL-map. We say that</span> \(f\) <span class="ec-lmri-10x-x-109">is a </span><span class="ec-lmbxi-10x-x-109">piecewise linear isomorphism </span><span class="ec-lmri-10x-x-109">(</span><span class="ec-lmbxi-10x-x-109">PL-isomorphism</span><span class="ec-lmri-10x-x-109">).</span>
+</p>
+</div>
+<!-- l. 786 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-4">
+<!-- l. 789 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>By assumption, there exists a subdivision \(K' \triangleleft K\) that makes \(f\) a PL-map. We can simply
+transport this triangulation \(K'\) to \(|L|\) via \(f\), i.e., the collection
+                                         \[ L' := \left \{ f(\sigma ') = [f(v_0),\ldots ,f(v_k)] : \sigma ' \in K' \right \} \]
+ defines a subdivision of \(L\) that makes \(f^{-1}\) a PL-map. In particular, the affine independence of \(f(v_0),\ldots ,f(v_k)\)
+is inherited from that of \(v_0,\ldots ,v_k\). Indeed, suppose \(\sum _{i = 0}^k c_i f(v_i) = 0\) and \(\sum _{i = 0}^k c_i = 0\), but \(c_j \neq 0\) for some \(j\). Setting \(s := \sum _{c_i &gt; 0} c_i = -\sum _{c_i &lt; 0} c_i\), we have
+                                                                                  
+                                                                                  
+                                         \[ f \left ( \sum _{c_i &gt; 0} \frac {c_i}{s} v_i \right ) = f \left ( \sum _{c_i &lt; 0} \frac {-c_i}{s} v_i \right ), \]
+ and thus \(\sum _{c_i &gt; 0} (c_i/s) v_i = \sum _{c_i &lt; 0} (-c_i/s) v_i\), a contradiction.                                                                                □
+</p>
+</div></details>
+<!-- l. 812 --><p class="indent">                         Given a topological manifold, we say its two charts are <span class="ec-lmbx-10x-x-109">PL-compatible </span>if
+their transition map is a PL-isomorphism. We say that a topological manifold is a
+<span class="ec-lmbx-10x-x-109">PL-manifold </span>if its atlas consists of pairwise PL-compatible charts. A map \(f : M \to N\) between
+PL-manifolds is called a <span class="ec-lmbx-10x-x-109">PL-map </span>if \(f\) is continuous and if, for every chart \((U,\varphi )\) of \(M\) and \((V,\psi )\) of \(N\), the
+map
+                                         \[ \psi \circ f \circ \phi ^{-1} : \phi (U \cap f^{-1}(V)) \to \psi (U) \]
+ is a PL-map. A <span class="ec-lmbx-10x-x-109">PL-embedding </span>is a PL-map that is also a topological embedding.
+</p><!-- l. 823 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="piecewise-linear-topology"><span class="titlemark">B   </span> <a id="x1-19000B"></a>Piecewise Linear Topology</h3>
+<div class="tcolorbox tcolorbox" id="tcolobox-23">
+
+<div class="tcolorbox-content"><!-- l. 829 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Note. </span>The following is based on [<a id="x1-19001"></a><a href="#cite.0@RS.IPLT">RS82</a>]. </p>
+</div>
+</div>
+<!-- l. 834 --><p class="noindent">
+</p>
+<h4 class="subsectionHead" id="polyhedra-and-plmaps"><span class="titlemark">B.1   </span> <a id="x1-20000B.1"></a>Polyhedra and PL-maps</h4>
+<!-- l. 838 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="notations"><span class="titlemark">B.1.1   </span> <a id="x1-21000B.1.1"></a>Notations</h5>
+<ul class="itemize1">
+<li class="itemize">A <span class="ec-lmbx-10x-x-109">map </span>will always be a continuous function.
+     </li>
+<li class="itemize">\(\mathrm {Cl}(X)\) or \(\overline {X}\) denotes the closure of \(X\).
+     </li>
+<li class="itemize">We use the product metric on the Euclidean \(n\)-space \(\mathbb {R}^n\), given by \(d(x,y) = \sup |x_i - y_i|\).</li></ul>
+<div class="tcolorbox tcolorbox" id="tcolobox-24">
+
+<div class="tcolorbox-content"><!-- l. 847 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Important Note. </span>“Linear” always means linear in the affine sense. Hence, a <span class="ec-lmbx-10x-x-109">linear
+subspace </span>(or just <span class="ec-lmbx-10x-x-109">subspace</span>) \(V \subseteq \mathbb {R}^n\) will denote a <span class="ec-lmri-10x-x-109">translated </span>vector subspace. </p>
+</div>
+</div>
+<div class="tcolorbox tcolorbox" id="tcolobox-25">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 852 --><p class="noindent"><span class="head">
+<a id="x1-21001r1"></a>
+<span class="ec-lmbx-10x-x-109">Claim A.1.</span> </span><span class="ec-lmri-10x-x-109">A non-empty subset</span> \(V \subseteq \mathbb {R}^n\) <span class="ec-lmri-10x-x-109">is a linear (i.e., affine) subspace if and only if,
+for any finite set</span> \(\{a_i\} \subset V\) <span class="ec-lmri-10x-x-109">and real numbers</span> \(\lambda _i\) <span class="ec-lmri-10x-x-109">such that</span> \(\sum \lambda _i = 1\)<span class="ec-lmri-10x-x-109">, we have</span> \(\sum \lambda _i a_i \in V\)<span class="ec-lmri-10x-x-109">.</span>
+</p>
+</div>
+<!-- l. 854 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-5">
+<!-- l. 857 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span><span class="texthl"><span id="textcolor4">(\(\Rightarrow \))</span></span> Suppose \(V = p + V'\), where \(V' \subseteq \mathbb {R}^n\) is a linear subspace in the usual sense. Then given any finite
+set \(\{p + a_i'\} \subset V\) and real numbers \(\lambda _i\) such that \(\sum \lambda _i = 1\),
+                                                                                  
+                                                                                  
+                                         \[ \sum \lambda _i (p + a_i') = \underbrace {\sum \lambda _i p}_{=p} + \underbrace {\sum \lambda _i a_i'}_{\in V'} \in V. \]
+ <span class="texthl"><span id="textcolor5">(\(\Leftarrow \))</span></span> Conversely, choose any \(p \in V\) and consider the space \(V' := -p + V\). For any \(-p + v_i \in V'\) and \(\lambda _i \in \mathbb {R}\), \begin {align*}  \lambda _1 (-p + v_1) + \lambda _2 (-p + v_2) &amp; = -p + \underbrace {(1 - \lambda _1 - \lambda _2)p + (\lambda _1 v_1 + \lambda _2 v_2)}_{\in V} \\ &amp; \in V',  \end {align*}
+</p><!-- l. 872 --><p class="indent">   i.e., \(V'\) is a linear subspace in the usual sense, and \(V = p + V'\).                                               □
+</p>
+</div></details>
+<ul class="itemize1">
+<li class="itemize">A map \(f : V \to \mathbb {R}^m\) is <span class="ec-lmbx-10x-x-109">linear </span>if \(f \left ( \sum \lambda _i a_i \right ) = \sum \lambda _i f(a_i)\) for any finite subset \(\{a_i\} \subset V\) and real numbers \(\lambda _i\) such that \(\sum \lambda _i = 1\).</li></ul>
+<!-- l. 882 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="polyhedra"><span class="titlemark">B.1.2   </span> <a id="x1-22000B.1.2"></a>Polyhedra</h5>
+<!-- l. 884 --><p class="noindent">Let \(A, B\) be subsets of \(\mathbb {R}^n\).
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Join): </span>The <span class="ec-lmbx-10x-x-109">join</span> \(AB\) is the union of straight-line segments with endpoints in each of \(A\)
+     and \(B\), i.e.,
+                                            \[ AB := \{ \lambda a + \mu b : a \in A, b \in B\}, \]
+      where \(\lambda , \mu \in \mathbb {R}\) are such that \(\lambda , \mu \geq 0\) and \(\lambda + \mu = 1\). If \(A = \emptyset \), we define \(AB := B\).
+                                                                                  
+                                                                                  
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">(Cone): </span>If \(A = \{a\}\) is a singleton, we often abbreviate \(\{a\}\) to \(a\). We say that \(aB\) is a <span class="ec-lmbx-10x-x-109">cone </span>with
+     <span class="ec-lmbx-10x-x-109">vertex</span> \(a\) and <span class="ec-lmbx-10x-x-109">base</span> \(B\) if each point not equal to \(a\) is expressed <span class="ec-lmri-10x-x-109">uniquely </span>as \(\lambda a + \mu b\) with \(b \in B\), \(\lambda , \mu \geq 0\), and
+     \(\lambda + \mu = 1\).
+     </li>
+<li class="itemize">
+<!-- l. 896 --><p class="noindent"><span class="ec-lmbx-10x-x-109">(Polyhedron): </span>A subset \(P \subseteq \mathbb {R}^n\) is a <span class="ec-lmbx-10x-x-109">polyhedron </span>if each point \(a \in P\) has a cone neighborhood \(N = aL\) in \(P\),
+     where \(L\) is compact. </p>
+<ul class="itemize2">
+<li class="itemize">\(N\) is called a <span class="ec-lmbx-10x-x-109">star </span>of \(a\) in \(P\), and we write \(N = N_a(P)\).
+          </li>
+<li class="itemize">\(L\) is called a <span class="ec-lmbx-10x-x-109">link</span>, and we write \(L = L_a(P)\).</li></ul>
+</li></ul>
+<!-- l. 903 --><p class="indent">                         Note that the case \(L = \emptyset \) is not excluded so that a point is a polyhedron.
+Moreover, a star \(aL\) is always compact as it is a continuous image of the compact space \([0,1] \times L\) under the
+map \((t,x) \mapsto ta + (1 - t)x\).
+</p>
+<details class="collapse-box" open=""><summary>Example A.2</summary><div class="tcolorbox tcolorbox" id="tcolobox-26">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 907 --><p class="noindent"><span class="head">
+<a id="x1-22001r2"></a>
+<span class="ec-lmbx-10x-x-109">Example A.2 </span>(Examples of non-polyhedra)<span class="ec-lmbx-10x-x-109">.</span> </span>A unit circle and an open square with
+a tail are examples of non-polyhedra.
+</p>
+</div>
+<!-- l. 909 --><p class="noindent"> </p>
+</div>
+</div></details>
+<figure class="figure">
+<div class="tabular"> <table class="tabular" id="TBL-2"><colgroup id="TBL-2-1g"><col id="TBL-2-1"/><col id="TBL-2-2"/></colgroup><tr id="TBL-2-1-" style="vertical-align:baseline;"><td class="td00" id="TBL-2-1-1" style="white-space:nowrap; text-align:center;"> <img alt="PIC" height="180" src="figures/RS.Figure_5.png" width="180"/>             </td><td class="td00" id="TBL-2-1-2" style="white-space:normal; text-align:left;">
+<ul class="itemize1">
+<li class="itemize">In  the  first  example,  \(a\)  cannot  have  any
+        cone neighborhood.
+        </li>
+<li class="itemize">In  the  second  example,  \(a\)  has  a  cone
+        neighborhood \(aL\), but \(L\) cannot be compact. \(\blacksquare \)</li></ul>
+<!-- l. 923 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-2-2-" style="vertical-align:baseline;"><td class="td00" id="TBL-2-2-1" style="white-space:nowrap; text-align:center;">[<a id="x1-22002"></a><a href="#cite.0@RS.IPLT">RS82</a>] Figure 5      </td><td class="td00" id="TBL-2-2-2" style="white-space:normal; text-align:left;"> </td></tr></table> </div>
+</figure>
+<details class="collapse-box" open=""><summary>Example A.3</summary><div class="tcolorbox tcolorbox" id="tcolobox-27">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 929 --><p class="noindent"><span class="head">
+<a id="x1-22003r3"></a><span id="RS.example_1.3_a"></span>
+<span class="ec-lmbx-10x-x-109">Example A.3 </span>(Examples of polyhedra)<span class="ec-lmbx-10x-x-109">.</span> </span> The following are standard examples of
+polyhedra:
+</p>
+</div>
+<!-- l. 931 --><p class="noindent"> </p>
+</div>
+</div></details>
+<ul class="itemize1">
+<li class="itemize">The most trivial example of a polyhedron would be the whole \(\mathbb {R}^n\), the closed \(n\)-balls
+     serving as the stars.
+     </li>
+<li class="itemize">A slightly less trivial example would be the the half-space \(\mathbb {R}^n_+ \subset \mathbb {R}^n\), defined by \(x_n \geq 0\), with the
+     closed \(n\)-balls in \(\mathbb {R}^+\) serving as the stars.
+     </li>
+<li class="itemize">Any linear (i.e., affine) subspace \(V \subseteq \mathbb {R}^n\) is a polyhedron, with the closed \(n\)-balls in \(V\) serving
+     as the stars. In particular, to see that the induced link \(\partial \overline {B(p)} \cap V\) is compact, recall that every
+     linear subspace is a closed subset of \(\mathbb {R}^n\), and thus the link is a closed and bounded subset
+     of \(\mathbb {R}^n\). \(\blacksquare \)</li></ul>
+<!-- l. 940 --><p class="indent">                         As one can see, the natural stars for the standard examples are the closed
+\(n\)-balls intersected with the respective polyhedra. In fact, given any polyhedron \(P\), we can show that
+a suitably chosen closed \(n\)-ball in \(P\) also serves as a star:
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-28">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 944 --><p class="noindent"><span class="head">
+<a id="x1-22004r4"></a><span id="RS.remark_1.2"></span>
+<span class="ec-lmbx-10x-x-109">Proposition A.4.</span> </span> <span class="ec-lmri-10x-x-109">In defining a polyhedron, we can take</span> \(N\) <span class="ec-lmri-10x-x-109">to be the</span> \(\epsilon \)<span class="ec-lmri-10x-x-109">-neighborhood</span> \(N_\epsilon (a,P) = \{x \in P : d(a,x) \leq \epsilon \}\)
+<span class="ec-lmri-10x-x-109">and</span> \(L\) <span class="ec-lmri-10x-x-109">to be</span> \(\dot {N}(a,P) = \{x \in P : d(a,x) = \epsilon \}\) <span class="ec-lmri-10x-x-109">for some suitably small</span> \(\epsilon &gt; 0\)<span class="ec-lmri-10x-x-109">.</span>
+</p>
+</div>
+<!-- l. 946 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-6">
+<!-- l. 949 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>Given any cone neighborhood \(N = aL\) of \(a\) in \(P\), we can use the compactness to find the
+minimum distance \(\epsilon _1\) between \(a\) and \(L\), i.e., \(\epsilon _1 = d(a, L) := \min _{x \in L} d(a,x) &gt; 0\). Moreover, since \(aL\) is a neighborhood of \(a\), we can
+find an \(\epsilon _2 &gt; 0\) such that \(N_{\epsilon _2}(a,P) \subseteq aL\). Setting \(\epsilon := \min \{\epsilon _1, \epsilon _2\}\), we have \(N_\epsilon = a \dot {N}_\epsilon (a,P)\) a star.                                                         □
+</p>
+</div></details>
+<!-- l. 954 --><p class="indent">                         From the proposition above, since we are dealing with “square balls”
+induced by the product metric, we may assume that the links and stars are themselves
+polyhedra. Moreover, using the proposition, we can derive the following standard properties of
+polyehdra:
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-29">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 958 --><p class="noindent"><span class="head">
+<a id="x1-22005r5"></a><span id="RS.example_1.3_b"></span>
+<span class="ec-lmbx-10x-x-109">Lemma A.5.</span> </span>
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+  (1)  </dt><dd class="enumerate-enumitem"><span class="ec-lmri-10x-x-109">The intersection of finitely many polyhedra is a polyhedron.</span>
+</dd><dt class="enumerate-enumitem">
+  (2)  </dt><dd class="enumerate-enumitem"><span class="ec-lmri-10x-x-109">A locally finite union</span> \(P = \bigcup P_\alpha \) <span class="ec-lmri-10x-x-109">of closed polyhedra is a polyhedron.</span>
+</dd><dt class="enumerate-enumitem">
+  (3)  </dt><dd class="enumerate-enumitem"><span class="ec-lmri-10x-x-109">Suppose</span> \(P \subseteq V\) <span class="ec-lmri-10x-x-109">is a polyhedron in a subspace and</span> \(f : V \to \mathbb {R}^m\) <span class="ec-lmri-10x-x-109">is linear and injective. Then</span> \(f(P)\) <span class="ec-lmri-10x-x-109">is a
+       polyhedron.</span></dd></dl>
+</div>
+<!-- l. 966 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-7">
+<!-- l. 969 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span><span class="texthl"><span id="textcolor6">(1)</span></span> This directly follows from Proposition <a href="#RS.remark_1.2">A.4<!-- tex4ht:ref: RS.remark_1.2  --></a>, by choosing the smallest \(\epsilon &gt; 0\). <br class="newline"/><span class="texthl"><span id="textcolor7">(2)</span></span> By local finiteness, some neighorbood of a given point \(a \in P\) meets only finitely many \(P_\alpha \). Since
+each \(P_\alpha \) is closed, we may shrink the neighborhood to exclude those not containing \(a\). The rest
+follows from Proposition <a href="#RS.remark_1.2">A.4<!-- tex4ht:ref: RS.remark_1.2  --></a>, by choosing the smallest \(\epsilon &gt; 0\). <br class="newline"/><span class="texthl"><span id="textcolor8">(3)</span></span> Given any \(f(a) \in f(P)\), consider the star \(aL\) of its preimage \(a \in P\). By linearity, \(f(ta + (1-t)x) = tf(a) + (1-t)f(x)\) for every \(x \in L\) and \(0 \leq t \leq 1\). By
+injectivity, this means every points on the line segment between \(f(a)\) and \(f(x)\) are distinct. Since \(f : V \to f(P)\)
+is an embedding and \(f(L)\) is compact, \(f(a)f(L)\) forms a star of \(f(a)\).                                                 □
+</p>
+</div></details>
+<h5 class="subsubsectionHead" id="piecewiselinear-maps"><span class="titlemark">B.1.3   </span> <a id="x1-23000B.1.3"></a>Piecewise-linear maps</h5>
+<ul class="itemize1">
+<li class="itemize">A map \(f : P \to Q\) between polyhedra is <span class="ec-lmbx-10x-x-109">piecewise-linear </span>(<span class="ec-lmbx-10x-x-109">PL</span>) if each point \(a \in P\) has a star \(N = aL\) such
+     that
+                                                                                  
+                                                                                  
+                                            \[ f(\lambda a + \mu x) = \lambda f(a) + \mu f(x), \]
+      where \(x \in L\) and \(\lambda , \mu \geq 0\), \(\lambda + \mu = 1\).<span class="footnote-mark"><a href="#fn6x0" id="fn6x0-bk"><sup class="textsuperscript">6</sup></a></span><a id="x1-23001f6"></a></li></ul>
+<!-- l. 994 --><p class="noindent">                      Clearly a linear map (between polyhedra) is PL. Moreover, the restriction of a
+PL-map to a <span class="ec-lmri-10x-x-109">subpolyhedron </span>is PL, where a <span class="ec-lmbx-10x-x-109">subpolyhedron </span>is a subset which is itself a
+polyhedron. Consequently, if we define a map \(f : P \to Q\) to be <span class="ec-lmbx-10x-x-109">linear </span>if it is the restriction of a linear map \(\mathbb {R}^n \to \mathbb {R}^m\),
+then \(f\) is PL.
+</p><!-- l. 1000 --><p class="noindent">
+</p>
+<h4 class="subsectionHead" id="complexes"><span class="titlemark">B.2   </span> <a id="x1-24000B.2"></a>Complexes</h4>
+<!-- l. 1008 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="simplices"><span class="titlemark">B.2.1   </span> <a id="x1-25000B.2.1"></a>Simplices</h5>
+<div class="tcolorbox tcolorbox" id="tcolobox-30">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1011 --><p class="noindent"><span class="head">
+<a id="x1-25001r6"></a><span id="RS.proposition_2.1"></span>
+<span class="ec-lmbx-10x-x-109">Proposition A.6.</span> </span> <span class="ec-lmri-10x-x-109">The join operation is associative, commutative, and</span>
+                                                   \[ A_0 A_1 \cdots A_n = \left \{ \sum \lambda _i a_i \;\middle |\; \lambda _i \geq 0, \sum \lambda _i = 1, a_i \in A_i \right \}. \]
+</p>
+</div>
+<!-- l. 1017 --><p class="noindent"></p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-8">
+<!-- l. 1020 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span><span class="texthl"><span id="textcolor9">(i)</span></span> Defining \(A_0 A_1 \cdots A_n\) inductively to be \((A_0 \cdots A_{n-1})A_n\), we prove the desired convex identity inductively.
+Note  that  then  associativity  and  commutativity  automatically  follow.  The  base  case
+trivially holds by definition. <br class="newline"/><span class="texthl"><span id="textcolor10">(ii : \(\subseteq \))</span></span> Suppose the case holds for \(n - 1\). We first prove the right inclusion \(\subseteq \) holds. For the case \(n\),
+by induction, ever point of \((A_0 \cdots A_{n-1})A_n\) has the form
+                                         \[ (1 - t) \left ( \sum _{i = 0}^{n - 1} \mu _i a_i \right ) + ta_n, \]
+ where \(t \in [0,1]\), \(\mu _i \geq 0\), and \(\sum _{i = 0}^{n - 1} \mu _i = 1\). Setting \(\lambda _i := (1 - t) \mu _i\) for \(i &lt; n\) and \(\lambda _n := t\), we obtain our desired convex combination. <br class="newline"/><span class="texthl"><span id="textcolor11">(ii : \(\supseteq \))</span></span> Conversely, consider \(x = \sum _{i = 0}^n \lambda _i a_i\). If \(\lambda _n = 1\), then \(x = a_n\), and the conclusion trivially holds. Hence, assume \(\lambda _n \neq 1\). Then
+\begin {align*}  x &amp; = (1 - \lambda _n) \underbrace {\left ( \sum _{i = 0}^{n - 1} \frac {\lambda _i}{1 - \lambda _n} a_i \right )}_{\in A_0 \cdots A_{n-1}} + \lambda _n a_n,  \end {align*}
+</p><!-- l. 1041 --><p class="indent">   i.e., the left inclusion \(\supseteq \) holds.                                                                          □
+</p>
+</div></details>
+<!-- l. 1044 --><p class="noindent">                      We define a finite set \(\{v_0,v_1,\ldots ,v_n\} \subset \mathbb {R}^m\) to be <span class="ec-lmbx-10x-x-109">independent </span>if it is not contained in any
+subspace of dimension \(&lt; n\), i.e., if the vectors \(\{v_i - v_0\}\) are linearly indepednet in the usual sense. We define
+an \(n\)<span class="ec-lmbx-10x-x-109">-simplex</span> \(A \subseteq \mathbb {R}^m\) to be the repeated join \(v_0v_1 \cdots v_n\) of \(n + 1\) independent points, i.e.,
+                                         \[ A := v_0 \cdots v_n = \left \{ \sum _{i = 0}^k \lambda _i v_i \;\middle |\; \lambda _i \geq 0 \text { and } \sum _{i = 0}^k \lambda _i = 1 \right \}. \]
+ We call the points \(v_i\) the <span class="ec-lmbx-10x-x-109">vertices </span>of \(A\) and say that they <span class="ec-lmbx-10x-x-109">span</span> \(A\). A simplex spanned by a subset of
+the vertices is called a <span class="ec-lmbx-10x-x-109">face </span>of \(A\). If \(B\) is a face of \(A\), we write \(B &lt; A\). We say that \(B\) is a <span class="ec-lmbx-10x-x-109">proper </span>face if
+additionally \(B \neq A\). Note that the vertices are also regarded as faces, and the emptyset \(\emptyset \) is regarded as a
+\((-1)\)-simplex and is a face of every simplex. Moreover, every \(n\)-simplex \(A \subseteq \mathbb {R}^m\) is contained in a unique
+minimal subspace \(\langle A \rangle \) of dimension \(n\), i.e.,
+                                         \[ \langle A \rangle = v_0 + \mathrm {span}\{v_i - v_0\}. \]
+</p><!-- l. 1062 --><p class="indent">                         We formalize our geometric intuition that the interior of a simplex is
+non-empty while its boundary is the union of its proper faces in the associated subspace:
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-31">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1065 --><p class="noindent"><span class="head">
+<a id="x1-25002r7"></a>
+<span class="ec-lmbx-10x-x-109">Proposition A.7.</span> </span><span class="ec-lmri-10x-x-109">Define</span> \(\mathring {A}, \dot {A}\) <span class="ec-lmri-10x-x-109">to be the interior and frontier of</span> \(A\) <span class="ec-lmri-10x-x-109">in</span> \(\langle A \rangle \)<span class="ec-lmri-10x-x-109">, respectively. Then</span>
+\(\mathring {A} \neq \emptyset \) <span class="ec-lmri-10x-x-109">while</span> \(\dot {A} = \bigcup _{\substack {B &lt; A \\ B \neq A}} B\)<span class="ec-lmri-10x-x-109">.</span>
+</p>
+</div>
+<!-- l. 1068 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-9">
+<!-- l. 1071 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>
+                                                                                 □
+</p>
+</div></details>
+<!-- l. 1076 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="cells"><span class="titlemark">B.2.2   </span> <a id="x1-26000B.2.2"></a>Cells</h5>
+<!-- l. 1078 --><p class="noindent">A subset \(C \subseteq \mathbb {R}^m\) is <span class="ec-lmbx-10x-x-109">convex </span>if, for each pair of points \(a,b \in C\), the line segment \(ab\) is contained in \(C\). A compact
+convex polyhedron which spans a subspace of dimension \(n\) is called a <span class="ec-lmbx-10x-x-109">linear</span> \(n\)<span class="ec-lmbx-10x-x-109">-cell </span>or just a
+<span class="ec-lmbx-10x-x-109">cell</span>.
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-32">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1082 --><p class="noindent"><span class="head">
+<a id="x1-26001r8"></a><span id="RS.theorem_2.12"></span>
+<span class="ec-lmbx-10x-x-109">Theorem A.8.</span> </span> <span class="ec-lmri-10x-x-109">Let</span> \(K, L_1,\ldots ,L_r\) <span class="ec-lmri-10x-x-109">be finite cell complexes in</span> \(\mathbb {R}^m\) <span class="ec-lmri-10x-x-109">satisfying</span> \(|L_i| \subseteq |K|\)<span class="ec-lmri-10x-x-109">. Then there exists
+simplicial subdivisions</span> \(K' \triangleleft K\) <span class="ec-lmri-10x-x-109">and</span> \(L_i' \triangleleft L_i\) <span class="ec-lmri-10x-x-109">such that</span> \(L_i' \subseteq K'\)<span class="ec-lmri-10x-x-109">.</span>
+</p>
+</div>
+<!-- l. 1085 --><p class="noindent"> </p>
+</div>
+</div>
+<!-- l. 1090 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="knot-theory"><span class="titlemark">C   </span> <a id="x1-27000C"></a>Knot Theory</h3>
+<div class="tcolorbox tcolorbox" id="tcolobox-33">
+
+<div class="tcolorbox-content"><!-- l. 1096 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Note. </span>The following is primarily based on [<a id="x1-27001"></a><a href="#cite.0@BZ.K">BZ03</a>]. The diagrams are drawn on paper
+or manually created with Apple Notes, unless cited otherwise. The diagrams will be
+possibly changed in the future to maintain a unifrom style. </p>
+</div>
+</div>
+<!-- l. 1103 --><p class="noindent">
+</p>
+<h4 class="subsectionHead" id="defining-knots-and-knot-equivalence"><span class="titlemark">C.1   </span> <a id="x1-28000C.1"></a>Defining knots and knot equivalence</h4>
+<!-- l. 1105 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="defining-knots"><span class="titlemark">C.1.1   </span> <a id="x1-29000C.1.1"></a>Defining knots</h5>
+<!-- l. 1107 --><p class="noindent">In mathematical language, we define a <span class="ec-lmbx-10x-x-109">knot</span> \(K\) to be an (topological) embedding \(S^1 \hookrightarrow S^3\).
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-34">
+
+<div class="tcolorbox-content"><!-- l. 1110 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Note. </span>We employ a standard abuse of notations: We denote a knot \(K\) to be an
+embedding \(\iota : S^1 \hookrightarrow S^3\), the image \(\iota (S^1)\), or their respective “classes.” </p>
+</div>
+</div>
+<!-- l. 1114 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="2"><span class="titlemark">C.1.2   </span> <a id="x1-30000C.1.2"></a>Defining knot equivalence (ambient isotopy)</h5>
+<!-- l. 1117 --><p class="noindent">The essential problem with a knot is whether it can be disentangled by certain moves that can
+be carried out in \(3\)-space without “damaging” the knot. Hence, instead of studying
+individual embeddings, we study the <span class="ec-lmri-10x-x-109">class </span>of embeddings which can be related by these
+moves.
+</p>
+<figure class="figure">
+<!-- l. 1122 --><p class="noindent"><img alt="PIC" height="537" src="figures/Level-preserving_isotopy.png" width="537"/>
+</p>
+<figcaption class="caption"><span class="id"></span><span class="content">Level-preserving isotopy                                                            </span></figcaption><!-- tex4ht:label?: x1-30000C.1.2  -->
+</figure>
+<!-- l. 1126 --><p class="indent">   Such an objective motivates the first preliminary definition on knot equivalence: Let \(X\) and \(Y\) be
+Hausdorff spaces. We say that two embeddings \(f_0, f_1 : X \to Y\) are <span class="ec-lmbx-10x-x-109">isotopic </span>if there is an embedding
+\begin {align*}  F : X \times I &amp; \longrightarrow Y \times I, \\ (x,t) &amp; \longmapsto (f(x,t), t),  \end {align*}
+</p><!-- l. 1133 --><p class="indent">   where \(f(-, 0) = f_0\) and \(f(-, 1) = f_1\). We call \(F\) a <span class="ec-lmbx-10x-x-109">level-preserving isotopy </span>connecting \(f_0\) and \(f_1\). Intuitively, given any \(t \in I = [0,1]\), a
+level-preserving isotopy allows us to extract a copy \(Y \times \{t\}\) to see what \(X\) exactly looks like at time \(t\) inside
+\(Y\).
+</p>
+<figure class="figure">
+<!-- l. 1139 --><p class="noindent"><img alt="PIC" height="430" src="figures/BZ.Figure_1.1.png" width="430"/>
+</p>
+<figcaption class="caption"><span class="id"></span><span class="content">[<a href="#cite.0@BZ.K">BZ03</a>] Figure \(1.1\)                                                                     </span></figcaption><!-- tex4ht:label?: x1-30000C.1.2  -->
+</figure>
+<!-- l. 1143 --><p class="indent">                         Unfortunately, as illustrated above, every knotting can be continuously
+contracted to a point, making all knots isotopic. This is because level-preserving isotopy takes no
+heed of the neighboring points of \(Y\) outside \(f_1(X)\). Instead, we want to move the entire ambient spcae \(Y\)
+along with \(f_t(X)\), as if it is a liquid filling \(Y\) will do if an object \((f_t(X))\) is transported through it. This
+motivates the definition of <span class="ec-lmri-10x-x-109">ambient isotopies</span>: Two embeddings \(f_0, f_1 : X \to Y\) are <span class="ec-lmbx-10x-x-109">ambient isotopic </span>if there is
+a level-preserving isotopy \begin {align*}  H : Y \times I &amp; \longrightarrow Y \times I, \\ (y,t) &amp; \longmapsto (h_t(y), t),  \end {align*}
+</p><!-- l. 1152 --><p class="indent">   where \(f_1 = h_1 \circ f_0\) and \(h_0 = \mathrm {id}_Y\). Note that an ambient isotopy defines a level-preserving isotopy \(F\) connecting \(f_0\) and \(f_1\)
+by \(F(x,t) := ((h_t \circ f_0)(x), t)\). Moreover, the restriction
+                                         \[ h_1|_{Y \setminus f_0(X)} : (Y \setminus f_0(X)) \longrightarrow (Y \setminus f_1(X)) \]
+ of the <span id="textcolor12">homeomorphism</span> \(h_1 : Y \to Y\) is itself a homeomorphism of the complemenets of \(f_0(X)\) resp. \(f_1(X)\) in \(Y\), if \(f_0\) and \(f_1\) are
+ambient isotopic. Hence, the complement of isotopic knots yield the same fundamental
+group.
+</p>
+<h4 class="subsectionHead" id="working-in-the-plcategory"><span class="titlemark">C.2   </span> <a id="x1-31000C.2"></a>Working in the PL-category</h4>
+<!-- l. 1168 --><p class="noindent">
+</p>
+<h5 class="subsubsectionHead" id="3"><span class="titlemark">C.2.1   </span> <a id="x1-32000C.2.1"></a>Preventing “wild” knot behaviors</h5>
+<!-- l. 1170 --><p class="noindent">An embedding \(S^1 \hookrightarrow S^3\) can have a bizzare appearance as in the figure below, where there is an infinite
+sequence of similar meshes converging to a limit point \(L\).
+</p>
+<figure class="figure">
+<!-- l. 1174 --><p class="noindent"><img alt="PIC" height="365" src="figures/BZ.Figure_1.2.png" width="365"/>
+</p>
+<figcaption class="caption"><span class="id"></span><span class="content">[<a href="#cite.0@BZ.K">BZ03</a>] Figure \(1.2\)                                                                     </span></figcaption><!-- tex4ht:label?: x1-32000C.2.1  -->
+</figure>
+<div class="tcolorbox tcolorbox" id="tcolobox-35">
+
+<div class="tcolorbox-content"><!-- l. 1182 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Important  Assumption.  </span>To  prevent  such  behaviors,  we  always  work  in  the
+PL-category, unless otherwise noted. </p>
+</div>
+</div>
+<!-- l. 1185 --><p class="indent">   Hence, a knot is a (<span class="ec-lmbx-10x-x-109">simple closed</span>) <span class="ec-lmbx-10x-x-109">polygonal curve </span>in \(\mathbb {R}^3\), i.e., a finite union of line segments
+homeomorphic to \(S^1\). We say that two PL-knots are <span class="ec-lmbx-10x-x-109">equivalent </span>if they are PL-ambient
+isotopic.
+</p>
+<h5 class="subsubsectionHead" id="simplicial-orientation"><span class="titlemark">C.2.2   </span> <a id="x1-33000C.2.2"></a>Simplicial orientation</h5>
+<!-- l. 1200 --><p class="noindent">Let \(\sigma \) be a \(k\)-simplex with vertices \(v_0,\ldots ,v_k\), where \(k \geq 1\). An <span class="ec-lmbx-10x-x-109">orientation </span>of \(\sigma \) is an equivalence class of ordering
+of its vertices, where two orderings are equivalent if they differ by an even permutation.
+Thus, every \(k\)-simplex admits exactly <span class="ec-lmri-10x-x-109">two </span>orientations. An oriented \(k\)-simplex induces an
+orientation on each of its \((k - 1)\)-dimensional faces according to the simplicial boundary
+formula
+                                         \[ \partial [v_0,\ldots ,v_k] = \sum _{i = 0}^k (-1)^i [v_0,\ldots ,\widehat {v}_i,\ldots ,v_k]. \]
+ Let \(M\) be an \(n\)-manifold, possibly with boundary, equipped with a triangulation \(K\). Two oriented
+\(n\)-simplices sharing an \((n - 1)\)-dimensional face are <span class="ec-lmbx-10x-x-109">coherently oriented </span>if they induce opposite
+orientations on their common face. An <span class="ec-lmbx-10x-x-109">orientation </span>of \(M\) is a choice of orientation for
+every \(n\)-simplex of \(K\) such that all adjacent \(n\)-simplices are coherently oriented We say
+that \(M\) is <span class="ec-lmbx-10x-x-109">orientable </span>if such a choice exists, and \(M\) is <span class="ec-lmbx-10x-x-109">oriented </span>if such a choice has been
+made.
+</p><!-- l. 1213 --><p class="indent">                         We have defined knots and their equivalence up to now without
+bestowing orientation on \(S^1\), nor on \(S^3\). If \(S^1\) is oriented (an <span class="ec-lmbx-10x-x-109">oriented knot</span>) the notion of
+equivalence is naturally adjusted: <span class="ec-lmri-10x-x-109">Two oriented knots are equivalent</span>, if there is an ambient
+isotopy connecting them which respects the orientation of the knots. Note that ambient
+isotopies clearly respect the orientation of \(S^3\), as each \(h_t : Y \to Y\) is homotopic to the identity on
+\(Y\).
+                                                                                  
+                                                                                  
+</p><!-- l. 1219 --><p class="noindent">
+</p>
+<h4 class="subsectionHead" id="knot-projections"><span class="titlemark">C.3   </span> <a id="x1-34000C.3"></a>Knot projections</h4>
+<!-- l. 1221 --><p class="noindent">The data that determine a knot are usually given by a <span class="ec-lmri-10x-x-109">projection of</span> \(K\) <span class="ec-lmri-10x-x-109">onto a plane</span> \(E\) in \(\mathbb {R}^3\). A point \(P \in p(K) \subset E\)
+whose preimage \(p^{-1}(P)\) under the projection \(p : \mathbb {R}^3 \to E\) contains more than one points of \(K\) is called a <span class="ec-lmbx-10x-x-109">multiple
+point</span>. A projection \(p\) of a knot \(K\) is called <span class="ec-lmbx-10x-x-109">regular </span>if: </p>
+<ul class="itemize1">
+<li class="itemize">there are only finitely many multiple points \(P_i\), and all multiple points are <span class="ec-lmbx-10x-x-109">double
+     points</span>, i.e., \(|p^{-1}(P_i)| = 2\).
+     </li>
+<li class="itemize">no vertex of \(K\) is mapped onto a double point.</li></ul>
+<!-- l. 1228 --><p class="noindent">The minimal number of double points or <span class="ec-lmbx-10x-x-109">crossings</span> \(n\) in a regular projection of a knot is called the
+<span class="ec-lmbx-10x-x-109">order </span>of the knot.
+</p><!-- l. 1230 --><p class="indent">                         If the knot is oriented, the projection naturally inherits the orientation,
+and such a projection is called a <span class="ec-lmbx-10x-x-109">knot diagram </span>(or <span class="ec-lmbx-10x-x-109">knot projection</span>). Two knot diagrams will
+be regarded as <span class="ec-lmbx-10x-x-109">equal </span>if they are isotopic in \(E\) as graphs, where the isotopy is required to respect
+overcrossing resp. undercrossing.
+</p><!-- l. 1235 --><p class="noindent">
+</p>
+<h4 class="subsectionHead" id="seifert-surfaces-and-genus"><span class="titlemark">C.4   </span> <a id="x1-35000C.4"></a>Seifert surfaces and genus</h4>
+<div class="tcolorbox tcolorbox" id="tcolobox-36">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1238 --><p class="noindent"><span class="head">
+<a id="x1-35001r1"></a><span id="BZ.proposition_2.4"></span>
+<span class="ec-lmbx-10x-x-109">Proposition B.1 </span>(Seifert surface)<span class="ec-lmbx-10x-x-109">.</span> </span> <span class="ec-lmri-10x-x-109">A simpled closed curve</span> \(K \subset \mathbb {R}^3\) <span class="ec-lmri-10x-x-109">is the boundary of an
+orientable surface</span> \(S\)<span class="ec-lmri-10x-x-109">, embedded in</span> \(\mathbb {R}^3\)<span class="ec-lmri-10x-x-109">. It is called a </span><span class="ec-lmbxi-10x-x-109">Seifert surface</span><span class="ec-lmri-10x-x-109">.</span>
+</p>
+</div>
+<!-- l. 1241 --><p class="noindent"> </p>
+</div>
+</div>
+<!-- l. 1244 --><p class="noindent">Given any oriented knot \(K\), we can explicitly construct the Seifert surface as follows:
+</p><!-- l. 1246 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+(1) </dt><dd class="enumerate-enumitem">Let \(p(K)\) be a regular projection of \(K\), equipped with an orientation.
+                                                                                  
+                                                                                  
+    </dd><dt class="enumerate-enumitem">
+(2) </dt><dd class="enumerate-enumitem">By altering \(p(K)\) in the neighborhood of double points as shown in [<a id="x1-35004"></a><a href="#cite.0@BZ.K">BZ03</a>] Figure \(2.4\), the
+    projection \(p(K)\) dissolves into a number of disjoint oriented simple closed curves, called
+    <span class="ec-lmbx-10x-x-109">Seifert cycles</span>.</dd></dl>
+<figure class="figure">
+<!-- l. 1253 --><p class="noindent"><img alt="PIC" height="537" src="figures/BZ.Figure_2.4.png" width="537"/>
+</p>
+<figcaption class="caption"><span class="id"></span><span class="content">[<a href="#cite.0@BZ.K">BZ03</a>] Figure \(2.4\)                                                                     </span></figcaption><!-- tex4ht:label?: x1-35001rC.4  -->
+</figure>
+<dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+(3) </dt><dd class="enumerate-enumitem">Fill in each Seifert cycle so that we have disjoint disks (i.e., \(2\)-cells) each having its
+    boundary  the  corresponding  Seifert  cycle.  The  orientation  of  a  Seifert  cycle  is  to
+    coincide with the orientation induced by the oriented \(2\)-cell.</dd></dl>
+<figure class="figure">
+<!-- l. 1264 --><p class="noindent"><img alt="PIC" height="537" src="figures/BZ.Figure_2.5.png" width="537"/>
+</p>
+<figcaption class="caption"><span class="id"></span><span class="content">[<a href="#cite.0@BZ.K">BZ03</a>] Figure \(2.5\)                                                                     </span></figcaption><!-- tex4ht:label?: x1-35001rC.4  -->
+</figure>
+<dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+(4) </dt><dd class="enumerate-enumitem">Lastly, we undo the cut-and-paste process by joining the \(2\)-cells at each double point
+    by twisted bands as in [<a id="x1-35009"></a><a href="#cite.0@BZ.K">BZ03</a>] Figure \(2.5\). We obtain a connected surface \(S\) with \(\partial S = K\). Since
+    the oriented \(2\)-cells (including the bands) induce the orientation of \(K\), they are coherently
+    oriented, and hence \(S\) is orientable. \(\square \)</dd></dl>
+<details class="collapse-box" open=""><summary>Example B.2</summary><div class="tcolorbox tcolorbox" id="tcolobox-37">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1275 --><p class="noindent"><span class="head">
+<a id="x1-35010r2"></a>
+<span class="ec-lmbx-10x-x-109">Example B.2.</span> </span>We  construct  the  Seifert  surface  of  the  Stanford  Mathematics
+Department logo (figure-eight knot).
+</p>
+</div>
+<!-- l. 1277 --><p class="noindent"> </p>
+</div>
+</div></details>
+<figure class="figure">
+<!-- l. 1286 --><p class="noindent"><div class="paired-diagrams stanford-knot-pair"><img alt="Stanford Mathematics Department figure-eight knot" src="figures/Stanford_math_figure_8_knot.jpeg"/><img alt="Seifert surface construction for the knot" src="figures/Stanford_Seifert_surface.jpeg"/></div>
+</p>
+<figcaption class="caption"><span class="id"></span><span class="content">Seifert surface construction of the Stanford Mathematics Department logo (figure-eight
+knot).<br/>
+The logo was designed by  <a href="https://math.okstate.edu/people/segerman/">Henry Segerman</a>, currently a professor at Oklahoma State
+University, who did his Ph.D. at Stanford.                                           </span></figcaption><!-- tex4ht:label?: x1-35010rC.4  -->
+</figure>
+<h5 class="likesubsubsectionHead" id="genus"><a id="x1-36000"></a>Genus</h5>
+<!-- l. 1301 --><p class="noindent">Let \(X\) be a compact polyhedron equipped with a triangulation \(K\). Denote by \(f_i(K)\) the number of
+\(i\)-simplices of \(K\). The <span class="ec-lmbx-10x-x-109">Euler characteristic</span> \(\chi (X)\) of \(X\) is defined to be the alternating sum given
+by
+                                         \[ \chi (X) := \sum _{i = 0}^{\dim K} (-1)^i f_i(K). \]
+ Note that this generalizes the familiar equation
+                                         \[ \text {(vertices)} - \text {(edges)} + \text {(faces)}. \]
+ Moreover, since \(X\) is compact and \(K\) is locally finite by definition, \(K\) must be finite.
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-38">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1315 --><p class="noindent"><span class="head">
+<a id="x1-36001r3"></a><span id="Hatcher.theorem_2.44(mod)"></span>
+<span class="ec-lmbx-10x-x-109">Theorem B.3 </span>(Euler-Poincaré)<span class="ec-lmbx-10x-x-109">.</span> </span> <span class="ec-lmri-10x-x-109">Let</span> \(X\) <span class="ec-lmri-10x-x-109">be a compact polyhedron equipped with a
+triangulation</span> \(K\)<span class="ec-lmri-10x-x-109">. Then</span>
+                                                   \[ \chi (X) = \sum _n (-1)^n\, \mathrm {rank}\, H_n(X;\mathbb {Z}). \]
+ <span class="ec-lmri-10x-x-109">Hence,</span> \(\chi (X)\) <span class="ec-lmri-10x-x-109">is independent of the choice of triangulation and is a homotopy invariant.</span>
+</p>
+</div>
+<!-- l. 1323 --><p class="noindent"> </p>
+</div>
+</div>
+<!-- l. 1326 --><p class="indent">   Here the <span class="ec-lmbx-10x-x-109">rank </span>of a finitely generated abelian group is the number of \(\mathbb {Z}\) summands
+when the group is expressed as a direct sum of cyclic groups.We employ the algebraic
+fact that, given a short exact sequence \(1 \to A \to B \to C \to 1\) of finitely generated abelian groups, we have
+\(\mathrm {rank}(B) = \mathrm {rank}(A) + \mathrm {rank}(C)\).
+</p>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-10">
+<!-- l. 1330 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>Consider the simplicial chain complex
+                                                                                  
+                                                                                  
+                                         \[ \cdots \overset {\partial _{i+1}}{\longrightarrow } C_i(K) \overset {\partial _i}{\longrightarrow } C_{i-1}(K) \overset {\partial _{i - 1}}{\longrightarrow } \cdots . \]
+ Write \(Z_i := \mathrm {Ker}(\partial _i)\), \(B_i := \mathrm {Im}(\partial _{i+1})\), and \(H^\Delta _i(K) := Z_i/B_i\). Notice that we have the two short exact sequences of finitely generated
+abelian groups
+                                         \[ 1 \longrightarrow Z_i \longrightarrow C_i(K) \overset {\partial _i}{\longrightarrow } B_{i-1} \longrightarrow 1 \qquad \text {and} \qquad 1 \longrightarrow B_i \longrightarrow Z_i \longrightarrow H^\Delta _i(K) \longrightarrow 1. \]
+ By additivity of rank, \begin {align*}  \mathrm {rank}\,C_i(K) &amp; = \mathrm {rank}(Z_i) + \mathrm {rank}(B_{i-1}) \\ &amp; = \mathrm {rank}\, H^\Delta _i(K) + \mathrm {rank}(B_i) + \mathrm {rank}(B_{i-1}).  \end {align*}
+</p><!-- l. 1358 --><p class="indent">   Since \(C_i(K) \simeq \mathbb {Z}^{f_i}\), taking alternating sum gives \begin {align*}  \chi (X) &amp; = \sum _{i \geq 0} (-1)^i \mathrm {rank}\, C_i(K) \\ &amp; = \sum _{i \geq 0} (-1)^i\, \mathrm {rank}\, H_i^\Delta (K) + \underbrace {\sum _{i \geq 0} (-1)^i\, \mathrm {rank}(B_i) + \mathrm {rank}(B_{i-1})}_{= 0} \\ &amp; = \sum _{i \geq 0} (-1)^i\, \mathrm {rank}\, H_i(X;\mathbb {Z}).  \end {align*}
+                                                                                 □
+</p>
+</div></details>
+<!-- l. 1369 --><p class="indent">   Let \(S\) be a compact connected orientable surface with \(b\) boundary components. The <span class="ec-lmbx-10x-x-109">genus</span> \(g(S)\) of \(S\)
+is the non-negative integer
+                                         \[ g(S) := \frac {2 - b - \chi (S)}{2}. \]
+ Intuitively, the genus indicates the number of holes the surface possesses. The minimal genus \(g\) of
+a Seifert surface spanning a knot \(K\) is called the <span class="ec-lmbx-10x-x-109">genus of the knot</span> \(K\). Since a Seifert
+surface has only one boundary component \(K\) by construction, the genus formula reduces
+to
+                                                                                  
+                                                                                  
+                                         \[ g(S) = \frac {1 - \chi (S)}{2}. \]
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-39">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1384 --><p class="noindent"><span class="head">
+<a id="x1-36002r4"></a>
+<span class="ec-lmbx-10x-x-109">Claim B.4.</span> </span><span class="ec-lmri-10x-x-109">The genus is independent of the choice of a curve</span> \(K\)<span class="ec-lmri-10x-x-109">.</span>
+</p>
+</div>
+<!-- l. 1386 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-11">
+<!-- l. 1389 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>If \(K\) and \(K\) are equivalent and \(S\) spans \(K\), then there is a homeomorhpism \(h :S^3 \to S^3\) such that \(h(K) = K'\) and
+\(h(S) = S'\) spans \(K'\). Thus, the genus \(g(K)\) is a knot invariant.                                                         □
+</p>
+</div></details>
+<!-- l. 1393 --><p class="indent">   Note that \(g(K)\) characterizes the trivial knot.
+</p><!-- l. 1409 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="review-of-algebra"><span class="titlemark">D   </span> <a id="x1-37000D"></a>Review of algebra</h3>
+<!-- l. 1416 --><p class="noindent">
+</p>
+<h4 class="subsectionHead" id="field-extensions"><span class="titlemark">D.1   </span> <a id="x1-38000D.1"></a>Field extensions</h4>
+<div class="tcolorbox tcolorbox" id="tcolobox-40">
+
+<div class="tcolorbox-content"><!-- l. 1419 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Note. </span>The following is based on Section \(9\) of the  <a href="https://stacks.math.columbia.edu/">Stacks project</a>. </p>
+</div>
+</div>
+<!-- l. 1422 --><p class="noindent">Let \(F\) and \(K\) be fields. We say that \(K\) is a <span class="ec-lmbx-10x-x-109">field extension </span>of \(F\) if \(F\) is a subfield of \(K\). We denote this by \(K / F\),
+and call \(F\) the <span class="ec-lmbx-10x-x-109">base field</span>. More generally, any field homomorphism \(\iota : F \to K\) allows us to regard \(K\) as a field
+extension of \(F\), since every field homomorphism is necessarily injective. Hence, a field
+extension of \(F\) is precisely an \(F\)-algebra whose underlying ring is a field. Notice that \(K\)
+naturally becomes an \(F\)-vector space under scalar multiplication. The <span class="ec-lmbx-10x-x-109">degree </span>of a field
+extension \(K / F\) is \([K : F] := \dim _F K\). We say that \(K / F\) is a <span class="ec-lmbx-10x-x-109">finite extension </span>if \([K : F] &lt; \infty \) and an <span class="ec-lmbx-10x-x-109">infinite extension</span>
+otherwise.
+</p><!-- l. 1431 --><p class="indent">                         Let \(K / F\) be a field extension. An element \(\alpha \in K\) is <span class="ec-lmbx-10x-x-109">algebraic </span>over \(F\) if there exists a
+non-zero polynomial \(f \in F[X]\) such that \(f(\alpha ) = 0\). Otherwise, \(\alpha \) is said to be <span class="ec-lmbx-10x-x-109">transcendental </span>over \(F\). Let \(\alpha \in K\) be
+algebraic over \(F\). The <span class="ec-lmbx-10x-x-109">minimal polynomial </span>of \(\alpha \) over \(F\), denoted by \(m_{\alpha , F}(X) \in F[X]\), is the <span class="ec-lmri-10x-x-109">unique </span>monoic
+polynomial of smallest degree satisfying \(m_{\alpha , F}(\alpha ) = 0\).
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-41">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1438 --><p class="noindent"><span class="head">
+<a id="x1-38001r1"></a><span id="claim:IsAlgebraic.of_finite"></span>
+<span class="ec-lmbx-10x-x-109">Claim C.1.</span> </span> <span class="ec-lmri-10x-x-109">If</span> \(K / F\) <span class="ec-lmri-10x-x-109">is a finite extension, then every element of</span> \(K\) <span class="ec-lmri-10x-x-109">is algebraic over</span> \(F\)<span class="ec-lmri-10x-x-109">.</span>
+</p>
+</div>
+<!-- l. 1440 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-12">
+<!-- l. 1443 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>Suppose \([K : F] = n\). For any \(\alpha \in K\), the \(n + 1\) elements \(1, \alpha , \alpha ^2, \ldots , \alpha ^n\) are linearly dependent over \(F\). Hence, there exists
+\(a_0,\ldots ,a_n \in F\), not all zero, satisfying
+                                                                                  
+                                                                                  
+                                         \[ a_0 + a_1 \alpha + \cdots + a_n \alpha ^n = 0, \]
+ i.e., \(\alpha \) is algebraic over \(F\).                                                                                      □
+</p>
+</div></details>
+<div class="tcolorbox tcolorbox" id="tcolobox-42">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1454 --><p class="noindent"><span class="head">
+<a id="x1-38002r2"></a>
+<span class="ec-lmbx-10x-x-109">Claim C.2.</span> </span><span class="ec-lmri-10x-x-109">The  minimal  polynomial</span>  \(m_{\alpha , F}\)  <span class="ec-lmri-10x-x-109">of</span>  \(\alpha \)  <span class="ec-lmri-10x-x-109">over</span>  \(F\)  <span class="ec-lmri-10x-x-109">exists  and  is  indeed  unique.
+Moreover, it is irreducible over</span> \(F\)<span class="ec-lmri-10x-x-109">.</span>
+</p>
+</div>
+<!-- l. 1457 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-13">
+<!-- l. 1460 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span><span class="texthl"><span id="textcolor13">(i)</span></span> Consider the evaluation homomorphism \begin {align*}  \mathrm {ev}_\alpha : F[X] &amp; \longrightarrow K, \\ f &amp; \longmapsto f(\alpha ).  \end {align*}
+</p><!-- l. 1466 --><p class="indent">   Since \(\alpha \) is algerbaic,
+                                         \[ \mathrm {Ker}(\mathrm {ev}_\alpha ) = \{f \in F[X] : f(\alpha ) = 0\} \neq 0. \]
+ Since \(F[X]\) is a principal ideal domain, this ideal admits a unique monic generator \(m_{\alpha , F}\), i.e., \(\mathrm {Ker}(\mathrm {ev}_\alpha ) = (m_{\alpha , F})\). In
+particular, for every \(f \in F[X]\), we must have \(f(\alpha ) = 0\) if and only if \(m_{\alpha , F} \mid f\). <br class="newline"/><span class="texthl"><span id="textcolor14">(ii)</span></span> Suppose \(m_{\alpha , F} = fg\) for some non-constant \(f,g \in F[X]\). Then \(0 = m_{\alpha , F}(\alpha ) = f(\alpha )g(\alpha )\). Since \(K\) is a field, either \(f(\alpha ) = 0\) or \(g(\alpha ) = 0\), contradicting the
+minimality of \(\deg (m_{\alpha , F})\).                                                                                                 □
+                                                                                  
+                                                                                  
+</p>
+</div></details>
+<!-- l. 1484 --><p class="indent">                         A field extension \(K / F\) is an <span class="ec-lmbx-10x-x-109">algebraic extension </span>if every element \(\alpha \in K\) is
+algebraic over \(F\). Equivalently, every element of \(K\) admits a minimal polynomial over \(F\). A field
+\(F\) is <span class="ec-lmbx-10x-x-109">algebraically closed </span>if every non-constant polynomial \(f \in F[X]\) has a root in \(F\). There
+are many ways to characterize an algerbaically closed field. One way to do so is the
+following:
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-43">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1491 --><p class="noindent"><span class="head">
+<a id="x1-38003r3"></a>
+<span class="ec-lmbx-10x-x-109">Proposition C.3.</span> </span><span class="ec-lmri-10x-x-109">Let</span> \(F\) <span class="ec-lmri-10x-x-109">be a field. The following are equivalent:</span> </p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">Every non-constant polynomial in</span> \(F[X]\) <span class="ec-lmri-10x-x-109">has a root in</span> \(F\)<span class="ec-lmri-10x-x-109">.</span>
+</li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">Every non-constant polynomial in</span> \(F[X]\) <span class="ec-lmri-10x-x-109">factors completely into linear factors over</span>
+       \(F\)<span class="ec-lmri-10x-x-109">.</span></li></ul>
+</div>
+<!-- l. 1498 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-14">
+<!-- l. 1501 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>In particular, suppose every non-constant polynomial in \(F[X]\) has a root in \(F\). We induct
+on \(n = \deg (f)\). The base case \(n = 1\) is trivial. Suppose \(n \geq 2\). By assumption, there exists \(\alpha \in F\) such that \(f(\alpha ) = 0\). By the
+<span id="textcolor15">factor theorem</span>, \(f(X) = (X - \alpha ) g(X)\) for some \(g \in F[X]\) with \(\deg (g) = n - 1\).                                                                         □
+</p>
+</div></details>
+<!-- l. 1509 --><p class="indent">                         An <span class="ec-lmbx-10x-x-109">algebraic closure </span>of a field \(F\) is a field extension \(\overline {F}/F\) such that the
+extension \(\overline {F}\) is algebraic over \(F\) and \(\overline {F}\) is algebraically closed. The following two standard facts hold
+about algebraic closures:
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-44">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1513 --><p class="noindent"><span class="head">
+<a id="x1-38004r4"></a>
+<span class="ec-lmbx-10x-x-109">Fact C.4 </span>(Existence of a unique algebraic closure)<span class="ec-lmbx-10x-x-109">.</span> </span>Every    field    \(F\)    admits    an
+algebraic closure, unique up to \(F\)-isomorphism.
+</p>
+</div>
+<!-- l. 1515 --><p class="noindent"> </p>
+</div>
+</div>
+<div class="tcolorbox tcolorbox" id="tcolobox-45">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1519 --><p class="noindent"><span class="head">
+<a id="x1-38005r5"></a>
+<span class="ec-lmbx-10x-x-109">Fact C.5 </span>(Embedding)<span class="ec-lmbx-10x-x-109">.</span> </span>For  every  algebraic  extension  \(K / F\),  there  exists  a  field
+embedding \(\iota : K \hookrightarrow \overline {F}\) such that \(\iota |_F = \mathrm {Id}_F\). Hence, we may identify \(F \subseteq K \subseteq \overline {F}\).
+</p>
+</div>
+<!-- l. 1522 --><p class="noindent"> </p>
+</div>
+</div>
+<!-- l. 1525 --><p class="indent">                         Let \(K / F\) be an algebraic extension and \(\overline {F}\) an algebraic closure of \(F\). A
+non-constant polynomial \(f \in F[X]\) is <span class="ec-lmbx-10x-x-109">separable </span>if all its roots in \(\overline {F}\) are pairwise distinct. Equivalently,
+writing
+                                         \[ f(X) = c \prod _{i = 1}^n (X - \alpha _i) \in \overline {F}[X], \]
+ we require \(\alpha _i \neq \alpha _j\) for \(i \neq j\).
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-46">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1536 --><p class="noindent"><span class="head">
+<a id="x1-38006r6"></a>
+<span class="ec-lmbx-10x-x-109">Proposition C.6.</span> </span><span class="ec-lmri-10x-x-109">A non-constant polynomial</span> \(f \in F[X]\) <span class="ec-lmri-10x-x-109">is separable if and only if</span> \(\mathrm {gcd}(f,f') = 1\)<span class="ec-lmri-10x-x-109">, where</span> \(f'\)
+<span class="ec-lmri-10x-x-109">is the derivative of</span> \(f\)<span class="ec-lmri-10x-x-109">.</span>
+</p>
+</div>
+<!-- l. 1538 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-15">
+<!-- l. 1541 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span>Suppose \(\alpha \in \overline {F}\) is a root of \(f\). Write \(f(X) = (X - \alpha ) g(X)\). Differentiating, we obtain \(f'(X) = g(X) + (X - \alpha ) g'(X)\). Notice that \(f'(\alpha ) = g(\alpha )\). Consequently,
+\(\alpha \) is a repeated root of \(f\) if and only if \(0 = g(\alpha ) = f'(\alpha )\).                                                                    □
+</p>
+</div></details>
+<!-- l. 1548 --><p class="indent">   We say that an element \(\alpha \in K\) is <span class="ec-lmbx-10x-x-109">separable </span>over \(F\) if its minimal polynomial \(m_{\alpha , F}(X) \in F[X]\) is separable. An
+algebraic extension \(K / F\) is <span class="ec-lmbx-10x-x-109">separable </span>if every element of \(K\) is separable over \(F\). In particular, a <span class="ec-lmbx-10x-x-109">finite
+separable extension </span>satisfies both \([K : F] &lt; \infty \) and every minimal polynomial of an element of \(K\) over \(F\) has
+distinct roots in \(\overline {F}\).
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-47">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1553 --><p class="noindent"><span class="head">
+<a id="x1-38007r7"></a>
+<span class="ec-lmbx-10x-x-109">Fact C.7.</span> </span>Let \(K / F\) be a finite extension. Let \(\mathrm {Hom}_{F\text {-alg}} (K, \overline {F})\) denote the set of field embeddings \(K \hookrightarrow \overline {F}\) fixing
+\(F\) pointwise. Then \(\# \mathrm {Hom}_{F\text {-alg}} (K, \overline {F}) \leq [K : F]\), with equality if and only if \(K / F\) is separable.
+</p>
+</div>
+<!-- l. 1557 --><p class="noindent"> </p>
+</div>
+</div>
+<!-- l. 1560 --><p class="indent">                         Let \(K / F\) be an algebraic extension, and fix an algebraic closure \(\overline {F}\) of \(F\). By the
+embedding theorem, we may assume that \(F \subseteq K \subseteq \overline {F}\). An algebraic extension \(K / F\) is <span class="ec-lmbx-10x-x-109">normal </span>if, for every \(\alpha \in K\), the
+minimal polynomial \(m_{\alpha , F}(X)\) splits completely into linear factors over \(K\), i.e.,
+                                                                                  
+                                                                                  
+                                         \[ m_{\alpha , F}(X) = \prod _{i = 1}^n (X - \alpha _i), \quad \alpha _i \in K. \]
+ Equivalently, every irreducible polynomial \(f \in F[X]\) having at least one root in \(K\) splits completely over
+\(K\).
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-48">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1572 --><p class="noindent"><span class="head">
+<a id="x1-38008r8"></a><span id="proposition:Field.card_hom_eq_card_aut_of_normal"></span>
+<span class="ec-lmbx-10x-x-109">Proposition C.8.</span> </span> <span class="ec-lmri-10x-x-109">If</span> \(K / F\) <span class="ec-lmri-10x-x-109">is a finite normal extension, then we have a bijective relation</span>
+\(\mathrm {Hom}_{F\text {-alg}}(K, \overline {F}) \leftrightarrow \mathrm {Aut}_F(K)\)<span class="ec-lmri-10x-x-109">, where</span>
+                                                   \[ \mathrm {Aut}_F(K) := \{ \sigma \in \mathrm {Aut}(K) : \sigma |_F = \mathrm {Id}_F \}. \]
+</p>
+</div>
+<!-- l. 1578 --><p class="noindent"></p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-16">
+<!-- l. 1581 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof.</span> </span><span class="texthl"><span id="textcolor16">(i)</span></span> Every \(F\)-embedding \(\varphi : K \hookrightarrow \overline {F}\) sends \(\alpha \in K\) to a root of its minimal polynomial, i.e., if
+                                                                                  
+                                                                                  
+                                         \[ a_n \alpha ^n + a_{n-1} \alpha ^{n-1} + \cdots + a_1 \alpha + a_0 = 0 \in K \]
+ for \(a_i \in F\), then
+                                         \[ a_n \varphi (\alpha )^n + a_{n-1} \varphi (\alpha )^{n-1} + \cdots + a_1 \varphi (\alpha ) + a_0 = 0 \in \overline {F}. \]
+ If \(K / F\) is normal, then all such roots belong to \(K\) by the claim above, i.e., \(\varphi (K) \subseteq K\). <br class="newline"/><span class="texthl"><span id="textcolor17">(ii)</span></span>  Furthermore,  if  \(K / F\)  is  finite,  then  \(\varphi : K \to K\)  is  an  injective  linear  transformation  of  a
+finite-dimensional vector space, hence surjective. Thus, every \(F\)-embedding of \(K\) into \(\overline {F}\) induces
+an \(F\)-automorphism of \(K\). Under the identification \(K \subseteq \overline {F}\), we therefore obtain a natural bijection
+\(\mathrm {Hom}_{F\text {-alg}}(K, \overline {F}) \leftrightarrow \mathrm {Aut}_F(K)\).                                                                                                                   □
+</p>
+</div></details>
+<!-- l. 1604 --><p class="indent">                         A field extension \(K / F\) is a <span class="ec-lmbx-10x-x-109">Galois extension </span>if it is algebraic, separable, and
+normal. If \(K / F\) is a Galois extension, its <span class="ec-lmbx-10x-x-109">Galois group </span>is defined by \(\mathrm {Gal}(K / F) := \mathrm {Aut}_F(K)\).
+</p>
+<div class="tcolorbox tcolorbox" id="tcolobox-49">
+
+<div class="tcolorbox-content"><div class="newtheorem">
+<!-- l. 1608 --><p class="noindent"><span class="head">
+<a id="x1-38009r9"></a>
+<span class="ec-lmbx-10x-x-109">Theorem C.9.</span> </span><span class="ec-lmri-10x-x-109">Let</span> \(K / F\) <span class="ec-lmri-10x-x-109">be a finite extension. Then</span> \(K / F\) <span class="ec-lmri-10x-x-109">is Galois if and only if</span> \(\# \mathrm {Aut}_F(K) = [K : F]\)<span class="ec-lmri-10x-x-109">.</span>
+</p>
+</div>
+<!-- l. 1610 --><p class="noindent"> </p>
+</div>
+</div>
+<details class="collapse-proof"><summary>Proof</summary><div class="proof" id="proof-17">
+<!-- l. 1612 --><p class="indent"> <span class="head">
+<span class="ec-lmri-10x-x-109">Proof of the forward implication.</span> </span> If \(K / F\) is a Galois extension, then \begin {align*}  \# \mathrm {Aut}_F(K) &amp; = \# \mathrm {Hom}_{F\text {-alg}}(K, \overline {F}) &amp; \text {(normality)} \\ &amp; = \# [K : F] &amp; \text {(separability)}.  \end {align*}
+                                                                                 □
+</p>
+</div></details>
+<!-- l. 1635 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="references"><a id="x1-39000"></a>References</h3>
+<!-- l. 1635 --><p class="noindent">
+</p><dl class="thebibliography"><dt class="thebibliography" id="X0-BZ.K">
+[BZ03]   </dt><dd class="thebibliography" id="bib-1">
+<!-- l. 1635 --><p class="noindent"><a id="cite.0@BZ.K"></a>Gerhard  Burde  and  Heiner  Zieschang.  <span class="ec-lmri-10x-x-109">Knots</span>.  Second  revised  and  extended.
+         Vol. 5. De Gruyter Studies in Mathematics. Berlin and New York: Walter de
+         Gruyter, 2003. <span class="ec-lmcsc-10x-x-109">isbn</span>: 3-11-017005-1.
+         </p></dd><dt class="thebibliography" id="X0-Hatcher.AT">
+[Hat02]  </dt><dd class="thebibliography" id="bib-2">
+<!-- l. 1635 --><p class="noindent"><a id="cite.0@Hatcher.AT"></a>Allen  Hatcher.  <span class="ec-lmri-10x-x-109">Algebraic  Topology</span>.  Cambridge  University  Press,  2002.  <span class="ec-lmcsc-10x-x-109">url</span>:
+         <a class="url" href="https://pi.math.cornell.edu/~hatcher/AT/AT.pdf"><span class="ec-lmtt-10x-x-109">https://pi.math.cornell.edu/~hatcher/AT/AT.pdf</span></a>.
+         </p></dd><dt class="thebibliography" id="X0-M.KP:IAT">
+[Mor24]  </dt><dd class="thebibliography" id="bib-3">
+<!-- l. 1635 --><p class="noindent"><a id="cite.0@M.KP:IAT"></a>Masanori Morishita. <span class="ec-lmri-10x-x-109">Knots and Primes: An Introduction to Arithmetic Topology</span>.
+         2nd ed. Universitext. Singapore: Springer, 2024. <span class="ec-lmcsc-10x-x-109">isbn</span>: 978-981-99-9254-6. <span class="ec-lmcsc-10x-x-109">doi</span>:
+         <a href="https://doi.org/10.1007/978-981-99-9255-3">10.1007/978-981-99-9255-3</a>.
+         </p></dd><dt class="thebibliography" id="X0-OS.QGKT">
+[11]      </dt><dd class="thebibliography" id="bib-4">
+<!-- l. 1635 --><p class="noindent"><a id="cite.0@OS.QGKT"></a><span class="ec-lmri-10x-x-109">Quantum Groups and Knot Theory: Week 36</span>. Lecture notes, course taught by
+         Eric M. Opdam and Jasper V. Stokman. University of Amsterdam, 2011. <span class="ec-lmcsc-10x-x-109">url</span>:
+         <a class="url" href="https://staff.fnwi.uva.nl/j.v.stokman/week36.pdf"><span class="ec-lmtt-10x-x-109">https://staff.fnwi.uva.nl/j.v.stokman/week36.pdf</span></a>.
+         </p></dd><dt class="thebibliography" id="X0-RS.IPLT">
+[RS82]   </dt><dd class="thebibliography" id="bib-5">
+<!-- l. 1635 --><p class="noindent"><a id="cite.0@RS.IPLT"></a>Colin  P.  Rourke  and  Brian  J.  Sanderson.  <span class="ec-lmri-10x-x-109">Introduction  to  Piecewise-Linear
+         Topology</span>. Springer Study Edition. Berlin, Heidelberg: Springer-Verlag, 1982. <span class="ec-lmcsc-10x-x-109">doi</span>:
+         <a href="https://doi.org/10.1007/978-3-642-81735-9">10.1007/978-3-642-81735-9</a>.
+         </p></dd><dt class="thebibliography" id="X0-Stillwell.CTCGT">
+[Sti93]   </dt><dd class="thebibliography" id="bib-6">
+<!-- l. 1635 --><p class="noindent"><a id="cite.0@Stillwell.CTCGT"></a>John  Stillwell.  <span class="ec-lmri-10x-x-109">Classical Topology and Combinatorial Group Theory</span>.  2nd ed.
+         Vol. 72. Graduate Texts in Mathematics. Springer, 1993.</p></dd></dl>
+<div class="footnotes"><a id="x1-5002x2.1.1"></a>
+<!-- l. 194 --><p class="indent"> <span class="footnote-mark"><a href="#fn1x0-bk" id="fn1x0"><sup class="textsuperscript">1</sup></a></span><span class="ec-lmr-9">We refer the readers to [</span><a id="x1-5003"></a><a href="#cite.0@Hatcher.AT"><span class="ec-lmr-9">Hat02</span></a><span class="ec-lmr-9">] Theorem 2A.1 for the proof.</span></p><a id="x1-7003x2.1.2"></a>
+<!-- l. 256 --><p class="noindent"><span class="footnote-mark"><a href="#fn2x0-bk" id="fn2x0"><sup class="textsuperscript">2</sup></a></span><span class="ec-lmr-9">Geometrically, the meridian travels </span><span class="ec-lmri-9">around </span><span class="ec-lmr-9">the tube, while the longitude travels </span><span class="ec-lmri-9">along </span><span class="ec-lmr-9">the tube.</span></p><a id="x1-13002x"></a>
+<!-- l. 541 --><p class="indent"> <span class="footnote-mark"><a href="#fn3x0-bk" id="fn3x0"><sup class="textsuperscript">3</sup></a></span><span class="ec-lmr-9">One can easily check that</span> \(U_a \cap U_b = U_{ab}\)<span class="ec-lmr-9">, and thus the topological basis theorem follows.</span></p><a id="x1-13004x"></a>
+<!-- l. 554 --><p class="indent"> <span class="footnote-mark"><a href="#fn4x0-bk" id="fn4x0"><sup class="textsuperscript">4</sup></a></span><span class="ec-lmr-9">Note that</span> \(U_b \subseteq U_b\) <span class="ec-lmr-9">if and only if</span> \(b \in \mathrm {Rad}((a))\)<span class="ec-lmr-9">, following the standard relation</span> \(\mathrm {Rad}(I) = \bigcap _{\mathfrak {p} \supseteq I} \mathfrak {p}\)<span class="ec-lmr-9">,</span> \(I\) <span class="ec-lmr-9">an ideal and</span> \(\mathfrak {p}\) <span class="ec-lmr-9">a prime ideal.</span></p><a id="x1-14002x"></a>
+<!-- l. 606 --><p class="indent"> <span class="footnote-mark"><a href="#fn5x0-bk" id="fn5x0"><sup class="textsuperscript">5</sup></a></span><span class="ec-lmr-9">In other words, given a map</span> \(\psi : A \to B\)<span class="ec-lmr-9">, instead of getting a direct map between the corresponding sheaves, we could
+"create" a new natural sheaf inheriting its structure from</span> \(B\) <span class="ec-lmr-9">and then use it to induce a morphism between the two
+structures.</span></p><a id="x1-23002xB.1.3"></a>
+<!-- l. 991 --><p class="noindent"><span class="footnote-mark"><a href="#fn6x0-bk" id="fn6x0"><sup class="textsuperscript">6</sup></a></span><span class="ec-lmr-9">In other words,</span> \(f\) <span class="ec-lmr-9">is locally conical, in the sense that it maps rays of the local cone structure linearly.</span></p> </div>
+</article></div></main><footer class="site-footer"><span>© 2026 Richard A. Oh</span><span>Site updated December 2026</span></footer><dialog id="search-dialog"><div class="search-head"><h2>Search</h2><button id="search-close" aria-label="Close search">×</button></div><input id="search-input" class="search-input" type="search" placeholder="Search the website…" aria-label="Search query"><div id="search-results" aria-live="polite"></div></dialog><div id="ref-preview" class="ref-preview" role="tooltip" hidden></div><script src="../../../assets/site.js" defer></script></body></html>
