@@ -1,11 +1,12 @@
 {
   "thesis": {
-    "title": "Honors Thesis (TBD)",
+    "title": "Honors Thesis (Title TBD)",
     "status": "Ongoing",
-    "subjects": [
-      "Topology",
-      "Probability Theory",
-      "Algebra"
-    ]
+  "subjects": [
+    "Low-Dimensional Topology",
+    "Probability Theory",
+    "Profinite Group Theory",
+    "Representation Theory"
+  ]
   }
 }
