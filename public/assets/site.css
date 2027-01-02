@@ -106,13 +106,8 @@
         color: #000000;
     }
 
-    .current-studies .study-group:not(.current-readings) > .study-heading {
-        border-bottom-color: #000;
-    }
-
     .current-studies.is-muted .course-box:not(:nth-child(2)) {
         color: #000;
-        border-color: #000;
     }
 
     .current-studies.is-muted .course-box * {
@@ -208,10 +203,6 @@
     .current-studies .current-readings .study-heading,
     .current-studies .reading-list li {
         color: #000000;
-    }
-
-    .current-studies .current-readings .study-heading {
-        border-bottom-color: #303030;
     }
 
     .current-studies .reading-list {
